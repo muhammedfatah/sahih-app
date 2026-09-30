@@ -1,0 +1,36 @@
+{
+  "app": "Sahih",
+  "latest": "1.0.0",
+  "versionCode": 1,
+  "date": "2026-09-30",
+  "sizeBytes": 89495138,
+  "minAndroid": "7.0",
+  "sha256": "0198a6886f7e24ba6c0466302caa060e309ddd7abcaf9f5393e831ec87f71cd0",
+  "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
+  "notes": {
+    "ar": [
+      "أول إصدار عام من تطبيق صحيح",
+      "مسح الوصل بالكاميرا أو من المعرض مع نتيجة فورية: مقبول أو مرفوض",
+      "دعم بنكيلي، مصرفي، السداد وبيم بنك",
+      "تنبيه عند مسح وصل تم قبوله سابقًا",
+      "العربية والفرنسية والإنجليزية"
+    ],
+    "fr": [
+      "Première version publique de Sahih",
+      "Scan du reçu (caméra ou galerie) avec verdict immédiat : accepté ou refusé",
+      "Bankily, Masrvi, Sedad et BIMBANK pris en charge",
+      "Alerte quand un reçu déjà accepté est scanné à nouveau",
+      "Arabe, français et anglais"
+    ],
+    "en": [
+      "First public release of Sahih",
+      "Receipt scan (camera or gallery) with an instant verdict: accepted or refused",
+      "Bankily, Masrvi, Sedad and BIMBANK supported",
+      "Alert when an already accepted receipt is scanned again",
+      "Arabic, French and English"
+    ]
+  },
+  "history": [
+    { "version": "1.0.0", "date": "2026-09-30" }
+  ]
+}

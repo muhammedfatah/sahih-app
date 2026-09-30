@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صحيح | Sahih — تحميل التطبيق</title>
+<meta name="description" content="حمّل تطبيق صحيح للتحقق من وصولات التحويل البنكي في موريتانيا — طريقة التثبيت خطوة بخطوة.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="Sahih | صحيح">
+<meta property="og:description" content="تحقّق من وصولات التحويل بثقة — Bankily · Masrvi · Sedad · BIMBANK">
+<meta property="og:image" content="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centred column; a hero with an animated phone that scans a
+   receipt, then numbered install steps (a real sequence), permissions,
+   updates and FAQ. Arabic first (RTL), fr/en switch to LTR. */
+:root {
+  --ink: #0F172A;
+  --muted: #5B6B7B;
+  --bg: #F4F8F9;
+  --surface: #FFFFFF;
+  --line: #DCE6EA;
+  --teal: #0E4D64;
+  --teal-2: #0A3A4C;
+  --mint: #21DDB5;
+  --mint-soft: #DDF8F1;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --red: #B91C1C;
+  --red-soft: #FEE2E2;
+  --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --font-lat: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --r: 22px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #E8F1F4; --muted: #9DB2BD; --bg: #06141C; --surface: #0D2230; --line: #1D3747;
+    --teal: #2E9BBA; --teal-2: #0E4D64; --mint: #21DDB5; --mint-soft: #0F3A35;
+    --amber: #FBBF24; --amber-soft: #3A2A0A; --red: #FCA5A5; --red-soft: #3B1515; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #E8F1F4; --muted: #9DB2BD; --bg: #06141C; --surface: #0D2230; --line: #1D3747;
+  --teal: #2E9BBA; --teal-2: #0E4D64; --mint: #21DDB5; --mint-soft: #0F3A35;
+  --amber: #FBBF24; --amber-soft: #3A2A0A; --red: #FCA5A5; --red-soft: #3B1515; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-ar); font-size: 16px; line-height: 1.75;
+  padding-inline: 16px; padding-block: 0 40px;
+}
+html[dir="ltr"] body { font-family: var(--font-lat); line-height: 1.65; }
+img { max-width: 100%; }
+a { color: var(--teal); }
+.wrap { max-width: 980px; margin-inline: auto; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+h2 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); font-weight: 800; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .82rem; direction: ltr; unicode-bidi: isolate; word-break: break-all; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+.brand img { width: 40px; height: 40px; border-radius: 11px; }
+.langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.langs button {
+  border: 0; background: transparent; color: var(--muted); font: 700 .85rem var(--font-lat);
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+}
+.langs button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.langs button:lang(ar) { font-family: var(--font-ar); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
+  background: linear-gradient(145deg, #0E4D64 0%, #0A3A4C 60%, #072C3A 100%);
+  color: #fff; border-radius: 30px; padding: clamp(22px, 5vw, 48px); overflow: hidden; position: relative;
+}
+.hero::after {
+  content: ""; position: absolute; inset-inline-end: -120px; top: -120px; width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(33,221,181,.28), transparent 65%); pointer-events: none;
+}
+.hero > * { min-width: 0; position: relative; z-index: 1; }
+.hero .phone { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem;
+  background: rgba(33,221,181,.16); color: #9CF3DF; border: 1px solid rgba(33,221,181,.35);
+  padding: 5px 12px; border-radius: 999px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(33,221,181,.7); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(33,221,181,0); } 100% { box-shadow: 0 0 0 0 rgba(33,221,181,0); } }
+.hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; margin-block: 14px 10px; }
+.hero h1 span { color: var(--mint); }
+.hero .lead { color: #CFE3EA; font-size: 1.05rem; max-width: 52ch; }
+.banks { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 22px; }
+.banks span { font: 700 .8rem var(--font-lat); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 4px 10px; border-radius: 8px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; border: 0;
+  font: 800 1.05rem var(--font-ar); border-radius: 999px; padding: 15px 26px;
+}
+html[dir="ltr"] .btn { font-family: var(--font-lat); }
+.btn-main { background: var(--mint); color: #05303A; box-shadow: 0 10px 30px rgba(33,221,181,.35); transition: transform .15s ease, box-shadow .15s ease; }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(33,221,181,.45); }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35); font-size: .95rem; padding: 13px 20px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; color: #A9C6D0; font-size: .88rem; }
+.meta b { color: #fff; font-family: var(--font-lat); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Animated phone */
+.phone {
+  width: min(250px, 70vw); aspect-ratio: 9 / 18.5; margin-inline: auto; border-radius: 38px; background: #06141C;
+  border: 8px solid #0B1F2A; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+  position: relative; overflow: hidden; max-width: 100%;
+}
+.phone .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 70px; height: 18px; border-radius: 10px; background: #0B1F2A; z-index: 3; }
+.screen { position: absolute; inset: 0; padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.receipt {
+  flex: 1; background: #fff; border-radius: 14px; padding: 14px 12px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 7px; color: #0F172A; direction: ltr;
+}
+.receipt .r-bank { font: 800 .8rem var(--font-lat); color: #0E7490; }
+.receipt .r-amt { font: 800 1.25rem var(--font-lat); }
+.receipt .r-line { height: 7px; border-radius: 4px; background: #E2E8F0; }
+.receipt .r-line.s { width: 60%; }
+.receipt .r-id { font: 600 .62rem ui-monospace, Consolas, monospace; color: #64748B; }
+.scanline {
+  position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 3px; background: var(--mint);
+  box-shadow: 0 0 16px 3px rgba(33,221,181,.75); top: 8%; animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan { to { top: 90%; } }
+.corners { position: absolute; inset: 0; pointer-events: none; }
+.corners i { position: absolute; width: 22px; height: 22px; border: 3px solid var(--mint); }
+.corners i:nth-child(1) { top: 4px; left: 4px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.corners i:nth-child(2) { top: 4px; right: 4px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.corners i:nth-child(3) { bottom: 4px; left: 4px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.corners i:nth-child(4) { bottom: 4px; right: 4px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.verdict {
+  display: flex; align-items: center; gap: 8px; justify-content: center; border-radius: 12px; padding: 10px;
+  background: rgba(16,185,129,.16); color: #6EE7B7; font-weight: 800; font-size: .92rem;
+  animation: verdict 4.8s ease-in-out infinite;
+}
+.verdict svg { width: 20px; height: 20px; }
+@keyframes verdict { 0%, 45% { opacity: .15; transform: scale(.96); } 55%, 95% { opacity: 1; transform: scale(1); } 100% { opacity: .15; } }
+
+/* Sections */
+section { margin-top: 44px; }
+.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.eyebrow { font: 800 .78rem var(--font-lat); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+
+/* Steps — a real sequence, so numbered */
+.steps { display: grid; gap: 14px; counter-reset: step; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+.step > div { min-width: 0; }
+.num {
+  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+  background: var(--teal); color: #fff; font: 800 1.25rem var(--font-lat);
+}
+.step h3 { margin-bottom: 4px; }
+.step ol, .step ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 4px; }
+.path { display: inline; font-weight: 700; color: var(--ink); background: var(--mint-soft); padding: 1px 7px; border-radius: 6px; }
+.note { margin-top: 10px; border-radius: 14px; padding: 10px 14px; font-size: .92rem; display: flex; gap: 10px; align-items: flex-start; }
+.note svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+.note.warn { background: var(--amber-soft); color: var(--amber); }
+.note.info { background: var(--mint-soft); color: var(--teal); }
+.note.danger { background: var(--red-soft); color: var(--red); }
+.note b { color: inherit; }
+
+
+/* Permissions grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.perm { display: flex; gap: 14px; align-items: flex-start; }
+.perm > div { min-width: 0; }
+.ico { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--mint-soft); color: var(--teal); }
+.ico svg { width: 24px; height: 24px; }
+.tag { display: inline-block; font: 700 .72rem var(--font-lat); padding: 2px 8px; border-radius: 999px; margin-inline-start: 6px; vertical-align: middle; }
+.tag.req { background: var(--red-soft); color: var(--red); }
+.tag.opt { background: var(--line); color: var(--muted); }
+
+/* Version */
+.ver { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.ver > div { min-width: 0; }
+.ver-badge { width: 92px; height: 92px; border-radius: 24px; background: var(--teal); color: #fff; display: grid; place-items: center; text-align: center; font: 800 1.4rem var(--font-lat); line-height: 1.1; }
+.ver-badge small { display: block; font-size: .7rem; opacity: .75; font-weight: 700; }
+.ver ul { margin: 8px 0 0; padding-inline-start: 20px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin-top: 14px; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-weight: 700; min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; margin-top: 10px; }
+
+/* FAQ */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+details + details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 800 1.2rem var(--font-lat); color: var(--teal); }
+details[open] summary::after { content: "–"; }
+details p { margin-top: 8px; color: var(--muted); }
+
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero .phone { order: -1; width: min(210px, 62vw); }
+  .grid2 { grid-template-columns: 1fr; }
+  .ver { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .verdict { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#top" id="top"><img src="assets/icon.png" alt="" width="40" height="40"><span data-i="brand">صحيح | Sahih</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="pill"><span class="dot"></span><span data-i="avail">متوفر الآن للأندرويد</span></span>
+      <h1 data-i-html="h1">تحقّق من <span>وصولات التحويل</span> بثقة</h1>
+      <p class="lead" data-i="lead">صوّر الوصل أو اختره من المعرض، ويقارنه صحيح مع إشعارات بنكك على هاتفك، ويعطيك النتيجة فورًا: مقبول أو مرفوض.</p>
+      <div class="banks" aria-label="Banks"><span>Bankily</span><span>Masrvi</span><span>Sedad</span><span>BIMBANK</span></div>
+      <div class="cta">
+        <a class="btn btn-main" id="dl" href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="download">تحميل التطبيق</span>
+        </a>
+        <a class="btn btn-ghost" href="#install" data-i="howto">طريقة التثبيت</a>
+      </div>
+      <div class="meta">
+        <span><span data-i="version">الإصدار</span> <b id="v-hero" class="ltr">1.0.0</b></span>
+        <span><span data-i="size">الحجم</span> <b id="s-hero" class="ltr">85 MB</b></span>
+        <span><span data-i="req">يتطلب</span> <b class="ltr">Android <span id="a-hero">7.0</span>+</b></span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="receipt">
+          <div class="r-bank">bimbank · Mobile</div>
+          <div class="r-line s"></div>
+          <div class="r-amt">100,00 MRU</div>
+          <div class="r-line"></div>
+          <div class="r-line s"></div>
+          <div class="r-id">30666668</div>
+          <div class="r-id">20:37:38 29-09-2026</div>
+          <div class="r-id">TR0721657791</div>
+          <div class="scanline"></div>
+          <div class="corners"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="verdict">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#10B981"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="accepted">وصل صحيح</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install steps -->
+  <section id="install">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="e-install">التثبيت</span>
+      <h2 data-i="t-install">طريقة التثبيت خطوة بخطوة</h2>
+      <p class="muted" data-i="s-install">التطبيق يُثبَّت مباشرة من ملف APK (ليس من متجر Google Play). اتبع الخطوات بالترتيب، تستغرق حوالي دقيقتين.</p>
+    </div>
+    <div class="steps">
+      <div class="step card reveal">
+        <div class="num">1</div>
+        <div>
+          <h3 data-i="st1">حمّل الملف</h3>
+          <p data-i="st1p">اضغط على زر «تحميل التطبيق» من هاتف الأندرويد. سيُحفظ الملف Sahih.apk في مجلد التنزيلات.</p>
+          <div class="note warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="st1n">قد يظهر تنبيه «هذا النوع من الملفات قد يضرّ بجهازك». اضغط «تنزيل على أي حال» — الملف من المصدر الرسمي لتطبيق صحيح.</span></div>
+        </div>
+      </div>
+
+      <div class="step card reveal">
+        <div class="num">2</div>
+        <div>
+          <h3 data-i="st2">اسمح بتثبيت التطبيقات من هذا المصدر</h3>
+          <p data-i="st2p">افتح الملف من إشعار التنزيل أو من تطبيق «الملفات». عند أول مرة يطلب أندرويد السماح:</p>
+          <ol>
+            <li data-i="st2a">اضغط «الإعدادات» في النافذة التي تظهر.</li>
+            <li data-i-html="st2b">فعّل <span class="path">السماح من هذا المصدر</span> للمتصفح (Chrome) أو لتطبيق الملفات.</li>
+            <li data-i="st2c">ارجع بزر الرجوع، ثم اضغط «تثبيت».</li>
+          </ol>
+          <div class="note info"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i-html="st2n">حسب الهاتف قد يكون الاسم: <b>تثبيت التطبيقات غير المعروفة</b> (سامسونج: الإعدادات ← التطبيقات ← القائمة ⋮ ← الوصول الخاص ← تثبيت التطبيقات غير المعروفة).</span></div>
+        </div>
+      </div>
+
+      <div class="step card reveal">
+        <div class="num">3</div>
+        <div>
+          <h3 data-i="st3">إذا ظهر Google Play Protect</h3>
+          <p data-i="st3p">لأن التطبيق غير منشور على المتجر، قد يعرض Play Protect تحذير «تطبيق غير معروف». الحل الأبسط:</p>
+          <ol>
+            <li data-i-html="st3a">اضغط <span class="path">مزيد من التفاصيل</span> ثم <span class="path">التثبيت على أي حال</span>.</li>
+          </ol>
+          <p style="margin-top:10px" data-i="st3q">إذا منع Play Protect التثبيت تمامًا، أوقف الفحص مؤقتًا فقط:</p>
+          <ol>
+            <li data-i-html="st3b">افتح <span class="path">Google Play</span> ← اضغط صورة حسابك ← <span class="path">Play Protect</span>.</li>
+            <li data-i-html="st3c">اضغط ⚙ (الإعدادات) وأوقف <span class="path">فحص التطبيقات باستخدام Play Protect</span>.</li>
+            <li data-i="st3d">ثبّت صحيح.</li>
+            <li data-i-html="st3e"><b>أعد تفعيل الفحص فورًا</b> من نفس المكان.</li>
+          </ol>
+          <div class="note danger"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V6l8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="st3n">لا تترك Play Protect متوقفًا: فهو يحمي هاتفك من التطبيقات الضارة. أوقفه فقط أثناء تثبيت صحيح ثم فعّله مباشرة.</span></div>
+        </div>
+      </div>
+
+      <div class="step card reveal">
+        <div class="num">4</div>
+        <div>
+          <h3 data-i="st4">افتح التطبيق وأنشئ حسابك</h3>
+          <p data-i="st4p">افتح «صحيح» من قائمة التطبيقات، اختر لغتك (العربية، الفرنسية أو الإنجليزية)، ثم سجّل الدخول أو أنشئ حسابًا برقم هاتفك.</p>
+        </div>
+      </div>
+
+      <div class="step card reveal">
+        <div class="num">5</div>
+        <div>
+          <h3 data-i="st5">امنح الأذونات</h3>
+          <p data-i="st5p">صفحة «الأذونات» في التطبيق تفتح لك كل إعداد مباشرة. التفاصيل في القسم التالي.</p>
+        </div>
+      </div>
+
+      <div class="step card reveal">
+        <div class="num">6</div>
+        <div>
+          <h3 data-i="st6">اختر بنوكك وجرّب</h3>
+          <p data-i-html="st6p">من <span class="path">الإعدادات ← بنوكي</span> فعّل البنوك التي تستعملها. ثم اضغط «مسح وصل» واختر صورة الوصل: تظهر النتيجة مباشرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Permissions -->
+  <section id="permissions">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="e-perm">الأذونات</span>
+      <h2 data-i="t-perm">الأذونات المطلوبة ولماذا</h2>
+      <p class="muted" data-i="s-perm">كل البيانات تبقى على هاتفك. لا يُرسَل محتوى الإشعارات ولا صور الوصولات إلى أي خادم.</p>
+    </div>
+    <div class="grid2">
+      <div class="card perm reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9zM10 21a2 2 0 004 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h3><span data-i="p1">الوصول إلى الإشعارات</span><span class="tag req" data-i="required">ضروري</span></h3>
+          <p class="muted" data-i="p1p">ليقرأ صحيح إشعارات بنكك ويقارنها بالوصل. بدونه لا يمكن التحقق.</p>
+          <ol>
+            <li data-i-html="p1a"><span class="path">الإعدادات ← الإشعارات ← الوصول إلى الإشعارات</span> (أو «الوصول إلى الإشعارات» في البحث).</li>
+            <li data-i="p1b">فعّل «صحيح» ووافق على التنبيه.</li>
+          </ol>
+          <div class="note warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i-html="p1n"><b>أندرويد 13 وما بعده:</b> إذا كان الخيار رماديًا، افتح <span class="path">الإعدادات ← التطبيقات ← صحيح</span> ← القائمة ⋮ في الأعلى ← <span class="path">السماح بالإعدادات المقيّدة</span>، ثم أعد المحاولة.</span></div>
+        </div>
+      </div>
+      <div class="card perm reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-3h6l2 3h3v11H4V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div>
+          <h3><span data-i="p2">الكاميرا</span><span class="tag req" data-i="required">ضروري</span></h3>
+          <p class="muted" data-i="p2p">لتصوير الوصل. تُطلب عند أول ضغط على زر الكاميرا — اضغط «السماح».</p>
+        </div>
+      </div>
+      <div class="card perm reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h3><span data-i="p3">الصور</span><span class="tag opt" data-i="optional">عند الحاجة</span></h3>
+          <p class="muted" data-i="p3p">لاختيار لقطة شاشة الوصل من المعرض. يُطلب تلقائيًا عند استعمال «استيراد من المعرض».</p>
+        </div>
+      </div>
+      <div class="card perm reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 7h4M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div>
+          <h3><span data-i="p4">تحسين البطارية</span><span class="tag opt" data-i="recommended">مستحسن</span></h3>
+          <p class="muted" data-i="p4p">حتى لا يوقف النظام استقبال الإشعارات في الخلفية.</p>
+          <ol>
+            <li data-i-html="p4a"><span class="path">الإعدادات ← التطبيقات ← صحيح ← البطارية</span> ← اختر <span class="path">غير مقيّد</span>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Version & updates -->
+  <section id="updates">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="e-upd">التحديثات</span>
+      <h2 data-i="t-upd">الإصدار المتوفر الآن</h2>
+    </div>
+    <div class="card ver reveal">
+      <div class="ver-badge"><div><small>v</small><span id="v-badge">1.0.0</span></div></div>
+      <div>
+        <h3><span data-i="latest">آخر إصدار</span> · <span id="v-date" class="muted ltr">2026-09-30</span></h3>
+        <ul id="v-notes"></ul>
+        <dl class="kv">
+          <dt data-i="size">الحجم</dt><dd><span id="v-size" class="ltr">85 MB</span></dd>
+          <dt data-i="req">يتطلب</dt><dd><span class="ltr">Android <span id="v-min">7.0</span>+</span></dd>
+          <dt>SHA-256</dt><dd class="mono" id="v-sha">0198a6886f7e24ba6c0466302caa060e309ddd7abcaf9f5393e831ec87f71cd0</dd>
+        </dl>
+        <div class="status" id="v-status"></div>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:14px">
+      <h3 data-i="how-upd">كيف أحدّث التطبيق؟</h3>
+      <ol style="margin:8px 0 0;padding-inline-start:20px;display:grid;gap:4px">
+        <li data-i="u1">افتح التطبيق وانظر إلى رقم الإصدار في أسفل صفحة الإعدادات.</li>
+        <li data-i="u2">إذا كان الرقم هنا أحدث، اضغط «تحميل التطبيق» وثبّت الملف الجديد فوق القديم — لا حاجة لحذف التطبيق، وتبقى بياناتك.</li>
+        <li data-i="u3">إذا ظهرت رسالة «لم يتم تثبيت التطبيق»، احذف النسخة القديمة أولًا ثم ثبّت الجديدة.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <span class="eyebrow" data-i="e-faq">أسئلة شائعة</span>
+      <h2 data-i="t-faq">أسئلة شائعة</h2>
+    </div>
+    <details class="reveal"><summary data-i="q1">هل التطبيق آمن؟</summary><p data-i="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 أعلاه مع الملف الذي نزّلته.</p></details>
+    <details class="reveal"><summary data-i="q2">لماذا ليس على Google Play؟</summary><p data-i="a2">النشر على المتجر قيد التحضير. إلى ذلك الحين يُوزَّع التطبيق من هذه الصفحة الرسمية فقط.</p></details>
+    <details class="reveal"><summary data-i="q3">هل يوجد إصدار للآيفون؟</summary><p data-i="a3">ليس بعد. قراءة إشعارات البنوك غير مسموحة على iOS، لذلك الإصدار الحالي خاص بالأندرويد.</p></details>
+    <details class="reveal"><summary data-i="q4">التطبيق لا يلتقط إشعارات البنك</summary><p data-i="a4">تأكد من تفعيل «الوصول إلى الإشعارات»، ومن تفعيل بنكك في «بنوكي»، ومن إيقاف تحسين البطارية لصحيح، ومن تفعيل إشعارات تطبيق البنك نفسه.</p></details>
+    <details class="reveal"><summary data-i="q5">ماذا يعني «وصل مقبول سابقًا»؟</summary><p data-i="a5">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></details>
+  </section>
+
+  <footer>
+    <span data-i="foot">صحيح — التحقق من وصولات التحويل في موريتانيا</span>
+    <span><span data-i="version">الإصدار</span> <span id="v-foot">1.0.0</span></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+
+  // Arabic is the base language; a missing French/English string falls back to it.
+  var T = {
+    fr: {
+      brand: 'Sahih | صحيح', avail: 'Disponible maintenant sur Android',
+      h1: 'Vérifiez vos <span>reçus de virement</span> en toute confiance',
+      lead: 'Photographiez le reçu ou choisissez-le dans la galerie : Sahih le compare aux notifications de votre banque sur votre téléphone et vous donne le verdict tout de suite, accepté ou refusé.',
+      download: 'Télécharger l’application', howto: 'Comment installer', version: 'Version', size: 'Taille', req: 'Requiert',
+      accepted: 'Reçu accepté',
+      'e-install': 'Installation', 't-install': 'Installation étape par étape',
+      's-install': 'L’application s’installe directement depuis un fichier APK (pas depuis Google Play). Suivez les étapes dans l’ordre : environ deux minutes.',
+      st1: 'Téléchargez le fichier', st1p: 'Touchez « Télécharger l’application » depuis votre téléphone Android. Le fichier Sahih.apk est enregistré dans Téléchargements.',
+      st1n: 'Un avertissement « Ce type de fichier peut nuire à votre appareil » peut s’afficher. Touchez « Télécharger quand même » : le fichier vient de la source officielle de Sahih.',
+      st2: 'Autorisez l’installation depuis cette source', st2p: 'Ouvrez le fichier depuis la notification de téléchargement ou l’application Fichiers. La première fois, Android demande l’autorisation :',
+      st2a: 'Touchez « Paramètres » dans la fenêtre qui s’affiche.', st2b: 'Activez <span class="path">Autoriser cette source</span> pour le navigateur (Chrome) ou l’application Fichiers.',
+      st2c: 'Revenez en arrière, puis touchez « Installer ».',
+      st2n: 'Selon le téléphone, le réglage s’appelle <b>Installer des applis inconnues</b> (Samsung : Paramètres → Applications → menu ⋮ → Accès spécial → Installer des applis inconnues).',
+      st3: 'Si Google Play Protect s’affiche', st3p: 'Comme l’application n’est pas sur le Play Store, Play Protect peut afficher « Application inconnue ». Le plus simple :',
+      st3a: 'Touchez <span class="path">Plus de détails</span> puis <span class="path">Installer quand même</span>.',
+      st3q: 'Si Play Protect bloque complètement l’installation, suspendez l’analyse uniquement le temps d’installer :',
+      st3b: 'Ouvrez <span class="path">Google Play</span> → touchez votre photo de profil → <span class="path">Play Protect</span>.',
+      st3c: 'Touchez ⚙ (Paramètres) et désactivez <span class="path">Analyser les applications avec Play Protect</span>.',
+      st3d: 'Installez Sahih.', st3e: '<b>Réactivez l’analyse tout de suite</b> au même endroit.',
+      st3n: 'Ne laissez pas Play Protect désactivé : il protège votre téléphone contre les applications malveillantes. Coupez-le seulement pendant l’installation de Sahih, puis réactivez-le.',
+      st4: 'Ouvrez l’application et créez votre compte', st4p: 'Ouvrez « Sahih » depuis vos applications, choisissez votre langue (arabe, français ou anglais), puis connectez-vous ou créez un compte avec votre numéro.',
+      st5: 'Accordez les autorisations', st5p: 'La page « Autorisations » de l’application ouvre chaque réglage directement. Détails dans la section suivante.',
+      st6: 'Choisissez vos banques et essayez', st6p: 'Dans <span class="path">Paramètres → Mes banques</span>, activez les banques que vous utilisez. Puis touchez « Scanner un reçu » et choisissez l’image du reçu : le verdict s’affiche directement.',
+      'e-perm': 'Autorisations', 't-perm': 'Autorisations nécessaires et pourquoi',
+      's-perm': 'Toutes les données restent sur votre téléphone. Le contenu des notifications et les photos de reçus ne sont envoyés à aucun serveur.',
+      required: 'Obligatoire', optional: 'Si besoin', recommended: 'Conseillé',
+      p1: 'Accès aux notifications', p1p: 'Pour que Sahih lise les notifications de votre banque et les compare au reçu. Sans lui, aucune vérification.',
+      p1a: '<span class="path">Paramètres → Notifications → Accès aux notifications</span> (ou cherchez « Accès aux notifications »).',
+      p1b: 'Activez « Sahih » et confirmez.',
+      p1n: '<b>Android 13 et plus :</b> si l’option est grisée, ouvrez <span class="path">Paramètres → Applications → Sahih</span> → menu ⋮ en haut → <span class="path">Autoriser les paramètres restreints</span>, puis réessayez.',
+      p2: 'Caméra', p2p: 'Pour photographier le reçu. Demandée au premier appui sur le bouton caméra : touchez « Autoriser ».',
+      p3: 'Photos', p3p: 'Pour choisir la capture d’écran du reçu dans la galerie. Demandée automatiquement avec « Importer depuis la galerie ».',
+      p4: 'Optimisation de la batterie', p4p: 'Pour que le système n’arrête pas la réception des notifications en arrière-plan.',
+      p4a: '<span class="path">Paramètres → Applications → Sahih → Batterie</span> → choisissez <span class="path">Non restreinte</span>.',
+      'e-upd': 'Mises à jour', 't-upd': 'Version disponible maintenant', latest: 'Dernière version',
+      'how-upd': 'Comment mettre à jour ?',
+      u1: 'Ouvrez l’application et regardez le numéro de version en bas de la page Paramètres.',
+      u2: 'Si le numéro affiché ici est plus récent, touchez « Télécharger l’application » et installez le nouveau fichier par-dessus l’ancien : inutile de désinstaller, vos données sont conservées.',
+      u3: 'Si le message « Application non installée » apparaît, désinstallez d’abord l’ancienne version puis installez la nouvelle.',
+      'e-faq': 'Questions', 't-faq': 'Questions fréquentes',
+      q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 ci-dessus avec le fichier téléchargé.',
+      q2: 'Pourquoi pas sur Google Play ?', a2: 'La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis cette page officielle.',
+      q3: 'Existe-t-il une version iPhone ?', a3: 'Pas encore. iOS ne permet pas de lire les notifications des banques, la version actuelle est donc réservée à Android.',
+      q4: 'L’application ne capte pas les notifications de ma banque', a4: 'Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.',
+      q5: 'Que veut dire « reçu déjà accepté » ?', a5: 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
+      foot: 'Sahih — vérification des reçus de virement en Mauritanie',
+      upToDate: 'Vous voyez la dernière version publiée.', checkFail: 'Impossible de vérifier les mises à jour pour le moment.'
+    },
+    en: {
+      brand: 'Sahih | صحيح', avail: 'Available now for Android',
+      h1: 'Check <span>transfer receipts</span> with confidence',
+      lead: 'Take a photo of the receipt or pick it from the gallery: Sahih compares it with your bank notifications on your phone and gives you the verdict right away, accepted or refused.',
+      download: 'Download the app', howto: 'How to install', version: 'Version', size: 'Size', req: 'Requires',
+      accepted: 'Receipt accepted',
+      'e-install': 'Install', 't-install': 'Step-by-step installation',
+      's-install': 'The app installs directly from an APK file (not from Google Play). Follow the steps in order: about two minutes.',
+      st1: 'Download the file', st1p: 'Tap “Download the app” on your Android phone. The file Sahih.apk is saved in Downloads.',
+      st1n: 'A warning “This type of file can harm your device” may appear. Tap “Download anyway”: the file comes from Sahih’s official source.',
+      st2: 'Allow installs from this source', st2p: 'Open the file from the download notification or the Files app. The first time, Android asks for permission:',
+      st2a: 'Tap “Settings” in the window that appears.', st2b: 'Turn on <span class="path">Allow from this source</span> for the browser (Chrome) or the Files app.',
+      st2c: 'Go back, then tap “Install”.',
+      st2n: 'Depending on the phone, the setting is called <b>Install unknown apps</b> (Samsung: Settings → Apps → ⋮ menu → Special access → Install unknown apps).',
+      st3: 'If Google Play Protect appears', st3p: 'Because the app is not on the Play Store, Play Protect may show “Unknown app”. The simplest way:',
+      st3a: 'Tap <span class="path">More details</span> then <span class="path">Install anyway</span>.',
+      st3q: 'If Play Protect blocks the install completely, pause scanning only while you install:',
+      st3b: 'Open <span class="path">Google Play</span> → tap your profile picture → <span class="path">Play Protect</span>.',
+      st3c: 'Tap ⚙ (Settings) and turn off <span class="path">Scan apps with Play Protect</span>.',
+      st3d: 'Install Sahih.', st3e: '<b>Turn scanning back on right away</b> in the same place.',
+      st3n: 'Don’t leave Play Protect off: it protects your phone from harmful apps. Turn it off only while installing Sahih, then turn it back on.',
+      st4: 'Open the app and create your account', st4p: 'Open “Sahih” from your apps, choose your language (Arabic, French or English), then log in or create an account with your phone number.',
+      st5: 'Grant the permissions', st5p: 'The app’s “Permissions” page opens each setting directly. Details in the next section.',
+      st6: 'Choose your banks and try it', st6p: 'In <span class="path">Settings → My banks</span>, turn on the banks you use. Then tap “Scan a receipt” and pick the receipt image: the verdict appears right away.',
+      'e-perm': 'Permissions', 't-perm': 'Required permissions and why',
+      's-perm': 'All data stays on your phone. Notification content and receipt photos are never sent to any server.',
+      required: 'Required', optional: 'When needed', recommended: 'Recommended',
+      p1: 'Notification access', p1p: 'So Sahih can read your bank notifications and compare them with the receipt. Without it, nothing can be verified.',
+      p1a: '<span class="path">Settings → Notifications → Notification access</span> (or search “Notification access”).',
+      p1b: 'Turn on “Sahih” and confirm.',
+      p1n: '<b>Android 13 and later:</b> if the option is greyed out, open <span class="path">Settings → Apps → Sahih</span> → ⋮ menu at the top → <span class="path">Allow restricted settings</span>, then try again.',
+      p2: 'Camera', p2p: 'To photograph the receipt. Asked the first time you tap the camera button: tap “Allow”.',
+      p3: 'Photos', p3p: 'To pick the receipt screenshot from the gallery. Asked automatically with “Import from gallery”.',
+      p4: 'Battery optimization', p4p: 'So the system doesn’t stop receiving notifications in the background.',
+      p4a: '<span class="path">Settings → Apps → Sahih → Battery</span> → choose <span class="path">Unrestricted</span>.',
+      'e-upd': 'Updates', 't-upd': 'Version available now', latest: 'Latest version',
+      'how-upd': 'How do I update?',
+      u1: 'Open the app and check the version number at the bottom of the Settings page.',
+      u2: 'If the number shown here is newer, tap “Download the app” and install the new file over the old one: no need to uninstall, your data is kept.',
+      u3: 'If you see “App not installed”, uninstall the old version first, then install the new one.',
+      'e-faq': 'Questions', 't-faq': 'Frequently asked questions',
+      q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint above with the downloaded file.',
+      q2: 'Why isn’t it on Google Play?', a2: 'Publishing on the Play Store is being prepared. Until then, the app is distributed only from this official page.',
+      q3: 'Is there an iPhone version?', a3: 'Not yet. iOS doesn’t allow reading bank notifications, so the current version is Android only.',
+      q4: 'The app doesn’t capture my bank’s notifications', a4: 'Check notification access, that your bank is turned on in “My banks”, that battery optimization is off for Sahih, and that the bank app’s own notifications are on.',
+      q5: 'What does “receipt already accepted” mean?', a5: 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
+      foot: 'Sahih — transfer receipt verification in Mauritania',
+      upToDate: 'You are seeing the latest published version.', checkFail: 'Couldn’t check for updates right now.'
+    },
+    ar: { upToDate: 'هذا هو آخر إصدار منشور.', checkFail: 'تعذّر التحقق من التحديثات حاليًا.' }
+  };
+
+  // Keep the Arabic source text (base language) for fallback.
+  var base = {};
+  document.querySelectorAll('[data-i]').forEach(function (el) { base[el.getAttribute('data-i')] = el.textContent; });
+  document.querySelectorAll('[data-i-html]').forEach(function (el) { base[el.getAttribute('data-i-html')] = el.innerHTML; });
+
+  var lang = 'ar';
+  var info = null;
+  var statusKey = null; // 'upToDate' | 'checkFail' once version.json answered
+  var OK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#10B981"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderStatus() {
+    var el = document.getElementById('v-status');
+    if (!statusKey) { el.textContent = ''; return; }
+    el.innerHTML = statusKey === 'upToDate' ? OK_ICON + '<span></span>' : '<span></span>';
+    el.querySelector('span').textContent = t(statusKey);
+  }
+  function t(k) { return (T[lang] && T[lang][k]) || (T.ar[k]) || base[k] || ''; }
+
+  function apply(l) {
+    lang = T[l] ? l : 'ar';
+    var root = document.documentElement;
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i]').forEach(function (el) {
+      var k = el.getAttribute('data-i');
+      el.textContent = lang === 'ar' ? base[k] : ((T[lang] && T[lang][k]) || base[k]);
+    });
+    document.querySelectorAll('[data-i-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i-html');
+      el.innerHTML = lang === 'ar' ? base[k] : ((T[lang] && T[lang][k]) || base[k]);
+    });
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    renderVersion();
+    renderStatus();
+    try { localStorage.setItem('sahih-lang', lang); } catch (e) {}
+  }
+
+  function mb(bytes) { return Math.round(bytes / 1048576) + ' MB'; }
+
+  function renderVersion() {
+    var v = info;
+    var notes = document.getElementById('v-notes');
+    notes.textContent = '';
+    if (!v) return;
+    ['v-hero', 'v-badge', 'v-foot'].forEach(function (id) { document.getElementById(id).textContent = v.latest; });
+    document.getElementById('v-date').textContent = v.date;
+    ['s-hero', 'v-size'].forEach(function (id) { document.getElementById(id).textContent = mb(v.sizeBytes); });
+    ['a-hero', 'v-min'].forEach(function (id) { document.getElementById(id).textContent = v.minAndroid; });
+    document.getElementById('v-sha').textContent = v.sha256;
+    if (v.apk) document.getElementById('dl').href = v.apk;
+    var list = (v.notes && (v.notes[lang] || v.notes.ar)) || [];
+    list.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; notes.appendChild(li); });
+  }
+
+  // Fallback copy (same as version.json) so the page is complete before fetch.
+  info = {"latest":"1.0.0","date":"2026-09-30","sizeBytes":89495138,"minAndroid":"7.0",
+    "sha256":"0198a6886f7e24ba6c0466302caa060e309ddd7abcaf9f5393e831ec87f71cd0",
+    "apk":"https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
+    "notes":{"ar":["أول إصدار عام من تطبيق صحيح","مسح الوصل بالكاميرا أو من المعرض مع نتيجة فورية: مقبول أو مرفوض","دعم بنكيلي، مصرفي، السداد وبيم بنك","تنبيه عند مسح وصل تم قبوله سابقًا","العربية والفرنسية والإنجليزية"]}};
+
+  var saved = null;
+  try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
+  // Arabic is the default; French/English only when the visitor picks them.
+  apply(saved || 'ar');
+
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+
+  // Latest version, published with each release (no cache).
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (v) {
+      info = v; renderVersion();
+      statusKey = 'upToDate'; renderStatus();
+    })
+    .catch(function () { statusKey = 'checkFail'; renderStatus(); });
+
+})();
+</script>
+</body>
+</html>
