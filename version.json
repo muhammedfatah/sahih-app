@@ -1,34 +1,47 @@
 {
   "app": "Sahih",
-  "latest": "1.0.1",
-  "versionCode": 2,
+  "latest": "1.0.2",
+  "versionCode": 3,
   "date": "2026-10-01",
-  "sizeBytes": 89495194,
+  "sizeBytes": 90923294,
   "minAndroid": "7.0",
-  "sha256": "f8f77728bb7665342635b60bed8c2405ecc0fce193b2a90a4d42ca119002c064",
+  "sha256": "b986b318cde58baa40a01d76cc32ad6389ae7b879d8f221bfef20cf08ea61951",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "إذن البطارية: تظهر نافذة أندرويد، وإلا تُفتح إعدادات التطبيق مباشرة",
-      "يبدأ التقاط إشعارات البنك فور منح الإذن، دون إعادة تشغيل التطبيق",
-      "رقم الإصدار ظاهر في أسفل صفحة الإعدادات",
-      "يُثبَّت فوق الإصدار 1.0.0 مع الحفاظ على بياناتك"
+      "إنشاء حساب: التسجيل برقم الهاتف، ثم تجربة مجانية لمدة 24 ساعة",
+      "الاشتراك: شهري أو ثلاثة أشهر أو سنوي، بالدفع عبر تحويل بنكي مع إرسال الوصل، ويُفعَّل الحساب خلال 24 ساعة",
+      "دعم بنك CLICK (الوصل والإشعار)",
+      "تنبيه عند فحص وصل سبق التحقق منه",
+      "يُثبَّت فوق الإصدار 1.0.1 مع الحفاظ على بياناتك"
     ],
     "fr": [
-      "Autorisation batterie : la fenêtre Android s’affiche, sinon les paramètres de l’app s’ouvrent directement",
-      "La capture des notifications bancaires démarre dès que l’accès est accordé, sans redémarrer l’app",
-      "Numéro de version affiché en bas de la page Paramètres",
-      "S’installe par-dessus la 1.0.0, vos données sont conservées"
+      "Création de compte : inscription avec le numéro de téléphone, puis 24 h d’essai gratuit",
+      "Abonnement mensuel, trimestriel ou annuel : paiement par virement avec envoi du reçu, activation sous 24 h",
+      "Prise en charge de la banque CLICK (reçu et notification)",
+      "Alerte quand un reçu a déjà été vérifié",
+      "S’installe par-dessus la 1.0.1, vos données sont conservées"
     ],
     "en": [
-      "Battery permission: the Android dialog appears, otherwise the app settings open directly",
-      "Bank notification capture starts as soon as access is granted, no restart needed",
-      "Version number shown at the bottom of the Settings page",
-      "Installs over 1.0.0, your data is kept"
+      "Account creation: sign up with your phone number, then a 24-hour free trial",
+      "Monthly, quarterly or yearly subscription: pay by bank transfer and send the receipt, activated within 24 hours",
+      "CLICK bank supported (receipt and notification)",
+      "Alert when a receipt was already verified",
+      "Installs over 1.0.1, your data is kept"
     ]
   },
   "history": [
-    { "version": "1.0.1", "date": "2026-10-01" },
-    { "version": "1.0.0", "date": "2026-09-30" }
+    {
+      "version": "1.0.2",
+      "date": "2026-10-01"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-10-01"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-09-30"
+    }
   ]
 }
