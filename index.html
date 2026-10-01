@@ -246,7 +246,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
         <a class="btn btn-ghost" href="#install" data-i="howto">طريقة التثبيت</a>
       </div>
       <div class="meta">
-        <span><span data-i="version">الإصدار</span> <b id="v-hero" class="ltr">1.0.0</b></span>
+        <span><span data-i="version">الإصدار</span> <b id="v-hero" class="ltr">1.0.1</b></span>
         <span><span data-i="size">الحجم</span> <b id="s-hero" class="ltr">85 MB</b></span>
         <span><span data-i="req">يتطلب</span> <b class="ltr">Android <span id="a-hero">7.0</span>+</b></span>
       </div>
@@ -404,14 +404,14 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
       <h2 data-i="t-upd">الإصدار المتوفر الآن</h2>
     </div>
     <div class="card ver reveal">
-      <div class="ver-badge"><div><small>v</small><span id="v-badge">1.0.0</span></div></div>
+      <div class="ver-badge"><div><small>v</small><span id="v-badge">1.0.1</span></div></div>
       <div>
-        <h3><span data-i="latest">آخر إصدار</span> · <span id="v-date" class="muted ltr">2026-09-30</span></h3>
+        <h3><span data-i="latest">آخر إصدار</span> · <span id="v-date" class="muted ltr">2026-10-01</span></h3>
         <ul id="v-notes"></ul>
         <dl class="kv">
           <dt data-i="size">الحجم</dt><dd><span id="v-size" class="ltr">85 MB</span></dd>
           <dt data-i="req">يتطلب</dt><dd><span class="ltr">Android <span id="v-min">7.0</span>+</span></dd>
-          <dt>SHA-256</dt><dd class="mono" id="v-sha">0198a6886f7e24ba6c0466302caa060e309ddd7abcaf9f5393e831ec87f71cd0</dd>
+          <dt>SHA-256</dt><dd class="mono" id="v-sha">f8f77728bb7665342635b60bed8c2405ecc0fce193b2a90a4d42ca119002c064</dd>
         </dl>
         <div class="status" id="v-status"></div>
       </div>
@@ -441,7 +441,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
 
   <footer>
     <span data-i="foot">صحيح — التحقق من وصولات التحويل في موريتانيا</span>
-    <span><span data-i="version">الإصدار</span> <span id="v-foot">1.0.0</span></span>
+    <span><span data-i="version">الإصدار</span> <span id="v-foot">1.0.1</span></span>
   </footer>
 </div>
 
@@ -607,10 +607,10 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
   }
 
   // Fallback copy (same as version.json) so the page is complete before fetch.
-  info = {"latest":"1.0.0","date":"2026-09-30","sizeBytes":89495138,"minAndroid":"7.0",
-    "sha256":"0198a6886f7e24ba6c0466302caa060e309ddd7abcaf9f5393e831ec87f71cd0",
+  info = {"latest":"1.0.1","date":"2026-10-01","sizeBytes":89495194,"minAndroid":"7.0",
+    "sha256":"f8f77728bb7665342635b60bed8c2405ecc0fce193b2a90a4d42ca119002c064",
     "apk":"https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
-    "notes":{"ar":["أول إصدار عام من تطبيق صحيح","مسح الوصل بالكاميرا أو من المعرض مع نتيجة فورية: مقبول أو مرفوض","دعم بنكيلي، مصرفي، السداد وبيم بنك","تنبيه عند مسح وصل تم قبوله سابقًا","العربية والفرنسية والإنجليزية"]}};
+    "notes":{"ar":["إذن البطارية: تظهر نافذة أندرويد، وإلا تُفتح إعدادات التطبيق مباشرة","يبدأ التقاط إشعارات البنك فور منح الإذن، دون إعادة تشغيل التطبيق","رقم الإصدار ظاهر في أسفل صفحة الإعدادات","يُثبَّت فوق الإصدار 1.0.0 مع الحفاظ على بياناتك"]}};
 
   var saved = null;
   try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
