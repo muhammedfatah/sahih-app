@@ -3,634 +3,539 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>صحيح | Sahih — تحميل التطبيق</title>
-<meta name="description" content="حمّل تطبيق صحيح للتحقق من وصولات التحويل البنكي في موريتانيا — طريقة التثبيت خطوة بخطوة.">
-<link rel="icon" href="assets/favicon.png">
+<title>صحيح | Sahih — تحقّق من وصولات التحويل</title>
+<meta name="description" content="صحيح تطبيق أندرويد للمتاجر في موريتانيا: صوّر وصل التحويل أو استورده، ويقارنه مع إشعارات بنكك على هاتفك ويعطيك النتيجة فورًا. Bankily · Masrvi · Sedad · BIMBANK · CLICK">
+<meta name="theme-color" content="#F1F2EE">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/sahih_icon_32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/brand/sahih_icon_48.png">
+<link rel="apple-touch-icon" href="assets/brand/sahih_icon_192.png">
 <meta property="og:title" content="Sahih | صحيح">
 <meta property="og:description" content="تحقّق من وصولات التحويل بثقة — Bankily · Masrvi · Sedad · BIMBANK · CLICK">
-<meta property="og:image" content="assets/icon.png">
+<meta property="og:image" content="assets/brand/sahih_icon_512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* Layout: one centred column; a hero with an animated phone that scans a
-   receipt, then numbered install steps (a real sequence), permissions,
-   updates and FAQ. Arabic first (RTL), fr/en switch to LTR. */
-:root {
-  --ink: #0F172A;
-  --muted: #5B6B7B;
-  --bg: #F4F8F9;
-  --surface: #FFFFFF;
-  --line: #DCE6EA;
-  --teal: #0E4D64;
-  --teal-2: #0A3A4C;
-  --mint: #21DDB5;
-  --mint-soft: #DDF8F1;
-  --amber: #B45309;
-  --amber-soft: #FEF3C7;
-  --red: #B91C1C;
-  --red-soft: #FEE2E2;
-  --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
-  --font-lat: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --r: 22px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ink: #E8F1F4; --muted: #9DB2BD; --bg: #06141C; --surface: #0D2230; --line: #1D3747;
-    --teal: #2E9BBA; --teal-2: #0E4D64; --mint: #21DDB5; --mint-soft: #0F3A35;
-    --amber: #FBBF24; --amber-soft: #3A2A0A; --red: #FCA5A5; --red-soft: #3B1515; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ink: #E8F1F4; --muted: #9DB2BD; --bg: #06141C; --surface: #0D2230; --line: #1D3747;
-  --teal: #2E9BBA; --teal-2: #0E4D64; --mint: #21DDB5; --mint-soft: #0F3A35;
-  --amber: #FBBF24; --amber-soft: #3A2A0A; --red: #FCA5A5; --red-soft: #3B1515; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font-ar); font-size: 16px; line-height: 1.75;
-  padding-inline: 16px; padding-block: 0 40px;
-}
-html[dir="ltr"] body { font-family: var(--font-lat); line-height: 1.65; }
-img { max-width: 100%; }
-a { color: var(--teal); }
-.wrap { max-width: 980px; margin-inline: auto; }
-h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
-h2 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); font-weight: 800; }
-h3 { font-size: 1.08rem; font-weight: 700; }
-p { margin: 0; }
-.muted { color: var(--muted); }
-.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .82rem; direction: ltr; unicode-bidi: isolate; word-break: break-all; }
-:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
-
-/* Top bar */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
-.brand img { width: 40px; height: 40px; border-radius: 11px; }
-.langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
-.langs button {
-  border: 0; background: transparent; color: var(--muted); font: 700 .85rem var(--font-lat);
-  padding: 7px 12px; border-radius: 999px; cursor: pointer;
-}
-.langs button[aria-pressed="true"] { background: var(--teal); color: #fff; }
-.langs button:lang(ar) { font-family: var(--font-ar); }
-
-/* Hero */
-.hero {
-  display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center;
-  background: linear-gradient(145deg, #0E4D64 0%, #0A3A4C 60%, #072C3A 100%);
-  color: #fff; border-radius: 30px; padding: clamp(22px, 5vw, 48px); overflow: hidden; position: relative;
-}
-.hero::after {
-  content: ""; position: absolute; inset-inline-end: -120px; top: -120px; width: 340px; height: 340px;
-  background: radial-gradient(circle, rgba(33,221,181,.28), transparent 65%); pointer-events: none;
-}
-.hero > * { min-width: 0; position: relative; z-index: 1; }
-.hero .phone { animation: float 6s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-8px); } }
-.pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem;
-  background: rgba(33,221,181,.16); color: #9CF3DF; border: 1px solid rgba(33,221,181,.35);
-  padding: 5px 12px; border-radius: 999px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(33,221,181,.7); animation: ping 2s infinite; }
-@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(33,221,181,0); } 100% { box-shadow: 0 0 0 0 rgba(33,221,181,0); } }
-.hero h1 { font-size: clamp(1.9rem, 5.2vw, 3rem); font-weight: 800; margin-block: 14px 10px; }
-.hero h1 span { color: var(--mint); }
-.hero .lead { color: #CFE3EA; font-size: 1.05rem; max-width: 52ch; }
-.banks { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 22px; }
-.banks span { font: 700 .8rem var(--font-lat); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 4px 10px; border-radius: 8px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; border: 0;
-  font: 800 1.05rem var(--font-ar); border-radius: 999px; padding: 15px 26px;
-}
-html[dir="ltr"] .btn { font-family: var(--font-lat); }
-.btn-main { background: var(--mint); color: #05303A; box-shadow: 0 10px 30px rgba(33,221,181,.35); transition: transform .15s ease, box-shadow .15s ease; }
-.btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(33,221,181,.45); }
-.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35); font-size: .95rem; padding: 13px 20px; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; color: #A9C6D0; font-size: .88rem; }
-.meta b { color: #fff; font-family: var(--font-lat); }
-.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-
-/* Animated phone */
-.phone {
-  width: min(250px, 70vw); aspect-ratio: 9 / 18.5; margin-inline: auto; border-radius: 38px; background: #06141C;
-  border: 8px solid #0B1F2A; box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
-  position: relative; overflow: hidden; max-width: 100%;
-}
-.phone .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 70px; height: 18px; border-radius: 10px; background: #0B1F2A; z-index: 3; }
-.screen { position: absolute; inset: 0; padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
-.receipt {
-  flex: 1; background: #fff; border-radius: 14px; padding: 14px 12px; position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 7px; color: #0F172A; direction: ltr;
-}
-.receipt .r-bank { font: 800 .8rem var(--font-lat); color: #0E7490; }
-.receipt .r-amt { font: 800 1.25rem var(--font-lat); }
-.receipt .r-line { height: 7px; border-radius: 4px; background: #E2E8F0; }
-.receipt .r-line.s { width: 60%; }
-.receipt .r-id { font: 600 .62rem ui-monospace, Consolas, monospace; color: #64748B; }
-.scanline {
-  position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 3px; background: var(--mint);
-  box-shadow: 0 0 16px 3px rgba(33,221,181,.75); top: 8%; animation: scan 2.4s ease-in-out infinite alternate;
-}
-@keyframes scan { to { top: 90%; } }
-.corners { position: absolute; inset: 0; pointer-events: none; }
-.corners i { position: absolute; width: 22px; height: 22px; border: 3px solid var(--mint); }
-.corners i:nth-child(1) { top: 4px; left: 4px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
-.corners i:nth-child(2) { top: 4px; right: 4px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
-.corners i:nth-child(3) { bottom: 4px; left: 4px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
-.corners i:nth-child(4) { bottom: 4px; right: 4px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
-.verdict {
-  display: flex; align-items: center; gap: 8px; justify-content: center; border-radius: 12px; padding: 10px;
-  background: rgba(16,185,129,.16); color: #6EE7B7; font-weight: 800; font-size: .92rem;
-  animation: verdict 4.8s ease-in-out infinite;
-}
-.verdict svg { width: 20px; height: 20px; }
-@keyframes verdict { 0%, 45% { opacity: .15; transform: scale(.96); } 55%, 95% { opacity: 1; transform: scale(1); } 100% { opacity: .15; } }
-
-/* Sections */
-section { margin-top: 44px; }
-.sec-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-.eyebrow { font: 800 .78rem var(--font-lat); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
-
-/* Steps — a real sequence, so numbered */
-.steps { display: grid; gap: 14px; counter-reset: step; }
-.step { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
-.step > div { min-width: 0; }
-.num {
-  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
-  background: var(--teal); color: #fff; font: 800 1.25rem var(--font-lat);
-}
-.step h3 { margin-bottom: 4px; }
-.step ol, .step ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 4px; }
-.path { display: inline; font-weight: 700; color: var(--ink); background: var(--mint-soft); padding: 1px 7px; border-radius: 6px; }
-.note { margin-top: 10px; border-radius: 14px; padding: 10px 14px; font-size: .92rem; display: flex; gap: 10px; align-items: flex-start; }
-.note svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
-.note.warn { background: var(--amber-soft); color: var(--amber); }
-.note.info { background: var(--mint-soft); color: var(--teal); }
-.note.danger { background: var(--red-soft); color: var(--red); }
-.note b { color: inherit; }
-
-
-/* Permissions grid */
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.perm { display: flex; gap: 14px; align-items: flex-start; }
-.perm > div { min-width: 0; }
-.ico { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--mint-soft); color: var(--teal); }
-.ico svg { width: 24px; height: 24px; }
-.tag { display: inline-block; font: 700 .72rem var(--font-lat); padding: 2px 8px; border-radius: 999px; margin-inline-start: 6px; vertical-align: middle; }
-.tag.req { background: var(--red-soft); color: var(--red); }
-.tag.opt { background: var(--line); color: var(--muted); }
-
-/* Version */
-.ver { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
-.ver > div { min-width: 0; }
-.ver-badge { width: 92px; height: 92px; border-radius: 24px; background: var(--teal); color: #fff; display: grid; place-items: center; text-align: center; font: 800 1.4rem var(--font-lat); line-height: 1.1; }
-.ver-badge small { display: block; font-size: .7rem; opacity: .75; font-weight: 700; }
-.ver ul { margin: 8px 0 0; padding-inline-start: 20px; }
-.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin-top: 14px; font-size: .9rem; }
-.kv dt { color: var(--muted); }
-.kv dd { margin: 0; font-weight: 700; min-width: 0; }
-.status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; margin-top: 10px; }
-
-/* FAQ */
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
-details + details { margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font: 800 1.2rem var(--font-lat); color: var(--teal); }
-details[open] summary::after { content: "–"; }
-details p { margin-top: 8px; color: var(--muted); }
-
-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
-
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero .phone { order: -1; width: min(210px, 62vw); }
-  .grid2 { grid-template-columns: 1fr; }
-  .ver { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .verdict { opacity: 1; }
-}
-</style>
+<!-- Stand-in for Thmanyah Sans (see the @font-face note in assets/site.css). IBM Plex Sans Arabic tops out at 700. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header class="top">
-    <a class="brand" href="#top" id="top"><img src="assets/icon.png" alt="" width="40" height="40"><span data-i="brand">صحيح | Sahih</span></a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
-      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
+<!-- Icon sprite: rounded outline icons, 1.75 stroke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+</svg>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div>
-      <span class="pill"><span class="dot"></span><span data-i="avail">متوفر الآن للأندرويد</span></span>
-      <h1 data-i-html="h1">تحقّق من <span>وصولات التحويل</span> بثقة</h1>
-      <p class="lead" data-i="lead">صوّر الوصل أو اختره من المعرض، ويقارنه صحيح مع إشعارات بنكك على هاتفك، ويعطيك النتيجة فورًا: مقبول أو مرفوض.</p>
-      <div class="banks" aria-label="Banks"><span>Bankily</span><span>Masrvi</span><span>Sedad</span><span>BIMBANK</span><span>CLICK</span></div>
-      <div class="cta">
-        <a class="btn btn-main" id="dl" href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i="download">تحميل التطبيق</span>
-        </a>
-        <a class="btn btn-ghost" href="#install" data-i="howto">طريقة التثبيت</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="صحيح Sahih"><img class="wm" src="assets/brand/sahih_wordmark_dark.png" alt="صحيح" width="83" height="30"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features" data-i="nav-features">المميزات</a>
+      <a href="#how" data-i="nav-how">كيف يعمل</a>
+      <a href="#pricing" data-i="nav-pricing">الاشتراك</a>
+      <a href="#faq" data-i="nav-faq">أسئلة شائعة</a>
+    </nav>
+    <div class="header-end">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" lang="ar" aria-pressed="true">ع</button>
+        <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
-      <div class="meta">
-        <span><span data-i="version">الإصدار</span> <b id="v-hero" class="ltr">1.0.2</b></span>
-        <span><span data-i="size">الحجم</span> <b id="s-hero" class="ltr">87 MB</b></span>
-        <span><span data-i="req">يتطلب</span> <b class="ltr">Android <span id="a-hero">7.0</span>+</b></span>
-      </div>
-    </div>
-    <div class="phone" aria-hidden="true">
-      <div class="notch"></div>
-      <div class="screen">
-        <div class="receipt">
-          <div class="r-bank">bimbank · Mobile</div>
-          <div class="r-line s"></div>
-          <div class="r-amt">100,00 MRU</div>
-          <div class="r-line"></div>
-          <div class="r-line s"></div>
-          <div class="r-id">30666668</div>
-          <div class="r-id">20:37:38 29-09-2026</div>
-          <div class="r-id">TR0721657791</div>
-          <div class="scanline"></div>
-          <div class="corners"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="verdict">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#10B981"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i="accepted">وصل صحيح</span>
-        </div>
-      </div>
+      <a class="btn btn-lime btn-sm header-cta" href="download.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-short" data-i="cta-short">تحميل</span><span class="lbl-long" data-i="cta-long">تحميل التطبيق</span></a>
     </div>
   </div>
+</header>
 
-  <!-- Install steps -->
-  <section id="install">
-    <div class="sec-head">
-      <span class="eyebrow" data-i="e-install">التثبيت</span>
-      <h2 data-i="t-install">طريقة التثبيت خطوة بخطوة</h2>
-      <p class="muted" data-i="s-install">التطبيق يُثبَّت مباشرة من ملف APK (ليس من متجر Google Play). اتبع الخطوات بالترتيب، تستغرق حوالي دقيقتين.</p>
-    </div>
-    <div class="steps">
-      <div class="step card reveal">
-        <div class="num">1</div>
-        <div>
-          <h3 data-i="st1">حمّل الملف</h3>
-          <p data-i="st1p">اضغط على زر «تحميل التطبيق» من هاتف الأندرويد. سيُحفظ الملف Sahih.apk في مجلد التنزيلات.</p>
-          <div class="note warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="st1n">قد يظهر تنبيه «هذا النوع من الملفات قد يضرّ بجهازك». اضغط «تنزيل على أي حال» — الملف من المصدر الرسمي لتطبيق صحيح.</span></div>
-        </div>
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="chip lime"><svg class="i i-sm" aria-hidden="true"><use href="#i-phone"/></svg><span data-i="avail">متوفر الآن للأندرويد</span></span>
+      <h1 style="margin-top:18px"><span data-i-html="h1">تحقّق من <span class="hl">وصولات التحويل</span> بثقة</span> <span class="badge-check" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></h1>
+      <p class="lead" data-i="lead">صوّر الوصل أو اختره من المعرض، فيقرأ صحيح المبلغ والمرجع ويقارنه مع إشعارات بنكك على هاتفك، ثم يعطيك النتيجة فورًا.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">تحميل التطبيق (APK)</span></a>
+        <a class="btn btn-dark" href="#how"><span data-i="howworks">كيف يعمل</span></a>
       </div>
+      <p class="meta-line">
+        <span><span data-i="version">الإصدار</span> <b class="ltr" data-v="latest">1.0.2</b></span>
+        <span><span data-i="size">الحجم</span> <b class="ltr" data-v="size">87 MB</b></span>
+        <span><span data-i="req">يتطلب</span> <b class="ltr">Android <span data-v="min">7.0</span>+</b></span>
+        <a href="download.html" data-i="dl-page-link">صفحة التحميل والتثبيت</a>
+      </p>
+      <ul class="trust">
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span data-i="tr1">التحقق يتم على هاتفك</span></li>
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span data-i="tr2">الإشعارات والوصولات لا تغادر جهازك</span></li>
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-file-check"/></svg></span><span data-i="tr3">ملف APK مباشر مع بصمة SHA-256</span></li>
+      </ul>
 
-      <div class="step card reveal">
-        <div class="num">2</div>
-        <div>
-          <h3 data-i="st2">اسمح بتثبيت التطبيقات من هذا المصدر</h3>
-          <p data-i="st2p">افتح الملف من إشعار التنزيل أو من تطبيق «الملفات». عند أول مرة يطلب أندرويد السماح:</p>
-          <ol>
-            <li data-i="st2a">اضغط «الإعدادات» في النافذة التي تظهر.</li>
-            <li data-i-html="st2b">فعّل <span class="path">السماح من هذا المصدر</span> للمتصفح (Chrome) أو لتطبيق الملفات.</li>
-            <li data-i="st2c">ارجع بزر الرجوع، ثم اضغط «تثبيت».</li>
-          </ol>
-          <div class="note info"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i-html="st2n">حسب الهاتف قد يكون الاسم: <b>تثبيت التطبيقات غير المعروفة</b> (سامسونج: الإعدادات ← التطبيقات ← القائمة ⋮ ← الوصول الخاص ← تثبيت التطبيقات غير المعروفة).</span></div>
+      <!-- Phone trio (sample data, decorative) -->
+      <div class="phones" aria-hidden="true">
+        <div class="phone side">
+          <div class="screen">
+            <div class="sbar"><span>10:42</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="assets/brand/sahih_icon_192.png" alt=""><b data-i="m-result">النتيجة</b></span></div>
+            <div class="res">
+              <div class="big"><svg class="i"><use href="#i-check"/></svg></div>
+              <h4 data-i="s-ok">وصل صحيح</h4>
+              <p data-i="s-ok-d">وجدنا إشعارًا بنكيًا مطابقًا على هاتفك</p>
+            </div>
+            <div class="kvs">
+              <div><span data-i="m-amount">المبلغ</span><b>12 000 MRU</b></div>
+              <div><span data-i="m-bank">البنك</span><b>Bankily</b></div>
+              <div><span data-i="m-ref">المرجع</span><b>TR0721657791</b></div>
+              <div><span data-i="m-time">الوقت</span><b>10:42</b></div>
+            </div>
+            <div class="fake-btn" data-i="m-again">امسح وصلًا آخر</div>
+          </div>
         </div>
-      </div>
 
-      <div class="step card reveal">
-        <div class="num">3</div>
-        <div>
-          <h3 data-i="st3">إذا ظهر Google Play Protect</h3>
-          <p data-i="st3p">لأن التطبيق غير منشور على المتجر، قد يعرض Play Protect تحذير «تطبيق غير معروف». الحل الأبسط:</p>
-          <ol>
-            <li data-i-html="st3a">اضغط <span class="path">مزيد من التفاصيل</span> ثم <span class="path">التثبيت على أي حال</span>.</li>
-          </ol>
-          <p style="margin-top:10px" data-i="st3q">إذا منع Play Protect التثبيت تمامًا، أوقف الفحص مؤقتًا فقط:</p>
-          <ol>
-            <li data-i-html="st3b">افتح <span class="path">Google Play</span> ← اضغط صورة حسابك ← <span class="path">Play Protect</span>.</li>
-            <li data-i-html="st3c">اضغط ⚙ (الإعدادات) وأوقف <span class="path">فحص التطبيقات باستخدام Play Protect</span>.</li>
-            <li data-i="st3d">ثبّت صحيح.</li>
-            <li data-i-html="st3e"><b>أعد تفعيل الفحص فورًا</b> من نفس المكان.</li>
-          </ol>
-          <div class="note danger"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 3v6c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V6l8-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="st3n">لا تترك Play Protect متوقفًا: فهو يحمي هاتفك من التطبيقات الضارة. أوقفه فقط أثناء تثبيت صحيح ثم فعّله مباشرة.</span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="sbar"><span>10:45</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="assets/brand/sahih_icon_192.png" alt=""><b data-i="m-today">اليوم</b></span><span class="av"><svg class="i"><use href="#i-user"/></svg></span></div>
+            <div class="sum">
+              <div class="lbl" data-i="m-total">مجموع المقبول اليوم</div>
+              <div class="money">48 500 <small>MRU</small></div>
+              <div class="mini">
+                <div><b>14</b><span data-i="m-acc">مقبولة</span></div>
+                <div><b>1</b><span data-i="m-rev">للمراجعة</span></div>
+                <div><b>1</b><span data-i="m-refd">مرفوضة</span></div>
+              </div>
+            </div>
+            <div class="scanbar">
+              <span class="ic"><svg class="i"><use href="#i-scan"/></svg></span>
+              <span class="grow" data-i="m-scan">مسح وصل</span>
+              <span class="ic alt"><svg class="i"><use href="#i-image"/></svg></span>
+            </div>
+            <div class="list-h"><b data-i="m-latest">آخر الوصولات</b><span data-i="m-all">عرض الكل</span></div>
+            <div class="rows">
+              <div class="row"><img class="logo" src="assets/banks/bankily_logo.png" alt=""><div class="txt"><b>12 000 MRU</b><span>Bankily · 10:42</span></div><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="p-ok">صحيح</span></span></div>
+              <div class="row"><img class="logo" src="assets/banks/masrvi_logo.png" alt=""><div class="txt"><b>3 500 MRU</b><span>Masrvi · 10:15</span></div><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="p-ok">صحيح</span></span></div>
+              <div class="row"><img class="logo" src="assets/banks/bimbank_logo.png" alt=""><div class="txt"><b>7 000 MRU</b><span>BIMBANK · 09:58</span></div><span class="st st-dup"><svg class="i"><use href="#i-copy"/></svg><span data-i="p-dup">مقبول سابقًا</span></span></div>
+              <div class="row"><img class="logo" src="assets/banks/sedad_logo.png" alt=""><div class="txt"><b>2 000 MRU</b><span>Sedad · 09:30</span></div><span class="st st-review"><svg class="i"><use href="#i-eye"/></svg><span data-i="p-review">للمراجعة</span></span></div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="step card reveal">
-        <div class="num">4</div>
-        <div>
-          <h3 data-i="st4">افتح التطبيق وأنشئ حسابك</h3>
-          <p data-i="st4p">افتح «صحيح» من قائمة التطبيقات، اختر لغتك (العربية، الفرنسية أو الإنجليزية)، ثم سجّل الدخول أو أنشئ حسابًا برقم هاتفك.</p>
-        </div>
-      </div>
-
-      <div class="step card reveal">
-        <div class="num">5</div>
-        <div>
-          <h3 data-i="st5">امنح الأذونات</h3>
-          <p data-i="st5p">صفحة «الأذونات» في التطبيق تفتح لك كل إعداد مباشرة. التفاصيل في القسم التالي.</p>
-        </div>
-      </div>
-
-      <div class="step card reveal">
-        <div class="num">6</div>
-        <div>
-          <h3 data-i="st6">اختر بنوكك وجرّب</h3>
-          <p data-i-html="st6p">من <span class="path">الإعدادات ← بنوكي</span> فعّل البنوك التي تستعملها. ثم اضغط «مسح وصل» واختر صورة الوصل: تظهر النتيجة مباشرة.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Permissions -->
-  <section id="permissions">
-    <div class="sec-head">
-      <span class="eyebrow" data-i="e-perm">الأذونات</span>
-      <h2 data-i="t-perm">الأذونات المطلوبة ولماذا</h2>
-      <p class="muted" data-i="s-perm">إشعارات البنك والوصولات التي تفحصها تبقى على هاتفك ولا تُرسَل إلى أي خادم. لا يُرسَل إلى خادم صحيح إلا حسابك (الاسم ورقم الهاتف) ووصل تحويل الاشتراك عندما ترسله للدفع.</p>
-    </div>
-    <div class="grid2">
-      <div class="card perm reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9zM10 21a2 2 0 004 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div>
-          <h3><span data-i="p1">الوصول إلى الإشعارات</span><span class="tag req" data-i="required">ضروري</span></h3>
-          <p class="muted" data-i="p1p">ليقرأ صحيح إشعارات بنكك ويقارنها بالوصل. بدونه لا يمكن التحقق.</p>
-          <ol>
-            <li data-i-html="p1a"><span class="path">الإعدادات ← الإشعارات ← الوصول إلى الإشعارات</span> (أو «الوصول إلى الإشعارات» في البحث).</li>
-            <li data-i="p1b">فعّل «صحيح» ووافق على التنبيه.</li>
-          </ol>
-          <div class="note warn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i-html="p1n"><b>أندرويد 13 وما بعده:</b> إذا كان الخيار رماديًا، افتح <span class="path">الإعدادات ← التطبيقات ← صحيح</span> ← القائمة ⋮ في الأعلى ← <span class="path">السماح بالإعدادات المقيّدة</span>، ثم أعد المحاولة.</span></div>
-        </div>
-      </div>
-      <div class="card perm reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-3h6l2 3h3v11H4V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2"/></svg></div>
-        <div>
-          <h3><span data-i="p2">الكاميرا</span><span class="tag req" data-i="required">ضروري</span></h3>
-          <p class="muted" data-i="p2p">لتصوير الوصل. تُطلب عند أول ضغط على زر الكاميرا — اضغط «السماح».</p>
-        </div>
-      </div>
-      <div class="card perm reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
-        <div>
-          <h3><span data-i="p3">الصور</span><span class="tag opt" data-i="optional">عند الحاجة</span></h3>
-          <p class="muted" data-i="p3p">لاختيار لقطة شاشة الوصل من المعرض. يُطلب تلقائيًا عند استعمال «استيراد من المعرض».</p>
-        </div>
-      </div>
-      <div class="card perm reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 7h4M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div>
-          <h3><span data-i="p4">تحسين البطارية</span><span class="tag opt" data-i="recommended">مستحسن</span></h3>
-          <p class="muted" data-i="p4p">حتى لا يوقف النظام استقبال الإشعارات في الخلفية.</p>
-          <ol>
-            <li data-i-html="p4a"><span class="path">الإعدادات ← التطبيقات ← صحيح ← البطارية</span> ← اختر <span class="path">غير مقيّد</span>.</li>
-          </ol>
+        <div class="phone side">
+          <div class="screen">
+            <div class="sbar"><span>10:50</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="assets/brand/sahih_icon_192.png" alt=""><b data-i="m-stats">الإحصائيات</b></span></div>
+            <div class="seg"><span data-i="m-d">اليوم</span><span class="on" data-i="m-w">الأسبوع</span><span data-i="m-m">الشهر</span></div>
+            <div class="chart">
+              <div class="lbl muted" data-i="m-week">مجموع الأسبوع</div>
+              <div class="money">286 000 <small>MRU</small></div>
+              <div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:92%"></i></div>
+            </div>
+            <div class="legend">
+              <div><span class="dot" style="background:var(--ok)"></span><span data-i="m-acc">مقبولة</span><b>82</b></div>
+              <div><span class="dot rev"></span><span data-i="m-rev">للمراجعة</span><b>3</b></div>
+              <div><span class="dot" style="background:var(--danger)"></span><span data-i="m-refd">مرفوضة</span><b>4</b></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Version & updates -->
-  <section id="updates">
-    <div class="sec-head">
-      <span class="eyebrow" data-i="e-upd">التحديثات</span>
-      <h2 data-i="t-upd">الإصدار المتوفر الآن</h2>
+  <!-- Supported banks -->
+  <section class="banks" aria-labelledby="banks-t">
+    <div class="container">
+      <p class="banks-title" id="banks-t" data-i="banks-t">يعمل مع وصولات وإشعارات هذه البنوك</p>
+      <ul class="banks-row">
+        <li><img class="bank-logo" src="assets/banks/bankily_logo.png" alt="" width="72" height="72">Bankily</li>
+        <li><img class="bank-logo" src="assets/banks/masrvi_logo.png" alt="" width="72" height="72">Masrvi</li>
+        <li><img class="bank-logo" src="assets/banks/sedad_logo.png" alt="" width="72" height="72">Sedad</li>
+        <li><img class="bank-logo" src="assets/banks/bimbank_logo.png" alt="" width="72" height="72">BIMBANK</li>
+        <li><img class="bank-logo" src="assets/banks/click_logo.png" alt="" width="72" height="72">CLICK</li>
+      </ul>
+      <p class="banks-note" data-i="banks-note">صحيح تطبيق مستقل وغير تابع لهذه البنوك. الأسماء والشعارات لبيان البنوك المدعومة فقط.</p>
     </div>
-    <div class="card ver reveal">
-      <div class="ver-badge"><div><small>v</small><span id="v-badge">1.0.2</span></div></div>
-      <div>
-        <h3><span data-i="latest">آخر إصدار</span> · <span id="v-date" class="muted ltr">2026-10-01</span></h3>
-        <ul id="v-notes"></ul>
-        <dl class="kv">
-          <dt data-i="size">الحجم</dt><dd><span id="v-size" class="ltr">87 MB</span></dd>
-          <dt data-i="req">يتطلب</dt><dd><span class="ltr">Android <span id="v-min">7.0</span>+</span></dd>
-          <dt>SHA-256</dt><dd class="mono" id="v-sha">f8f77728bb7665342635b60bed8c2405ecc0fce193b2a90a4d42ca119002c064</dd>
-        </dl>
-        <div class="status" id="v-status"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" style="padding-top:24px">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-feat">المميزات</span>
+        <h2 class="h2" data-i-html="t-feat">كل ما تحتاجه <span class="hl">للتأكد</span> من الدفع قبل تسليم الطلب</h2>
+        <p class="lead" data-i="s-feat">صحيح مصمم للمتاجر في موريتانيا: يستعمله الموظف عند الصندوق ليتحقق من وصل التحويل الذي يعرضه الزبون.</p>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg></span>
+            <h3 data-i="f1">صوّر الوصل أو استورده من المعرض</h3>
+            <p class="lead" data-i="f1p">التقط صورة الوصل بالكاميرا أو اختر لقطة الشاشة من المعرض. يقرأ صحيح المبلغ ورقم المرجع تلقائيًا، دون كتابة يدوية.</p>
+            <ul class="ticks">
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1a">وصولات Bankily وMasrvi وSedad وBIMBANK وCLICK</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1b">قراءة المبلغ والمرجع تلقائيًا</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1c">بالعربية والفرنسية والإنجليزية</span></li>
+            </ul>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="receipt-mock">
+                <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                <div class="bk"><img src="assets/banks/bankily_logo.png" alt="">Bankily</div>
+                <div class="ln s"></div>
+                <div class="amt">12 000,00 MRU</div>
+                <div class="ln"></div>
+                <div class="ref">TR0721657791 · 10:42</div>
+              </div>
+              <div class="extract">
+                <span class="chip lime"><svg class="i i-sm"><use href="#i-banknote"/></svg><span data-i="m-amount">المبلغ</span> <b>12 000 MRU</b></span>
+                <span class="chip lime"><svg class="i i-sm"><use href="#i-tag"/></svg><span data-i="m-ref">المرجع</span> <b>TR0721657791</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat rev">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3 data-i="f2">يقارن الوصل مع إشعارات بنكك</h3>
+            <p class="lead" data-i="f2p">يقرأ صحيح إشعارات تطبيق البنك على هاتفك ويطابقها مع الوصل، ثم يعطيك النتيجة فورًا. الإشعارات وصور الوصولات تبقى على هاتفك ولا تُرسَل إلى أي خادم.</p>
+            <ul class="ticks">
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f2a">نتيجة واضحة: صحيح، مرفوض أو يحتاج إلى مراجعة</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f2b">التحقق كله يتم على هاتفك</span></li>
+            </ul>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard">
+                <div class="t"><img src="assets/banks/bankily_logo.png" alt="">Bankily · <span data-i="m-notif">إشعار</span> · 10:42</div>
+                <div class="money">12 000 <small>MRU</small></div>
+              </div>
+              <div class="link-line"><svg class="i i-sm"><use href="#i-link"/></svg><span data-i="m-match">إشعار مطابق</span></div>
+              <div class="mcard white">
+                <div class="t"><svg class="i i-sm"><use href="#i-file-check"/></svg><span data-i="m-receipt">الوصل</span> · TR0721657791</div>
+                <div class="money">12 000 <small>MRU</small></div>
+                <div style="margin-top:10px"><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="s-ok">وصل صحيح</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span>
+            <h3 data-i="f3">ينبّهك إلى الوصل المكرر</h3>
+            <p class="lead" data-i="f3p">إذا عُرض عليك وصل سبق التحقق منه، أو استُخدم إشعاره المطابق لوصل آخر، ينبّهك صحيح حتى لا تقبل نفس التحويل مرتين.</p>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard white">
+                <div class="t"><img src="assets/banks/masrvi_logo.png" alt="">Masrvi · TR0698203315 · 10:15</div>
+                <div class="money">3 500 <small>MRU</small></div>
+                <div style="margin-top:10px"><span class="st st-dup"><svg class="i"><use href="#i-copy"/></svg><span data-i="s-dup">وصل مقبول سابقًا</span></span></div>
+              </div>
+              <div class="alert-card"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i="s-dup-d">هذا الوصل صحيح لكنه قُبل سابقًا — لا تقبله مرة ثانية</span></div>
+              <div class="alert-card"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i="m-used">الإشعار المطابق استُخدم سابقًا لوصل آخر</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat rev">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3 data-i="f4">سجل كامل وإحصائيات</h3>
+            <p class="lead" data-i="f4p">كل وصل تفحصه يُحفظ في السجل مع نتيجته، وتعرض صفحة الإحصائيات المجموع وعدد الوصولات المقبولة والمرفوضة وما يحتاج إلى مراجعة.</p>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard white">
+                <div class="t"><svg class="i i-sm"><use href="#i-chart"/></svg><span data-i="m-week">مجموع الأسبوع</span></div>
+                <div class="money">286 000 <small>MRU</small></div>
+                <div class="bars" style="height:90px"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:92%"></i></div>
+              </div>
+              <div class="legend" style="margin-top:0">
+                <div><span class="dot" style="background:var(--ok)"></span><span data-i="m-acc">مقبولة</span><b>82</b></div>
+                <div><span class="dot rev"></span><span data-i="m-rev">للمراجعة</span><b>3</b></div>
+                <div><span class="dot" style="background:var(--danger)"></span><span data-i="m-refd">مرفوضة</span><b>4</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="card reveal" style="margin-top:14px">
-      <h3 data-i="how-upd">كيف أحدّث التطبيق؟</h3>
-      <ol style="margin:8px 0 0;padding-inline-start:20px;display:grid;gap:4px">
-        <li data-i="u1">افتح التطبيق وانظر إلى رقم الإصدار في أسفل صفحة الإعدادات.</li>
-        <li data-i="u2">إذا كان الرقم هنا أحدث، اضغط «تحميل التطبيق» وثبّت الملف الجديد فوق القديم — لا حاجة لحذف التطبيق، وتبقى بياناتك.</li>
-        <li data-i="u3">إذا ظهرت رسالة «لم يتم تثبيت التطبيق»، احذف النسخة القديمة أولًا ثم ثبّت الجديدة.</li>
+  </section>
+
+  <!-- Status explainer -->
+  <section class="section" id="statuses" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-st">النتائج</span>
+        <h2 class="h2" data-i="t-st">أربع نتائج واضحة، لا مجال للتخمين</h2>
+      </div>
+      <div class="status-list">
+        <div class="status-item"><span class="st st-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i="s-ok">وصل صحيح</span></span><p data-i="s-ok-x">وجدنا إشعارًا بنكيًا مطابقًا على هاتفك.</p></div>
+        <div class="status-item"><span class="st st-dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-i="s-dup">وصل مقبول سابقًا</span></span><p data-i="s-dup-x">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></div>
+        <div class="status-item"><span class="st st-review"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span data-i="s-rev">يحتاج إلى مراجعة</span></span><p data-i="s-rev-x">المبلغ والوقت مطابقان — تحقّق من التفاصيل قبل القبول.</p></div>
+        <div class="status-item"><span class="st st-ref"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-i="s-ref">وصل مرفوض</span></span><p data-i="s-ref-x">لا يوجد إشعار مطابق في هاتفك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-how">كيف يعمل</span>
+        <h2 class="h2" data-i-html="t-how">ثلاث خطوات <span class="hl">وتبدأ</span></h2>
+      </div>
+      <ol class="steps3">
+        <li><span class="num">1</span><h3 data-i="h1t">حمّل التطبيق وأنشئ حسابك</h3><p data-i="h1p">ثبّت ملف APK، ثم سجّل برقم هاتفك. تبدأ تجربة مجانية لمدة 24 ساعة.</p></li>
+        <li><span class="num">2</span><h3 data-i="h2t">امنح الأذونات واختر بنوكك</h3><p data-i="h2p">فعّل الوصول إلى الإشعارات، ثم اختر من «بنوكي» البنوك التي تستعملها.</p></li>
+        <li><span class="num">3</span><h3 data-i="h3t">امسح الوصل</h3><p data-i="h3p">صوّر الوصل أو اختره من المعرض: تظهر النتيجة مباشرة.</p></li>
       </ol>
+      <div class="cta-row">
+        <a class="btn btn-line" href="download.html#install"><span data-i="guide">دليل التثبيت خطوة بخطوة</span><svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing / trial -->
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-pr">الاشتراك</span>
+        <h2 class="h2" data-i-html="t-pr">جرّب <span class="hl">مجانًا</span>، ثم اختر اشتراكك</h2>
+      </div>
+      <div class="price-grid">
+        <div class="card price-card hi">
+          <span class="ichip lg" style="background:var(--white)"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <h3 data-i="pr1">تجربة مجانية 24 ساعة</h3>
+          <p data-i="pr1p">أنشئ حسابك برقم الهاتف وجرّب التطبيق مجانًا لمدة 24 ساعة.</p>
+        </div>
+        <div class="card price-card">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <h3 data-i="pr2">اشتراك على مقاسك</h3>
+          <div class="plans"><span class="chip" data-i="pl1">شهري</span><span class="chip" data-i="pl2">3 أشهر</span><span class="chip" data-i="pl3">سنوي</span></div>
+          <p data-i="pr2p">اختر المدة التي تناسبك من صفحة الاشتراك في التطبيق.</p>
+        </div>
+        <div class="card price-card">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg></span>
+          <h3 data-i="pr3">الدفع بتحويل بنكي</h3>
+          <ul class="pay-steps">
+            <li><span class="n">1</span><span data-i="ps1">حوّل مبلغ الاشتراك</span></li>
+            <li><span class="n">2</span><span data-i="ps2">أرسل وصل التحويل من التطبيق</span></li>
+            <li><span class="n">3</span><span data-i="ps3">يُفعَّل حسابك خلال 24 ساعة</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note-line"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-i="pr-note">الأسعار الحالية معروضة داخل التطبيق في صفحة الاشتراك.</span></p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
-    <div class="sec-head">
-      <span class="eyebrow" data-i="e-faq">أسئلة شائعة</span>
-      <h2 data-i="t-faq">أسئلة شائعة</h2>
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-faq">أسئلة شائعة</span>
+        <h2 class="h2" data-i="t-faq">أسئلة شائعة</h2>
+      </div>
+      <div class="faq">
+        <details><summary><span data-i="q1">هل التطبيق آمن؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 المنشورة في <a href="download.html#file">صفحة التحميل</a> مع الملف الذي نزّلته.</p></div></details>
+        <details><summary><span data-i="q2">لماذا ليس على Google Play؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a2">النشر على المتجر قيد التحضير. إلى ذلك الحين يُوزَّع التطبيق من هذا الموقع الرسمي فقط.</p></div></details>
+        <details><summary><span data-i="q3">هل يوجد إصدار للآيفون؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a3">ليس بعد. قراءة إشعارات البنوك غير مسموحة على iOS، لذلك الإصدار الحالي خاص بالأندرويد.</p></div></details>
+        <details><summary><span data-i="q4">التطبيق لا يلتقط إشعارات البنك</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a4">تأكد من تفعيل «الوصول إلى الإشعارات»، ومن تفعيل بنكك في «بنوكي»، ومن إيقاف تحسين البطارية لصحيح، ومن تفعيل إشعارات تطبيق البنك نفسه.</p></div></details>
+        <details><summary><span data-i="q5">ماذا يعني «وصل مقبول سابقًا»؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a5">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></div></details>
+        <details><summary><span data-i="q6">كيف أدفع الاشتراك؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a6">بعد التجربة المجانية (24 ساعة) اختر اشتراكًا شهريًا أو لثلاثة أشهر أو سنويًا، وادفع بتحويل بنكي ثم أرسل الوصل من التطبيق. يُفعَّل حسابك خلال 24 ساعة. الأسعار معروضة في صفحة الاشتراك داخل التطبيق.</p></div></details>
+        <details><summary><span data-i="q7">كيف أحدّث التطبيق؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a7">حمّل الإصدار الجديد وثبّته فوق القديم: لا حاجة لحذف التطبيق، وتبقى بياناتك. التفاصيل في <a href="download.html#updates">صفحة التحميل</a>.</p></div></details>
+      </div>
     </div>
-    <details class="reveal"><summary data-i="q1">هل التطبيق آمن؟</summary><p data-i="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 أعلاه مع الملف الذي نزّلته.</p></details>
-    <details class="reveal"><summary data-i="q2">لماذا ليس على Google Play؟</summary><p data-i="a2">النشر على المتجر قيد التحضير. إلى ذلك الحين يُوزَّع التطبيق من هذه الصفحة الرسمية فقط.</p></details>
-    <details class="reveal"><summary data-i="q3">هل يوجد إصدار للآيفون؟</summary><p data-i="a3">ليس بعد. قراءة إشعارات البنوك غير مسموحة على iOS، لذلك الإصدار الحالي خاص بالأندرويد.</p></details>
-    <details class="reveal"><summary data-i="q4">التطبيق لا يلتقط إشعارات البنك</summary><p data-i="a4">تأكد من تفعيل «الوصول إلى الإشعارات»، ومن تفعيل بنكك في «بنوكي»، ومن إيقاف تحسين البطارية لصحيح، ومن تفعيل إشعارات تطبيق البنك نفسه.</p></details>
-    <details class="reveal"><summary data-i="q5">ماذا يعني «وصل مقبول سابقًا»؟</summary><p data-i="a5">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></details>
   </section>
 
-  <footer>
-    <span data-i="foot">صحيح — التحقق من وصولات التحويل في موريتانيا</span>
-    <span><span data-i="version">الإصدار</span> <span id="v-foot">1.0.2</span></span>
-  </footer>
-</div>
+  <!-- Final CTA -->
+  <section class="container" style="padding-bottom:0">
+    <div class="cta-band">
+      <img class="band-logo" src="assets/brand/sahih_wordmark_white.png" alt="صحيح" width="121" height="44">
+      <h2 data-i-html="cta-t">جاهز لتتحقق من <span class="hl">أول وصل</span>؟</h2>
+      <p data-i="cta-p">حمّل صحيح، أنشئ حسابك برقم هاتفك، وابدأ تجربتك المجانية لمدة 24 ساعة.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">تحميل التطبيق (APK)</span></a>
+        <a class="btn btn-ghost-dark" href="download.html"><span data-i="cta-install">تعليمات التثبيت</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="assets/brand/sahih_wordmark_white.png" alt="صحيح" width="99" height="36">
+        <p data-i="foot-tag">التحقق من وصولات التحويل للمتاجر في موريتانيا.</p>
+      </div>
+      <div>
+        <h4 data-i="foot-site">الموقع</h4>
+        <ul class="foot-links">
+          <li><a href="#features" data-i="nav-features">المميزات</a></li>
+          <li><a href="#how" data-i="nav-how">كيف يعمل</a></li>
+          <li><a href="#pricing" data-i="nav-pricing">الاشتراك</a></li>
+          <li><a href="#faq" data-i="foot-faq">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="foot-app">التطبيق</h4>
+        <ul class="foot-links">
+          <li><a href="download.html" data-i="foot-dl">تحميل ملف APK</a></li>
+          <li><a href="download.html#install" data-i="foot-install">التثبيت</a></li>
+          <li><a href="download.html#permissions" data-i="foot-perm">الأذونات</a></li>
+          <li><a href="download.html#updates" data-i="foot-updates">التحديثات</a></li>
+          <li><a href="privacy.html">Privacy · الخصوصية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i="foot-android">أندرويد فقط · يُوزَّع كملف APK مباشر، ليس على Google Play</span>
+      <span><span data-i="version">الإصدار</span> <span class="ltr" data-v="latest">1.0.2</span></span>
+    </div>
+  </div>
+</footer>
 
 <script>
-(function () {
-  document.documentElement.classList.add('js');
-
-  // Arabic is the base language; a missing French/English string falls back to it.
-  var T = {
-    fr: {
-      brand: 'Sahih | صحيح', avail: 'Disponible maintenant sur Android',
-      h1: 'Vérifiez vos <span>reçus de virement</span> en toute confiance',
-      lead: 'Photographiez le reçu ou choisissez-le dans la galerie : Sahih le compare aux notifications de votre banque sur votre téléphone et vous donne le verdict tout de suite, accepté ou refusé.',
-      download: 'Télécharger l’application', howto: 'Comment installer', version: 'Version', size: 'Taille', req: 'Requiert',
-      accepted: 'Reçu accepté',
-      'e-install': 'Installation', 't-install': 'Installation étape par étape',
-      's-install': 'L’application s’installe directement depuis un fichier APK (pas depuis Google Play). Suivez les étapes dans l’ordre : environ deux minutes.',
-      st1: 'Téléchargez le fichier', st1p: 'Touchez « Télécharger l’application » depuis votre téléphone Android. Le fichier Sahih.apk est enregistré dans Téléchargements.',
-      st1n: 'Un avertissement « Ce type de fichier peut nuire à votre appareil » peut s’afficher. Touchez « Télécharger quand même » : le fichier vient de la source officielle de Sahih.',
-      st2: 'Autorisez l’installation depuis cette source', st2p: 'Ouvrez le fichier depuis la notification de téléchargement ou l’application Fichiers. La première fois, Android demande l’autorisation :',
-      st2a: 'Touchez « Paramètres » dans la fenêtre qui s’affiche.', st2b: 'Activez <span class="path">Autoriser cette source</span> pour le navigateur (Chrome) ou l’application Fichiers.',
-      st2c: 'Revenez en arrière, puis touchez « Installer ».',
-      st2n: 'Selon le téléphone, le réglage s’appelle <b>Installer des applis inconnues</b> (Samsung : Paramètres → Applications → menu ⋮ → Accès spécial → Installer des applis inconnues).',
-      st3: 'Si Google Play Protect s’affiche', st3p: 'Comme l’application n’est pas sur le Play Store, Play Protect peut afficher « Application inconnue ». Le plus simple :',
-      st3a: 'Touchez <span class="path">Plus de détails</span> puis <span class="path">Installer quand même</span>.',
-      st3q: 'Si Play Protect bloque complètement l’installation, suspendez l’analyse uniquement le temps d’installer :',
-      st3b: 'Ouvrez <span class="path">Google Play</span> → touchez votre photo de profil → <span class="path">Play Protect</span>.',
-      st3c: 'Touchez ⚙ (Paramètres) et désactivez <span class="path">Analyser les applications avec Play Protect</span>.',
-      st3d: 'Installez Sahih.', st3e: '<b>Réactivez l’analyse tout de suite</b> au même endroit.',
-      st3n: 'Ne laissez pas Play Protect désactivé : il protège votre téléphone contre les applications malveillantes. Coupez-le seulement pendant l’installation de Sahih, puis réactivez-le.',
-      st4: 'Ouvrez l’application et créez votre compte', st4p: 'Ouvrez « Sahih » depuis vos applications, choisissez votre langue (arabe, français ou anglais), puis connectez-vous ou créez un compte avec votre numéro.',
-      st5: 'Accordez les autorisations', st5p: 'La page « Autorisations » de l’application ouvre chaque réglage directement. Détails dans la section suivante.',
-      st6: 'Choisissez vos banques et essayez', st6p: 'Dans <span class="path">Paramètres → Mes banques</span>, activez les banques que vous utilisez. Puis touchez « Scanner un reçu » et choisissez l’image du reçu : le verdict s’affiche directement.',
-      'e-perm': 'Autorisations', 't-perm': 'Autorisations nécessaires et pourquoi',
-      's-perm': 'Les notifications bancaires et les reçus que vous scannez restent sur votre téléphone et ne sont envoyés à aucun serveur. Seuls votre compte (nom et téléphone) et le reçu de virement de l’abonnement, quand vous l’envoyez pour payer, vont au serveur Sahih.',
-      required: 'Obligatoire', optional: 'Si besoin', recommended: 'Conseillé',
-      p1: 'Accès aux notifications', p1p: 'Pour que Sahih lise les notifications de votre banque et les compare au reçu. Sans lui, aucune vérification.',
-      p1a: '<span class="path">Paramètres → Notifications → Accès aux notifications</span> (ou cherchez « Accès aux notifications »).',
-      p1b: 'Activez « Sahih » et confirmez.',
-      p1n: '<b>Android 13 et plus :</b> si l’option est grisée, ouvrez <span class="path">Paramètres → Applications → Sahih</span> → menu ⋮ en haut → <span class="path">Autoriser les paramètres restreints</span>, puis réessayez.',
-      p2: 'Caméra', p2p: 'Pour photographier le reçu. Demandée au premier appui sur le bouton caméra : touchez « Autoriser ».',
-      p3: 'Photos', p3p: 'Pour choisir la capture d’écran du reçu dans la galerie. Demandée automatiquement avec « Importer depuis la galerie ».',
-      p4: 'Optimisation de la batterie', p4p: 'Pour que le système n’arrête pas la réception des notifications en arrière-plan.',
-      p4a: '<span class="path">Paramètres → Applications → Sahih → Batterie</span> → choisissez <span class="path">Non restreinte</span>.',
-      'e-upd': 'Mises à jour', 't-upd': 'Version disponible maintenant', latest: 'Dernière version',
-      'how-upd': 'Comment mettre à jour ?',
-      u1: 'Ouvrez l’application et regardez le numéro de version en bas de la page Paramètres.',
-      u2: 'Si le numéro affiché ici est plus récent, touchez « Télécharger l’application » et installez le nouveau fichier par-dessus l’ancien : inutile de désinstaller, vos données sont conservées.',
-      u3: 'Si le message « Application non installée » apparaît, désinstallez d’abord l’ancienne version puis installez la nouvelle.',
-      'e-faq': 'Questions', 't-faq': 'Questions fréquentes',
-      q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 ci-dessus avec le fichier téléchargé.',
-      q2: 'Pourquoi pas sur Google Play ?', a2: 'La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis cette page officielle.',
-      q3: 'Existe-t-il une version iPhone ?', a3: 'Pas encore. iOS ne permet pas de lire les notifications des banques, la version actuelle est donc réservée à Android.',
-      q4: 'L’application ne capte pas les notifications de ma banque', a4: 'Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.',
-      q5: 'Que veut dire « reçu déjà accepté » ?', a5: 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
-      foot: 'Sahih — vérification des reçus de virement en Mauritanie',
-      upToDate: 'Vous voyez la dernière version publiée.', checkFail: 'Impossible de vérifier les mises à jour pour le moment.'
-    },
-    en: {
-      brand: 'Sahih | صحيح', avail: 'Available now for Android',
-      h1: 'Check <span>transfer receipts</span> with confidence',
-      lead: 'Take a photo of the receipt or pick it from the gallery: Sahih compares it with your bank notifications on your phone and gives you the verdict right away, accepted or refused.',
-      download: 'Download the app', howto: 'How to install', version: 'Version', size: 'Size', req: 'Requires',
-      accepted: 'Receipt accepted',
-      'e-install': 'Install', 't-install': 'Step-by-step installation',
-      's-install': 'The app installs directly from an APK file (not from Google Play). Follow the steps in order: about two minutes.',
-      st1: 'Download the file', st1p: 'Tap “Download the app” on your Android phone. The file Sahih.apk is saved in Downloads.',
-      st1n: 'A warning “This type of file can harm your device” may appear. Tap “Download anyway”: the file comes from Sahih’s official source.',
-      st2: 'Allow installs from this source', st2p: 'Open the file from the download notification or the Files app. The first time, Android asks for permission:',
-      st2a: 'Tap “Settings” in the window that appears.', st2b: 'Turn on <span class="path">Allow from this source</span> for the browser (Chrome) or the Files app.',
-      st2c: 'Go back, then tap “Install”.',
-      st2n: 'Depending on the phone, the setting is called <b>Install unknown apps</b> (Samsung: Settings → Apps → ⋮ menu → Special access → Install unknown apps).',
-      st3: 'If Google Play Protect appears', st3p: 'Because the app is not on the Play Store, Play Protect may show “Unknown app”. The simplest way:',
-      st3a: 'Tap <span class="path">More details</span> then <span class="path">Install anyway</span>.',
-      st3q: 'If Play Protect blocks the install completely, pause scanning only while you install:',
-      st3b: 'Open <span class="path">Google Play</span> → tap your profile picture → <span class="path">Play Protect</span>.',
-      st3c: 'Tap ⚙ (Settings) and turn off <span class="path">Scan apps with Play Protect</span>.',
-      st3d: 'Install Sahih.', st3e: '<b>Turn scanning back on right away</b> in the same place.',
-      st3n: 'Don’t leave Play Protect off: it protects your phone from harmful apps. Turn it off only while installing Sahih, then turn it back on.',
-      st4: 'Open the app and create your account', st4p: 'Open “Sahih” from your apps, choose your language (Arabic, French or English), then log in or create an account with your phone number.',
-      st5: 'Grant the permissions', st5p: 'The app’s “Permissions” page opens each setting directly. Details in the next section.',
-      st6: 'Choose your banks and try it', st6p: 'In <span class="path">Settings → My banks</span>, turn on the banks you use. Then tap “Scan a receipt” and pick the receipt image: the verdict appears right away.',
-      'e-perm': 'Permissions', 't-perm': 'Required permissions and why',
-      's-perm': 'Bank notifications and the receipts you scan stay on your phone and are never sent to any server. Only your account (name and phone) and the subscription transfer receipt, when you send it to pay, go to the Sahih server.',
-      required: 'Required', optional: 'When needed', recommended: 'Recommended',
-      p1: 'Notification access', p1p: 'So Sahih can read your bank notifications and compare them with the receipt. Without it, nothing can be verified.',
-      p1a: '<span class="path">Settings → Notifications → Notification access</span> (or search “Notification access”).',
-      p1b: 'Turn on “Sahih” and confirm.',
-      p1n: '<b>Android 13 and later:</b> if the option is greyed out, open <span class="path">Settings → Apps → Sahih</span> → ⋮ menu at the top → <span class="path">Allow restricted settings</span>, then try again.',
-      p2: 'Camera', p2p: 'To photograph the receipt. Asked the first time you tap the camera button: tap “Allow”.',
-      p3: 'Photos', p3p: 'To pick the receipt screenshot from the gallery. Asked automatically with “Import from gallery”.',
-      p4: 'Battery optimization', p4p: 'So the system doesn’t stop receiving notifications in the background.',
-      p4a: '<span class="path">Settings → Apps → Sahih → Battery</span> → choose <span class="path">Unrestricted</span>.',
-      'e-upd': 'Updates', 't-upd': 'Version available now', latest: 'Latest version',
-      'how-upd': 'How do I update?',
-      u1: 'Open the app and check the version number at the bottom of the Settings page.',
-      u2: 'If the number shown here is newer, tap “Download the app” and install the new file over the old one: no need to uninstall, your data is kept.',
-      u3: 'If you see “App not installed”, uninstall the old version first, then install the new one.',
-      'e-faq': 'Questions', 't-faq': 'Frequently asked questions',
-      q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint above with the downloaded file.',
-      q2: 'Why isn’t it on Google Play?', a2: 'Publishing on the Play Store is being prepared. Until then, the app is distributed only from this official page.',
-      q3: 'Is there an iPhone version?', a3: 'Not yet. iOS doesn’t allow reading bank notifications, so the current version is Android only.',
-      q4: 'The app doesn’t capture my bank’s notifications', a4: 'Check notification access, that your bank is turned on in “My banks”, that battery optimization is off for Sahih, and that the bank app’s own notifications are on.',
-      q5: 'What does “receipt already accepted” mean?', a5: 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
-      foot: 'Sahih — transfer receipt verification in Mauritania',
-      upToDate: 'You are seeing the latest published version.', checkFail: 'Couldn’t check for updates right now.'
-    },
-    ar: { upToDate: 'هذا هو آخر إصدار منشور.', checkFail: 'تعذّر التحقق من التحديثات حاليًا.' }
-  };
-
-  // Keep the Arabic source text (base language) for fallback.
-  var base = {};
-  document.querySelectorAll('[data-i]').forEach(function (el) { base[el.getAttribute('data-i')] = el.textContent; });
-  document.querySelectorAll('[data-i-html]').forEach(function (el) { base[el.getAttribute('data-i-html')] = el.innerHTML; });
-
-  var lang = 'ar';
-  var info = null;
-  var statusKey = null; // 'upToDate' | 'checkFail' once version.json answered
-  var OK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#10B981"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function renderStatus() {
-    var el = document.getElementById('v-status');
-    if (!statusKey) { el.textContent = ''; return; }
-    el.innerHTML = statusKey === 'upToDate' ? OK_ICON + '<span></span>' : '<span></span>';
-    el.querySelector('span').textContent = t(statusKey);
+window.SAHIH_PAGE_T = {
+  fr: {
+    'doc-title': 'Sahih | صحيح — Vérifiez vos reçus de virement',
+    avail: 'Disponible maintenant sur Android',
+    h1: 'Vérifiez vos <span class="hl">reçus de virement</span> en toute confiance',
+    lead: 'Photographiez le reçu ou choisissez-le dans la galerie : Sahih lit le montant et la référence, le compare aux notifications de votre banque sur votre téléphone et vous donne le verdict tout de suite.',
+    'dl-apk': 'Télécharger l’app (APK)', howworks: 'Comment ça marche', 'dl-page-link': 'Page de téléchargement et d’installation',
+    tr1: 'La vérification se fait sur votre téléphone', tr2: 'Notifications et reçus ne quittent pas l’appareil', tr3: 'APK direct avec empreinte SHA-256',
+    'm-result': 'Résultat', 's-ok': 'Reçu valide', 's-ok-d': 'Une notification bancaire correspondante a été trouvée sur votre téléphone',
+    'm-amount': 'Montant', 'm-bank': 'Banque', 'm-ref': 'Référence', 'm-time': 'Heure', 'm-again': 'Scanner un autre reçu',
+    'm-today': 'Aujourd’hui', 'm-total': 'Total accepté aujourd’hui', 'm-acc': 'Acceptés', 'm-rev': 'À vérifier', 'm-refd': 'Refusés',
+    'm-scan': 'Scanner un reçu', 'm-latest': 'Derniers reçus', 'm-all': 'Tout voir',
+    'p-ok': 'Valide', 'p-dup': 'Déjà accepté', 'p-review': 'À vérifier',
+    'm-stats': 'Statistiques', 'm-d': 'Jour', 'm-w': 'Semaine', 'm-m': 'Mois', 'm-week': 'Total de la semaine',
+    'banks-t': 'Fonctionne avec les reçus et notifications de ces banques',
+    'banks-note': 'Sahih est une application indépendante, non affiliée à ces banques. Noms et logos utilisés uniquement pour indiquer les banques prises en charge.',
+    'e-feat': 'Fonctionnalités', 't-feat': 'Tout ce qu’il faut pour <span class="hl">confirmer</span> le paiement avant de livrer',
+    's-feat': 'Sahih est conçu pour les commerces en Mauritanie : le personnel l’utilise en caisse pour vérifier le reçu de virement présenté par le client.',
+    f1: 'Photographiez le reçu ou importez-le depuis la galerie',
+    f1p: 'Prenez le reçu en photo ou choisissez la capture d’écran dans la galerie. Sahih lit automatiquement le montant et la référence, sans saisie manuelle.',
+    f1a: 'Reçus Bankily, Masrvi, Sedad, BIMBANK et CLICK', f1b: 'Lecture automatique du montant et de la référence', f1c: 'En arabe, français et anglais',
+    f2: 'Il compare le reçu aux notifications de votre banque',
+    f2p: 'Sahih lit les notifications de l’application bancaire sur votre téléphone, les rapproche du reçu et vous donne le verdict tout de suite. Les notifications et les photos de reçus restent sur votre téléphone et ne sont envoyées à aucun serveur.',
+    f2a: 'Un verdict clair : valide, refusé ou à vérifier', f2b: 'Toute la vérification se fait sur votre téléphone',
+    'm-notif': 'Notification', 'm-match': 'Notification correspondante', 'm-receipt': 'Reçu',
+    f3: 'Il vous alerte sur les reçus en double',
+    f3p: 'Si on vous présente un reçu déjà vérifié, ou dont la notification correspondante a déjà servi pour un autre reçu, Sahih vous prévient pour que vous n’acceptiez pas deux fois le même virement.',
+    's-dup': 'Reçu déjà accepté', 's-dup-d': 'Ce reçu est valide mais a déjà été accepté — ne l’acceptez pas deux fois',
+    'm-used': 'La notification correspondante a déjà servi pour un autre reçu',
+    f4: 'Historique complet et statistiques',
+    f4p: 'Chaque reçu vérifié est enregistré dans l’historique avec son résultat, et la page Statistiques affiche le total ainsi que le nombre de reçus acceptés, refusés et à vérifier.',
+    'e-st': 'Résultats', 't-st': 'Quatre résultats clairs, aucune place au doute',
+    's-ok-x': 'Une notification bancaire correspondante a été trouvée sur votre téléphone.',
+    's-dup-x': 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
+    's-rev': 'À vérifier', 's-rev-x': 'Le montant et l’heure concordent — vérifiez les détails avant d’accepter.',
+    's-ref': 'Reçu refusé', 's-ref-x': 'Aucune notification correspondante sur votre téléphone.',
+    'e-how': 'Comment ça marche', 't-how': 'Trois étapes <span class="hl">et c’est parti</span>',
+    h1t: 'Téléchargez l’app et créez votre compte', h1p: 'Installez le fichier APK, puis inscrivez-vous avec votre numéro de téléphone. Un essai gratuit de 24 h commence.',
+    h2t: 'Accordez les autorisations et choisissez vos banques', h2p: 'Activez l’accès aux notifications, puis choisissez dans « Mes banques » celles que vous utilisez.',
+    h3t: 'Scannez le reçu', h3p: 'Photographiez le reçu ou choisissez-le dans la galerie : le verdict s’affiche directement.',
+    guide: 'Guide d’installation étape par étape',
+    'e-pr': 'Abonnement', 't-pr': 'Essayez <span class="hl">gratuitement</span>, puis choisissez votre abonnement',
+    pr1: 'Essai gratuit de 24 h', pr1p: 'Créez votre compte avec votre numéro de téléphone et essayez l’application gratuitement pendant 24 heures.',
+    pr2: 'Un abonnement à votre mesure', pl1: 'Mensuel', pl2: '3 mois', pl3: 'Annuel', pr2p: 'Choisissez la durée qui vous convient dans la page Abonnement de l’application.',
+    pr3: 'Paiement par virement bancaire', ps1: 'Virez le montant de l’abonnement', ps2: 'Envoyez le reçu du virement depuis l’application', ps3: 'Votre compte est activé sous 24 h',
+    'pr-note': 'Les tarifs en vigueur sont affichés dans l’application, page Abonnement.',
+    'e-faq': 'Questions', 't-faq': 'Questions fréquentes',
+    q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé.',
+    q2: 'Pourquoi pas sur Google Play ?', a2: 'La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis ce site officiel.',
+    q3: 'Existe-t-il une version iPhone ?', a3: 'Pas encore. iOS ne permet pas de lire les notifications des banques, la version actuelle est donc réservée à Android.',
+    q4: 'L’application ne capte pas les notifications de ma banque', a4: 'Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.',
+    q5: 'Que veut dire « reçu déjà accepté » ?', a5: 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
+    q6: 'Comment payer l’abonnement ?', a6: 'Après l’essai gratuit (24 h), choisissez un abonnement mensuel, trimestriel ou annuel, payez par virement bancaire puis envoyez le reçu depuis l’application. Votre compte est activé sous 24 h. Les tarifs sont affichés dans la page Abonnement de l’application.',
+    q7: 'Comment mettre à jour l’application ?', a7: 'Téléchargez la nouvelle version et installez-la par-dessus l’ancienne : inutile de désinstaller, vos données sont conservées. Détails sur la <a href="download.html#updates">page de téléchargement</a>.',
+    'cta-t': 'Prêt à vérifier votre <span class="hl">premier reçu</span> ?', 'cta-p': 'Téléchargez Sahih, créez votre compte avec votre numéro de téléphone et démarrez votre essai gratuit de 24 heures.',
+    'cta-install': 'Instructions d’installation'
+  },
+  en: {
+    'doc-title': 'Sahih | صحيح — Check transfer receipts with confidence',
+    avail: 'Available now for Android',
+    h1: 'Check <span class="hl">transfer receipts</span> with confidence',
+    lead: 'Take a photo of the receipt or pick it from the gallery: Sahih reads the amount and reference, compares it with your bank notifications on your phone and gives you the verdict right away.',
+    'dl-apk': 'Download the app (APK)', howworks: 'How it works', 'dl-page-link': 'Download and install page',
+    tr1: 'Checking happens on your phone', tr2: 'Notifications and receipts never leave the device', tr3: 'Direct APK with SHA-256 fingerprint',
+    'm-result': 'Result', 's-ok': 'Valid receipt', 's-ok-d': 'We found a matching bank notification on your phone',
+    'm-amount': 'Amount', 'm-bank': 'Bank', 'm-ref': 'Reference', 'm-time': 'Time', 'm-again': 'Scan another receipt',
+    'm-today': 'Today', 'm-total': 'Accepted today', 'm-acc': 'Accepted', 'm-rev': 'To review', 'm-refd': 'Refused',
+    'm-scan': 'Scan a receipt', 'm-latest': 'Latest receipts', 'm-all': 'See all',
+    'p-ok': 'Valid', 'p-dup': 'Already accepted', 'p-review': 'To review',
+    'm-stats': 'Statistics', 'm-d': 'Day', 'm-w': 'Week', 'm-m': 'Month', 'm-week': 'This week’s total',
+    'banks-t': 'Works with receipts and notifications from these banks',
+    'banks-note': 'Sahih is an independent app, not affiliated with these banks. Names and logos are shown only to list the supported banks.',
+    'e-feat': 'Features', 't-feat': 'Everything you need to <span class="hl">confirm</span> payment before handing over the order',
+    's-feat': 'Sahih is built for shops in Mauritania: staff use it at the counter to check the transfer receipt a customer shows.',
+    f1: 'Photograph the receipt or import it from the gallery',
+    f1p: 'Take a photo of the receipt or pick the screenshot from the gallery. Sahih reads the amount and reference automatically, no typing needed.',
+    f1a: 'Bankily, Masrvi, Sedad, BIMBANK and CLICK receipts', f1b: 'Amount and reference read automatically', f1c: 'In Arabic, French and English',
+    f2: 'It compares the receipt with your bank notifications',
+    f2p: 'Sahih reads the bank app’s notifications on your phone, matches them with the receipt and gives you the verdict right away. Notifications and receipt photos stay on your phone and are never sent to any server.',
+    f2a: 'A clear verdict: valid, refused or needs review', f2b: 'All checking happens on your phone',
+    'm-notif': 'Notification', 'm-match': 'Matching notification', 'm-receipt': 'Receipt',
+    f3: 'It warns you about duplicate receipts',
+    f3p: 'If you’re shown a receipt that was already verified, or whose matching notification was already used for another receipt, Sahih warns you so you never accept the same transfer twice.',
+    's-dup': 'Receipt already accepted', 's-dup-d': 'This receipt is valid but was already accepted — do not accept it twice',
+    'm-used': 'The matching notification was already used for another receipt',
+    f4: 'Full history and statistics',
+    f4p: 'Every receipt you check is saved in the history with its result, and the Statistics page shows the total plus how many receipts were accepted, refused or need review.',
+    'e-st': 'Results', 't-st': 'Four clear results, no guesswork',
+    's-ok-x': 'We found a matching bank notification on your phone.',
+    's-dup-x': 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
+    's-rev': 'Needs review', 's-rev-x': 'Amount and time match — check the details before accepting.',
+    's-ref': 'Refused receipt', 's-ref-x': 'No matching notification on your phone.',
+    'e-how': 'How it works', 't-how': 'Three steps <span class="hl">and you’re set</span>',
+    h1t: 'Download the app and create your account', h1p: 'Install the APK file, then sign up with your phone number. A 24-hour free trial starts.',
+    h2t: 'Grant permissions and choose your banks', h2p: 'Turn on notification access, then pick the banks you use in “My banks”.',
+    h3t: 'Scan the receipt', h3p: 'Photograph the receipt or pick it from the gallery: the verdict appears right away.',
+    guide: 'Step-by-step install guide',
+    'e-pr': 'Subscription', 't-pr': 'Try it <span class="hl">free</span>, then pick your plan',
+    pr1: '24-hour free trial', pr1p: 'Create your account with your phone number and try the app free for 24 hours.',
+    pr2: 'A plan that fits', pl1: 'Monthly', pl2: '3 months', pl3: 'Yearly', pr2p: 'Choose the length that suits you on the app’s Subscription page.',
+    pr3: 'Pay by bank transfer', ps1: 'Transfer the subscription amount', ps2: 'Send the transfer receipt from the app', ps3: 'Your account is activated within 24 hours',
+    'pr-note': 'Current prices are shown in the app, on the Subscription page.',
+    'e-faq': 'FAQ', 't-faq': 'Frequently asked questions',
+    q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint published on the <a href="download.html#file">download page</a> with the file you downloaded.',
+    q2: 'Why isn’t it on Google Play?', a2: 'Publishing on the Play Store is being prepared. Until then, the app is distributed only from this official site.',
+    q3: 'Is there an iPhone version?', a3: 'Not yet. iOS doesn’t allow reading bank notifications, so the current version is Android only.',
+    q4: 'The app doesn’t capture my bank’s notifications', a4: 'Check notification access, that your bank is turned on in “My banks”, that battery optimization is off for Sahih, and that the bank app’s own notifications are on.',
+    q5: 'What does “receipt already accepted” mean?', a5: 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
+    q6: 'How do I pay for the subscription?', a6: 'After the free trial (24 hours), choose a monthly, quarterly or yearly plan, pay by bank transfer, then send the receipt from the app. Your account is activated within 24 hours. Prices are shown on the app’s Subscription page.',
+    q7: 'How do I update the app?', a7: 'Download the new version and install it over the old one: no need to uninstall, your data is kept. Details on the <a href="download.html#updates">download page</a>.',
+    'cta-t': 'Ready to check your <span class="hl">first receipt</span>?', 'cta-p': 'Download Sahih, create your account with your phone number and start your 24-hour free trial.',
+    'cta-install': 'Install instructions'
   }
-  function t(k) { return (T[lang] && T[lang][k]) || (T.ar[k]) || base[k] || ''; }
-
-  function apply(l) {
-    lang = T[l] ? l : 'ar';
-    var root = document.documentElement;
-    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-i]').forEach(function (el) {
-      var k = el.getAttribute('data-i');
-      el.textContent = lang === 'ar' ? base[k] : ((T[lang] && T[lang][k]) || base[k]);
-    });
-    document.querySelectorAll('[data-i-html]').forEach(function (el) {
-      var k = el.getAttribute('data-i-html');
-      el.innerHTML = lang === 'ar' ? base[k] : ((T[lang] && T[lang][k]) || base[k]);
-    });
-    document.querySelectorAll('.langs button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
-    });
-    renderVersion();
-    renderStatus();
-    try { localStorage.setItem('sahih-lang', lang); } catch (e) {}
-  }
-
-  function mb(bytes) { return Math.round(bytes / 1048576) + ' MB'; }
-
-  function renderVersion() {
-    var v = info;
-    var notes = document.getElementById('v-notes');
-    notes.textContent = '';
-    if (!v) return;
-    ['v-hero', 'v-badge', 'v-foot'].forEach(function (id) { document.getElementById(id).textContent = v.latest; });
-    document.getElementById('v-date').textContent = v.date;
-    ['s-hero', 'v-size'].forEach(function (id) { document.getElementById(id).textContent = mb(v.sizeBytes); });
-    ['a-hero', 'v-min'].forEach(function (id) { document.getElementById(id).textContent = v.minAndroid; });
-    document.getElementById('v-sha').textContent = v.sha256;
-    if (v.apk) document.getElementById('dl').href = v.apk;
-    var list = (v.notes && (v.notes[lang] || v.notes.ar)) || [];
-    list.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; notes.appendChild(li); });
-  }
-
-  // Fallback copy (same as version.json) so the page is complete before fetch.
-  info = {"latest":"1.0.2","date":"2026-10-01","sizeBytes":90923294,"minAndroid":"7.0",
-    "sha256":"b986b318cde58baa40a01d76cc32ad6389ae7b879d8f221bfef20cf08ea61951",
-    "apk":"https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
-    "notes":{"ar":["إنشاء حساب: التسجيل برقم الهاتف، ثم تجربة مجانية لمدة 24 ساعة","الاشتراك: شهري أو ثلاثة أشهر أو سنوي، بالدفع عبر تحويل بنكي مع إرسال الوصل، ويُفعَّل الحساب خلال 24 ساعة","دعم بنك CLICK (الوصل والإشعار)","تنبيه عند فحص وصل سبق التحقق منه","يُثبَّت فوق الإصدار 1.0.1 مع الحفاظ على بياناتك"]}};
-
-  var saved = null;
-  try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
-  // Arabic is the default; French/English only when the visitor picks them.
-  apply(saved || 'ar');
-
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
-  });
-
-  // Latest version, published with each release (no cache).
-  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (v) {
-      info = v; renderVersion();
-      statusKey = 'upToDate'; renderStatus();
-    })
-    .catch(function () { statusKey = 'checkFail'; renderStatus(); });
-
-})();
+};
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
