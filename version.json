@@ -1,36 +1,43 @@
 {
   "app": "Sahih",
-  "latest": "1.0.2",
-  "versionCode": 3,
-  "date": "2026-10-01",
-  "sizeBytes": 90923294,
+  "latest": "1.1.0",
+  "versionCode": 4,
+  "date": "2026-12-11",
+  "sizeBytes": 92227365,
   "minAndroid": "7.0",
-  "sha256": "b986b318cde58baa40a01d76cc32ad6389ae7b879d8f221bfef20cf08ea61951",
+  "sha256": "daa879e2a342bc25ff5e264decfbf13f42b821a820384dda4a62f60a298c8b75",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "إنشاء حساب: التسجيل برقم الهاتف، ثم تجربة مجانية لمدة 24 ساعة",
-      "الاشتراك: شهري أو ثلاثة أشهر أو سنوي، بالدفع عبر تحويل بنكي مع إرسال الوصل، ويُفعَّل الحساب خلال 24 ساعة",
-      "دعم بنك CLICK (الوصل والإشعار)",
-      "تنبيه عند فحص وصل سبق التحقق منه",
-      "يُثبَّت فوق الإصدار 1.0.1 مع الحفاظ على بياناتك"
+      "تحقق أدق: لا يُقبل الوصل إلا إذا تطابق رقم العملية أو الهاتف أو الاسم مع إشعار البنك",
+      "تجاهل رسائل واتساب وتيليغرام والرسائل التي تنتحل اسم بنك",
+      "تجاهل التحويلات التي ترسلها أنت",
+      "استرجاع إشعارات البنك التي وصلت والتطبيق مغلق",
+      "تنبيه واضح «وصل مستعمل سابقًا»",
+      "تطبيق جديد: ثبّته، سجّل الدخول بنفس الرقم، ثم احذف النسخة القديمة"
     ],
     "fr": [
-      "Création de compte : inscription avec le numéro de téléphone, puis 24 h d’essai gratuit",
-      "Abonnement mensuel, trimestriel ou annuel : paiement par virement avec envoi du reçu, activation sous 24 h",
-      "Prise en charge de la banque CLICK (reçu et notification)",
-      "Alerte quand un reçu a déjà été vérifié",
-      "S’installe par-dessus la 1.0.1, vos données sont conservées"
+      "Vérification plus stricte : un reçu n’est validé que si l’ID de transaction, le téléphone ou le nom correspond à la notification bancaire",
+      "Les messages WhatsApp, Telegram et les SMS qui imitent une banque sont ignorés",
+      "Les virements que vous envoyez ne comptent plus comme reçus",
+      "Les notifications arrivées pendant que l’application était fermée sont récupérées",
+      "Alerte claire « Reçu déjà utilisé »",
+      "Nouvelle application : installez-la, connectez-vous avec le même numéro, puis désinstallez l’ancienne"
     ],
     "en": [
-      "Account creation: sign up with your phone number, then a 24-hour free trial",
-      "Monthly, quarterly or yearly subscription: pay by bank transfer and send the receipt, activated within 24 hours",
-      "CLICK bank supported (receipt and notification)",
-      "Alert when a receipt was already verified",
-      "Installs over 1.0.1, your data is kept"
+      "Stricter check: a receipt is valid only when the transaction ID, phone or name matches the bank notification",
+      "WhatsApp/Telegram messages and SMS impersonating a bank are ignored",
+      "Transfers you send no longer count as received",
+      "Bank notifications received while the app was closed are picked up",
+      "Clear \"Receipt already used\" alert",
+      "New app: install it, sign in with the same number, then uninstall the old one"
     ]
   },
   "history": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-11"
+    },
     {
       "version": "1.0.2",
       "date": "2026-10-01"
