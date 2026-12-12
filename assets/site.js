@@ -59,17 +59,58 @@
 
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
-    latest: '1.0.2', date: '2026-10-01', sizeBytes: 90923294, minAndroid: '7.0',
-    sha256: 'b986b318cde58baa40a01d76cc32ad6389ae7b879d8f221bfef20cf08ea61951',
-    apk: 'https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk',
-    notes: { ar: [
-      'إنشاء حساب: التسجيل برقم الهاتف، ثم تجربة مجانية لمدة 24 ساعة',
-      'الاشتراك: شهري أو ثلاثة أشهر أو سنوي، بالدفع عبر تحويل بنكي مع إرسال الوصل، ويُفعَّل الحساب خلال 24 ساعة',
-      'دعم بنك CLICK (الوصل والإشعار)',
-      'تنبيه عند فحص وصل سبق التحقق منه',
-      'يُثبَّت فوق الإصدار 1.0.1 مع الحفاظ على بياناتك'
-    ] },
-    history: [{ version: '1.0.2', date: '2026-10-01' }, { version: '1.0.1', date: '2026-10-01' }, { version: '1.0.0', date: '2026-09-30' }]
+    "latest": "1.1.2",
+    "date": "2026-12-12",
+    "sizeBytes": 92510202,
+    "minAndroid": "7.0",
+    "sha256": "1b90a1c66c6e7ca29c5b909b78ff59ce7fae67d0c622ce9d3ae073e86dc297d0",
+    "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
+    "notes": {
+      "ar": [
+        "النتيجة الآن «صحيح» أو «مزور» فقط",
+        "صوت عند انتهاء المسح: نجاح للوصل الصحيح وفشل للمزور",
+        "مسح عدة وصولات دفعة واحدة من المعرض",
+        "خانة اختيارية للمكان / رقم الطاولة"
+      ],
+      "fr": [
+        "Résultat : « valide » ou « falsifié » uniquement",
+        "Son à la fin du scan : succès ou échec",
+        "Scan de plusieurs reçus à la fois depuis la galerie",
+        "Champ facultatif « place / n° de table »"
+      ],
+      "en": [
+        "Result is now only valid or fake",
+        "Sound when a scan ends: success or failure",
+        "Scan several receipts at once from the gallery",
+        "Optional place / table no. field"
+      ]
+    },
+    "history": [
+      {
+        "version": "1.1.2",
+        "date": "2026-12-12"
+      },
+      {
+        "version": "1.1.1",
+        "date": "2026-12-12"
+      },
+      {
+        "version": "1.1.0",
+        "date": "2026-12-11"
+      },
+      {
+        "version": "1.0.2",
+        "date": "2026-10-01"
+      },
+      {
+        "version": "1.0.1",
+        "date": "2026-10-01"
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-09-30"
+      }
+    ]
   };
   var statusKey = null;
 
