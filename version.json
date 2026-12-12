@@ -1,39 +1,34 @@
 {
   "app": "Sahih",
-  "latest": "1.1.0",
-  "versionCode": 4,
-  "date": "2026-12-11",
-  "sizeBytes": 92227365,
+  "latest": "1.1.1",
+  "versionCode": 5,
+  "date": "2026-12-12",
+  "sizeBytes": 92227361,
   "minAndroid": "7.0",
-  "sha256": "daa879e2a342bc25ff5e264decfbf13f42b821a820384dda4a62f60a298c8b75",
+  "sha256": "8d52abc8a755a1981f408cca77aa365daa2d90ddcd9aaa384c442bb7c13c31fe",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "تحقق أدق: لا يُقبل الوصل إلا إذا تطابق رقم العملية أو الهاتف أو الاسم مع إشعار البنك",
-      "تجاهل رسائل واتساب وتيليغرام والرسائل التي تنتحل اسم بنك",
-      "تجاهل التحويلات التي ترسلها أنت",
-      "استرجاع إشعارات البنك التي وصلت والتطبيق مغلق",
-      "تنبيه واضح «وصل مستعمل سابقًا»",
-      "تطبيق جديد: ثبّته، سجّل الدخول بنفس الرقم، ثم احذف النسخة القديمة"
+      "الانتقال إلى خادم صحيح الجديد",
+      "إذا أنشأت حسابك قبل 12 ديسمبر 2026: أنشئ حسابًا جديدًا بنفس رقم الهاتف",
+      "يُثبَّت فوق الإصدار 1.1.0 مع الحفاظ على بياناتك على الهاتف"
     ],
     "fr": [
-      "Vérification plus stricte : un reçu n’est validé que si l’ID de transaction, le téléphone ou le nom correspond à la notification bancaire",
-      "Les messages WhatsApp, Telegram et les SMS qui imitent une banque sont ignorés",
-      "Les virements que vous envoyez ne comptent plus comme reçus",
-      "Les notifications arrivées pendant que l’application était fermée sont récupérées",
-      "Alerte claire « Reçu déjà utilisé »",
-      "Nouvelle application : installez-la, connectez-vous avec le même numéro, puis désinstallez l’ancienne"
+      "Passage au nouveau serveur Sahih",
+      "Si votre compte date d’avant le 12 décembre 2026 : créez un nouveau compte avec le même numéro",
+      "S’installe par-dessus la 1.1.0, les données du téléphone sont conservées"
     ],
     "en": [
-      "Stricter check: a receipt is valid only when the transaction ID, phone or name matches the bank notification",
-      "WhatsApp/Telegram messages and SMS impersonating a bank are ignored",
-      "Transfers you send no longer count as received",
-      "Bank notifications received while the app was closed are picked up",
-      "Clear \"Receipt already used\" alert",
-      "New app: install it, sign in with the same number, then uninstall the old one"
+      "Moved to the new Sahih server",
+      "If your account was created before 12 December 2026: sign up again with the same phone number",
+      "Installs over 1.1.0, the data on your phone is kept"
     ]
   },
   "history": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-12"
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-11"
