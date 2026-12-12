@@ -1,30 +1,37 @@
 {
   "app": "Sahih",
-  "latest": "1.1.1",
-  "versionCode": 5,
+  "latest": "1.1.2",
+  "versionCode": 6,
   "date": "2026-12-12",
-  "sizeBytes": 92227361,
+  "sizeBytes": 92510202,
   "minAndroid": "7.0",
-  "sha256": "8d52abc8a755a1981f408cca77aa365daa2d90ddcd9aaa384c442bb7c13c31fe",
+  "sha256": "1b90a1c66c6e7ca29c5b909b78ff59ce7fae67d0c622ce9d3ae073e86dc297d0",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "الانتقال إلى خادم صحيح الجديد",
-      "إذا أنشأت حسابك قبل 12 ديسمبر 2026: أنشئ حسابًا جديدًا بنفس رقم الهاتف",
-      "يُثبَّت فوق الإصدار 1.1.0 مع الحفاظ على بياناتك على الهاتف"
+      "النتيجة الآن «صحيح» أو «مزور» فقط",
+      "صوت عند انتهاء المسح: نجاح للوصل الصحيح وفشل للمزور",
+      "مسح عدة وصولات دفعة واحدة من المعرض",
+      "خانة اختيارية للمكان / رقم الطاولة"
     ],
     "fr": [
-      "Passage au nouveau serveur Sahih",
-      "Si votre compte date d’avant le 12 décembre 2026 : créez un nouveau compte avec le même numéro",
-      "S’installe par-dessus la 1.1.0, les données du téléphone sont conservées"
+      "Résultat : « valide » ou « falsifié » uniquement",
+      "Son à la fin du scan : succès ou échec",
+      "Scan de plusieurs reçus à la fois depuis la galerie",
+      "Champ facultatif « place / n° de table »"
     ],
     "en": [
-      "Moved to the new Sahih server",
-      "If your account was created before 12 December 2026: sign up again with the same phone number",
-      "Installs over 1.1.0, the data on your phone is kept"
+      "Result is now only valid or fake",
+      "Sound when a scan ends: success or failure",
+      "Scan several receipts at once from the gallery",
+      "Optional place / table no. field"
     ]
   },
   "history": [
+    {
+      "version": "1.1.2",
+      "date": "2026-12-12"
+    },
     {
       "version": "1.1.1",
       "date": "2026-12-12"
