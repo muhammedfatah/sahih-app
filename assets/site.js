@@ -59,33 +59,37 @@
 
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
-    "latest": "1.1.2",
-    "date": "2026-12-12",
-    "sizeBytes": 92510202,
+    "latest": "1.1.3",
+    "date": "2026-12-13",
+    "sizeBytes": 92903946,
     "minAndroid": "7.0",
-    "sha256": "1b90a1c66c6e7ca29c5b909b78ff59ce7fae67d0c622ce9d3ae073e86dc297d0",
+    "sha256": "ddce0dbe6e58337f4ebc06bf70af9e3981e2bb162453f36f12eef5ec0c86ecf3",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
-        "النتيجة الآن «صحيح» أو «مزور» فقط",
-        "صوت عند انتهاء المسح: نجاح للوصل الصحيح وفشل للمزور",
-        "مسح عدة وصولات دفعة واحدة من المعرض",
-        "خانة اختيارية للمكان / رقم الطاولة"
+        "شريط تنقل أسرع وأكثر سلاسة",
+        "التقاط إشعارات البنك التي تصل والتطبيق مغلق",
+        "حماية من الاحتيال: لا يُقبل الوصل بإشعار من بنك آخر",
+        "التعرّف على تطبيق Bankily مباشرة"
       ],
       "fr": [
-        "Résultat : « valide » ou « falsifié » uniquement",
-        "Son à la fin du scan : succès ou échec",
-        "Scan de plusieurs reçus à la fois depuis la galerie",
-        "Champ facultatif « place / n° de table »"
+        "Barre de navigation plus fluide",
+        "Notifications bancaires récupérées même application fermée",
+        "Anti-fraude : pas de validation par la notification d’une autre banque",
+        "Application Bankily reconnue directement"
       ],
       "en": [
-        "Result is now only valid or fake",
-        "Sound when a scan ends: success or failure",
-        "Scan several receipts at once from the gallery",
-        "Optional place / table no. field"
+        "Smoother navigation bar",
+        "Bank notifications picked up even when the app was closed",
+        "Anti-fraud: no validation by another bank’s notification",
+        "The Bankily app is recognised directly"
       ]
     },
     "history": [
+      {
+        "version": "1.1.3",
+        "date": "2026-12-13"
+      },
       {
         "version": "1.1.2",
         "date": "2026-12-12"
