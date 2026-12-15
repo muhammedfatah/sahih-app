@@ -1,33 +1,37 @@
 {
   "app": "Sahih",
-  "latest": "1.1.4",
-  "versionCode": 8,
+  "latest": "1.1.5",
+  "versionCode": 9,
   "date": "2026-12-15",
-  "sizeBytes": 93018634,
+  "sizeBytes": 93856354,
   "minAndroid": "7.0",
-  "sha256": "4c38c9f4c8524782b8bf4d813283b58918f85c03c538c20978640f795107da5e",
+  "sha256": "0ee4cc1411af3a7ce0340788fdd6457fb337dc804055b418ac66c62d5092aaca",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "حركات سلسة في كل الشاشات",
-      "بطاقة بنكية جديدة في الرئيسية بمجموع الشهر المؤكَّد",
-      "صفحة إعدادات بتصميم جديد",
-      "شريط التنقل لم يعد يغطي أزرار الماسح"
+      "باقة الفريق: عدة مشاريع، إحصائيات الفريق وقائمة الوصولات غير المفحوصة",
+      "باقة الفريق: يمكن للمدير إرسال إشعارات «استلام المال» لتُطابق بها وصولات موظفيه",
+      "رسالة «تحديث متوفر» داخل التطبيق عند نشر نسخة جديدة",
+      "قراءة أدق لإشعارات البنوك والوصولات"
     ],
     "fr": [
-      "Animations fluides sur tous les écrans",
-      "Nouvelle carte bancaire sur l’accueil avec le total vérifié du mois",
-      "Page Paramètres redessinée",
-      "La barre de navigation ne cache plus les boutons du scanner"
+      "Formule Équipe : plusieurs projets, statistiques de l’équipe et liste des reçus non vérifiés",
+      "Formule Équipe : le gérant peut envoyer ses notifications « argent reçu » pour vérifier les reçus de ses employés",
+      "Message « Mise à jour disponible » dans l’app dès qu’une nouvelle version est publiée",
+      "Lecture plus précise des notifications bancaires et des reçus"
     ],
     "en": [
-      "Smooth animations on every screen",
-      "New bank card on Home with this month’s verified total",
-      "Redesigned Settings page",
-      "The navigation bar no longer covers the scanner buttons"
+      "Team plan: several projects, team statistics and the list of unchecked receipts",
+      "Team plan: the manager can send “money received” notifications to check employees’ receipts",
+      "“Update available” message in the app when a new version is published",
+      "More accurate reading of bank notifications and receipts"
     ]
   },
   "history": [
+    {
+      "version": "1.1.5",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.1.4",
       "date": "2026-12-15"
