@@ -13,7 +13,7 @@
       'foot-tag': 'Vérification des reçus de virement pour les commerces en Mauritanie.',
       'foot-site': 'Site', 'foot-app': 'Application', 'foot-home': 'Accueil', 'foot-dl': 'Télécharger l’APK',
       'foot-install': 'Installation', 'foot-perm': 'Autorisations', 'foot-updates': 'Mises à jour', 'foot-faq': 'Questions fréquentes',
-      'foot-android': 'Android uniquement · distribué en APK direct, pas sur Google Play',
+      'foot-android': 'Android uniquement · distribué en APK direct, pas sur Google Play', 'foot-dev': 'Développé par', 'foot-rights': 'Tous droits réservés',
       copy: 'Copier', copied: 'Copié',
       upToDate: 'Vous voyez la dernière version publiée.', checkFail: 'Impossible de vérifier les mises à jour pour le moment.',
       latestTag: 'Dernière'
@@ -25,7 +25,7 @@
       'foot-tag': 'Transfer receipt verification for shops in Mauritania.',
       'foot-site': 'Site', 'foot-app': 'App', 'foot-home': 'Home', 'foot-dl': 'Download the APK',
       'foot-install': 'Installation', 'foot-perm': 'Permissions', 'foot-updates': 'Updates', 'foot-faq': 'FAQ',
-      'foot-android': 'Android only · distributed as a direct APK, not on Google Play',
+      'foot-android': 'Android only · distributed as a direct APK, not on Google Play', 'foot-dev': 'Developed by', 'foot-rights': 'All rights reserved',
       copy: 'Copy', copied: 'Copied',
       upToDate: 'You are seeing the latest published version.', checkFail: 'Couldn’t check for updates right now.',
       latestTag: 'Latest'
@@ -38,6 +38,9 @@
   };
 
   var PAGE = window.SAHIH_PAGE_T || {};
+
+  // Copyright year, always the current one.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = String(new Date().getFullYear()); });
   var T = { ar: {}, fr: {}, en: {} };
   ['ar', 'fr', 'en'].forEach(function (l) {
     var k;
