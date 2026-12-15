@@ -1,33 +1,34 @@
 {
   "app": "Sahih",
-  "latest": "1.1.5",
-  "versionCode": 9,
+  "latest": "1.1.6",
+  "versionCode": 10,
   "date": "2026-12-15",
-  "sizeBytes": 93856354,
+  "sizeBytes": 93914913,
   "minAndroid": "7.0",
-  "sha256": "0ee4cc1411af3a7ce0340788fdd6457fb337dc804055b418ac66c62d5092aaca",
+  "sha256": "c2f157782d48cf14863656319f9225fe0de85dd9724beaa927c73525fec38b86",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "باقة الفريق: عدة مشاريع، إحصائيات الفريق وقائمة الوصولات غير المفحوصة",
-      "باقة الفريق: يمكن للمدير إرسال إشعارات «استلام المال» لتُطابق بها وصولات موظفيه",
-      "رسالة «تحديث متوفر» داخل التطبيق عند نشر نسخة جديدة",
-      "قراءة أدق لإشعارات البنوك والوصولات"
+      "اختيار اللغة بالأعلام (موريتانيا، فرنسا، المملكة المتحدة)",
+      "الإعدادات: اسم المطوّر ورقم النسخة الدقيق",
+      "باقة الفريق: تأكيد أسلس في «مبالغ للتحقق»"
     ],
     "fr": [
-      "Formule Équipe : plusieurs projets, statistiques de l’équipe et liste des reçus non vérifiés",
-      "Formule Équipe : le gérant peut envoyer ses notifications « argent reçu » pour vérifier les reçus de ses employés",
-      "Message « Mise à jour disponible » dans l’app dès qu’une nouvelle version est publiée",
-      "Lecture plus précise des notifications bancaires et des reçus"
+      "Choix de la langue avec des drapeaux (Mauritanie, France, Royaume-Uni)",
+      "Réglages : crédit du développeur et version exacte de l’app",
+      "Formule Équipe : confirmation plus fluide dans « Montants à vérifier »"
     ],
     "en": [
-      "Team plan: several projects, team statistics and the list of unchecked receipts",
-      "Team plan: the manager can send “money received” notifications to check employees’ receipts",
-      "“Update available” message in the app when a new version is published",
-      "More accurate reading of bank notifications and receipts"
+      "Language choice with flags (Mauritania, France, United Kingdom)",
+      "Settings: developer credit and the exact app version",
+      "Team plan: smoother confirmation in “Amounts to check”"
     ]
   },
   "history": [
+    {
+      "version": "1.1.6",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.1.5",
       "date": "2026-12-15"
