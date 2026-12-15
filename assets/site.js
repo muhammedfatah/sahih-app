@@ -196,6 +196,14 @@
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
     document.title = lang === 'ar' ? PAGE.arTitle : (T[lang]['doc-title'] || PAGE.arTitle);
+    // Wordmark: صحيح in Arabic, "Sahih" in French and English (same height,
+    // the Latin one is narrower: 656 x 285 against 786 x 285).
+    document.querySelectorAll('img[src*="sahih_wordmark_"]').forEach(function (img) {
+      var h = parseInt(img.getAttribute('height'), 10);
+      img.src = img.getAttribute('src').replace(/sahih_wordmark_(latin_)?/, lang === 'ar' ? 'sahih_wordmark_' : 'sahih_wordmark_latin_');
+      img.alt = lang === 'ar' ? 'صحيح' : 'Sahih';
+      if (h) img.setAttribute('width', String(Math.round(h * (lang === 'ar' ? 786 : 656) / 285)));
+    });
     document.querySelectorAll('.copy-btn [data-copy-label]').forEach(function (s) { s.textContent = t('copy'); });
     renderVersion();
     renderStatus();
