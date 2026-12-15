@@ -209,7 +209,7 @@
                 <div class="ref">TR0721657791 · 10:42</div>
               </div>
               <div class="extract">
-                <span class="chip lime"><svg class="i i-sm"><use href="#i-banknote"/></svg><span data-i="m-amount">المبلغ</span> <b>12 000 MRU</b></span>
+                <span class="chip lime"><svg class="i i-sm"><use href="#i-banknote"/></svg><span data-i="m-amount">المبلغ</span> <b class="ltr">12 000 MRU</b></span>
                 <span class="chip lime"><svg class="i i-sm"><use href="#i-tag"/></svg><span data-i="m-ref">المرجع</span> <b>TR0721657791</b></span>
               </div>
             </div>
@@ -291,13 +291,12 @@
     <div class="container">
       <div class="sec-head">
         <span class="eyebrow" data-i="e-st">النتائج</span>
-        <h2 class="h2" data-i="t-st">أربع نتائج واضحة، لا مجال للتخمين</h2>
+        <h2 class="h2" data-i="t-st">ثلاث نتائج واضحة، لا مجال للتخمين</h2>
       </div>
       <div class="status-list">
         <div class="status-item"><span class="st st-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i="s-ok">وصل صحيح</span></span><p data-i="s-ok-x">وجدنا إشعارًا بنكيًا مطابقًا على هاتفك.</p></div>
         <div class="status-item"><span class="st st-dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-i="s-dup">وصل مقبول سابقًا</span></span><p data-i="s-dup-x">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></div>
-        <div class="status-item"><span class="st st-review"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span data-i="s-rev">يحتاج إلى مراجعة</span></span><p data-i="s-rev-x">المبلغ والوقت مطابقان — تحقّق من التفاصيل قبل القبول.</p></div>
-        <div class="status-item"><span class="st st-ref"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-i="s-ref">وصل مرفوض</span></span><p data-i="s-ref-x">لا يوجد إشعار مطابق في هاتفك.</p></div>
+                <div class="status-item"><span class="st st-ref"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-i="s-ref">وصل مرفوض</span></span><p data-i="s-ref-x">لا يوجد إشعار مطابق في هاتفك.</p></div>
       </div>
     </div>
   </section>
@@ -361,7 +360,7 @@
         <h2 class="h2" data-i="t-faq">أسئلة شائعة</h2>
       </div>
       <div class="faq">
-        <details><summary><span data-i="q1">هل التطبيق آمن؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 المنشورة في <a href="download.html#file">صفحة التحميل</a> مع الملف الذي نزّلته.</p></div></details>
+        <details><summary><span data-i="q1">هل التطبيق آمن؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 المنشورة في <a href="download.html#file">صفحة التحميل</a> مع الملف الذي نزّلته. باقة الفريق: إذا فعّل المدير إرسال الإشعارات، تُرسل إشعارات «استلام المال» من بنوكه إلى الخادم للتحقق من وصولات موظفيه (انظر سياسة الخصوصية).</p></div></details>
         <details><summary><span data-i="q2">لماذا ليس على Google Play؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a2">النشر على المتجر قيد التحضير. إلى ذلك الحين يُوزَّع التطبيق من هذا الموقع الرسمي فقط.</p></div></details>
         <details><summary><span data-i="q3">هل يوجد إصدار للآيفون؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a3">ليس بعد. قراءة إشعارات البنوك غير مسموحة على iOS، لذلك الإصدار الحالي خاص بالأندرويد.</p></div></details>
         <details><summary><span data-i="q4">التطبيق لا يلتقط إشعارات البنك</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a4">تأكد من تفعيل «الوصول إلى الإشعارات»، ومن تفعيل بنكك في «بنوكي»، ومن إيقاف تحسين البطارية لصحيح، ومن تفعيل إشعارات تطبيق البنك نفسه.</p></div></details>
@@ -452,10 +451,9 @@ window.SAHIH_PAGE_T = {
     'm-used': 'La notification correspondante a déjà servi pour un autre reçu',
     f4: 'Historique complet et statistiques',
     f4p: 'Chaque reçu vérifié est enregistré dans l’historique avec son résultat, et la page Statistiques affiche le total ainsi que le nombre de reçus acceptés, refusés et à vérifier.',
-    'e-st': 'Résultats', 't-st': 'Quatre résultats clairs, aucune place au doute',
+    'e-st': 'Résultats', 't-st': 'Trois résultats clairs, aucune place au doute',
     's-ok-x': 'Une notification bancaire correspondante a été trouvée sur votre téléphone.',
     's-dup-x': 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
-    's-rev': 'À vérifier', 's-rev-x': 'Le montant et l’heure concordent — vérifiez les détails avant d’accepter.',
     's-ref': 'Reçu refusé', 's-ref-x': 'Aucune notification correspondante sur votre téléphone.',
     'e-how': 'Comment ça marche', 't-how': 'Trois étapes <span class="hl">et c’est parti</span>',
     h1t: 'Téléchargez l’app et créez votre compte', h1p: 'Installez le fichier APK, puis inscrivez-vous avec votre numéro de téléphone. Un essai gratuit de 24 h commence.',
@@ -468,7 +466,7 @@ window.SAHIH_PAGE_T = {
     pr3: 'Paiement par virement bancaire', ps1: 'Virez le montant de l’abonnement', ps2: 'Envoyez le reçu du virement depuis l’application', ps3: 'Votre compte est activé sous 24 h',
     'pr-note': 'Les tarifs en vigueur sont affichés dans l’application, page Abonnement.',
     'e-faq': 'Questions', 't-faq': 'Questions fréquentes',
-    q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé.',
+    q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé. Formule Équipe : si le gérant active l’envoi des notifications, celles « argent reçu » de ses banques vont au serveur pour vérifier les reçus de ses employés (voir la politique de confidentialité).',
     q2: 'Pourquoi pas sur Google Play ?', a2: 'La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis ce site officiel.',
     q3: 'Existe-t-il une version iPhone ?', a3: 'Pas encore. iOS ne permet pas de lire les notifications des banques, la version actuelle est donc réservée à Android.',
     q4: 'L’application ne capte pas les notifications de ma banque', a4: 'Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.',
@@ -508,10 +506,9 @@ window.SAHIH_PAGE_T = {
     'm-used': 'The matching notification was already used for another receipt',
     f4: 'Full history and statistics',
     f4p: 'Every receipt you check is saved in the history with its result, and the Statistics page shows the total plus how many receipts were accepted, refused or need review.',
-    'e-st': 'Results', 't-st': 'Four clear results, no guesswork',
+    'e-st': 'Results', 't-st': 'Three clear results, no guesswork',
     's-ok-x': 'We found a matching bank notification on your phone.',
     's-dup-x': 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
-    's-rev': 'Needs review', 's-rev-x': 'Amount and time match — check the details before accepting.',
     's-ref': 'Refused receipt', 's-ref-x': 'No matching notification on your phone.',
     'e-how': 'How it works', 't-how': 'Three steps <span class="hl">and you’re set</span>',
     h1t: 'Download the app and create your account', h1p: 'Install the APK file, then sign up with your phone number. A 24-hour free trial starts.',
@@ -524,7 +521,7 @@ window.SAHIH_PAGE_T = {
     pr3: 'Pay by bank transfer', ps1: 'Transfer the subscription amount', ps2: 'Send the transfer receipt from the app', ps3: 'Your account is activated within 24 hours',
     'pr-note': 'Current prices are shown in the app, on the Subscription page.',
     'e-faq': 'FAQ', 't-faq': 'Frequently asked questions',
-    q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint published on the <a href="download.html#file">download page</a> with the file you downloaded.',
+    q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint published on the <a href="download.html#file">download page</a> with the file you downloaded. Team plan: if the manager turns on notification sending, its banks’ “money received” notifications go to the server to check its employees’ receipts (see the privacy policy).',
     q2: 'Why isn’t it on Google Play?', a2: 'Publishing on the Play Store is being prepared. Until then, the app is distributed only from this official site.',
     q3: 'Is there an iPhone version?', a3: 'Not yet. iOS doesn’t allow reading bank notifications, so the current version is Android only.',
     q4: 'The app doesn’t capture my bank’s notifications', a4: 'Check notification access, that your bank is turned on in “My banks”, that battery optimization is off for Sahih, and that the bank app’s own notifications are on.',

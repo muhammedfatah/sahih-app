@@ -272,7 +272,7 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 .receipt-mock .bk img { width: 24px; height: 24px; object-fit: contain; }
 .receipt-mock .ln { height: 7px; border-radius: 4px; background: var(--line); margin-top: 10px; }
 .receipt-mock .ln.s { width: 55%; }
-.receipt-mock .amt { font-weight: 800; font-size: 24px; margin-top: 10px; }
+.receipt-mock .amt { font-weight: 800; font-size: 24px; margin-top: 10px; direction: ltr; unicode-bidi: isolate; text-align: start; }
 .receipt-mock .ref { font: 600 12px var(--mono); color: var(--muted); margin-top: 8px; }
 .corner { position: absolute; width: 22px; height: 22px; border: 3px solid var(--lime); }
 .corner.tl { top: -6px; left: -6px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
@@ -446,3 +446,57 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 
 .site-footer :focus-visible, .cta-band :focus-visible { outline-color: var(--lime); }
 @media (max-width: 559px) { .istep { grid-template-columns: 1fr; gap: 12px; } }
+
+/* Step-by-step phone screens (illustrations of the Android screens) */
+.shots-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.grid2 > .perm, .perm > div, .istep > div { min-width: 0; }
+.shots { display: flex; gap: 14px; margin-top: 16px; padding: 4px 2px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.mshot { flex: none; width: 190px; margin: 0; scroll-snap-align: start; }
+.perm .mshot { width: 172px; }
+.mshot .scr { background: #1C1F19; border-radius: 26px; padding: 6px; box-shadow: 0 8px 22px rgba(17,32,10,.14); }
+.mshot .in { position: relative; height: 300px; overflow: hidden; border-radius: 21px; background: #F4F5F1; color: var(--ink); font-size: 11px; line-height: 1.45; display: flex; flex-direction: column; }
+.mshot .sb { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px 4px; font: 600 10px/1 system-ui, sans-serif; direction: ltr; }
+.mshot .sb i { width: 26px; height: 7px; border-radius: 3px; background: var(--ink); opacity: .55; }
+.mshot .in.dim::before { content: ""; position: absolute; inset: 0; background: rgba(17,32,10,.42); z-index: 1; }
+.mshot .ghost { padding: 10px 14px; display: grid; gap: 9px; }
+.mshot .ghost i { display: block; height: 8px; border-radius: 4px; background: #DADFD3; }
+.mshot .ghost i:nth-child(2n) { width: 70%; }
+.mshot .dlg { position: absolute; z-index: 2; inset-inline: 10px; top: 50%; transform: translateY(-50%); background: #fff; border-radius: 18px; padding: 14px 13px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.mshot .dlg.bottom { top: auto; bottom: 10px; transform: none; }
+.mshot .dlg h5 { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.mshot .dlg p { margin: 0; color: var(--muted); font-size: 10.5px; }
+.mshot .dlg .app { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 700; font-size: 12px; }
+.mshot .dlg .app img, .mshot .row-app img { width: 24px; height: 24px; border-radius: 7px; }
+.mshot .acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; font-weight: 700; font-size: 11px; color: #2C6A12; }
+.mshot .acts span { padding: 4px 8px; border-radius: 9999px; }
+.mshot .opts { display: grid; gap: 6px; margin-top: 10px; }
+.mshot .opts span { display: block; text-align: center; padding: 7px 6px; border-radius: 9999px; background: #EEF1EA; font-weight: 600; font-size: 10.5px; }
+.mshot .link { display: inline-block; margin-top: 8px; color: #2C6A12; font-weight: 700; font-size: 10.5px; }
+.mshot .top { display: flex; align-items: center; gap: 8px; padding: 6px 12px 10px; font-weight: 700; font-size: 12.5px; }
+.mshot .top .bk { font-size: 14px; opacity: .7; }
+.mshot .top .mn { margin-inline-start: auto; font-size: 15px; line-height: 1; }
+.mshot .list { margin: 0 10px; background: #fff; border-radius: 14px; padding: 2px 10px; }
+.mshot .li { display: flex; align-items: center; gap: 8px; padding: 9px 0; font-weight: 600; }
+.mshot .li + .li { border-top: 1px solid #ECEFE7; }
+.mshot .li .gl { flex: 1; height: 8px; border-radius: 4px; background: #DADFD3; }
+.mshot .li .ap { width: 22px; height: 22px; border-radius: 7px; background: #DADFD3; flex: none; }
+.mshot .li .grow { flex: 1; }
+.mshot .tg { flex: none; width: 28px; height: 16px; border-radius: 9999px; background: #C9CEC2; position: relative; }
+.mshot .tg::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.mshot .tg.on { background: var(--green); }
+.mshot .tg.on::after { inset-inline-start: auto; inset-inline-end: 2px; background: var(--lime); }
+.mshot .rd { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #9AA294; flex: none; }
+.mshot .rd.on { border-color: var(--green); box-shadow: inset 0 0 0 2.5px #fff; background: var(--green); }
+.mshot .menu { position: absolute; z-index: 3; top: 30px; inset-inline-end: 8px; width: 140px; background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-weight: 600; font-size: 10.5px; }
+.mshot .menu span { display: block; padding: 7px 8px; border-radius: 8px; }
+.mshot .menu .gl { height: 7px; border-radius: 4px; background: #DADFD3; margin: 9px 8px; display: block; padding: 0; }
+.mshot .note-bar { margin: 6px 10px; background: #fff; border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.mshot .note-bar .grow { flex: 1; min-width: 0; }
+.mshot .note-bar b { display: block; font-size: 11px; }
+.mshot .note-bar small { color: var(--muted); font-size: 10px; }
+.mshot .tap { position: relative; background: var(--lime-pale) !important; box-shadow: 0 0 0 2.5px var(--lime); color: var(--green-900) !important; border-radius: 9999px; }
+.mshot .li.tap { border-radius: 10px; padding-inline: 6px; margin-inline: -6px; }
+.mshot .tap::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: rgba(17,32,10,.38); border: 2px solid #fff; inset-inline-end: -5px; bottom: -9px; animation: tapPulse 1.6s ease-in-out infinite; }
+@keyframes tapPulse { 0%, 100% { transform: scale(.85); opacity: .9; } 50% { transform: scale(1.15); opacity: .6; } }
+.mshot figcaption { margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.mshot figcaption b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--lime); color: var(--green-900); font-size: 11px; margin-inline-end: 4px; vertical-align: 1px; }
