@@ -1,30 +1,37 @@
 {
   "app": "Sahih",
-  "latest": "1.1.7",
-  "versionCode": 11,
-  "date": "2026-12-15",
-  "sizeBytes": 93931297,
+  "latest": "1.1.8",
+  "versionCode": 12,
+  "date": "2026-12-16",
+  "sizeBytes": 94609053,
   "minAndroid": "7.0",
-  "sha256": "e83d11e9e2cb73f5cb04d86bce51c09682daaf4ffd34b1d60d3bd6603b7c130a",
+  "sha256": "71c265a75d4925a8e101073bce5d120ea58c7a7108bd50c0ea71097fa3f997d9",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "بنكيلي: قراءة صحيحة للوصولات بالإنجليزية (Transfer Successful · Amount Sent : MRU …): المبلغ ورقم العملية والمستلم والتاريخ",
-      "بنكيلي: لا يُقبل الوصل إلا إذا طابق رقم العملية (Txn ID) إشعار البنك",
-      "بنكيلي: لم تعد الرسوم أو رقم المستلم تُقرأ كمبلغ"
+      "إشعارات على الهاتف: المبالغ المستلمة (للفريق)، رسائل صحيح والتحديثات، بصوت خاص بصحيح",
+      "قد تحتوي الرسالة على رابط (مثلًا لتنزيل نسخة جديدة)",
+      "تذكير قبل نهاية الاشتراك بأيام؛ بعد انتهائه تبقى صفحة الاشتراك وحدها مفتوحة",
+      "شعار «Sahih» الجديد بالفرنسية والإنجليزية"
     ],
     "fr": [
-      "Bankily : lecture correcte des reçus en anglais (Transfer Successful · Amount Sent : MRU …) : montant, ID, receveur, date",
-      "Bankily : un reçu n’est accepté que si son ID de transaction (Txn ID) correspond à la notification",
-      "Bankily : les frais et le numéro du receveur ne sont plus pris pour le montant"
+      "Notifications sur le téléphone : montants reçus (équipe), messages de Sahih et mises à jour, avec un son propre à Sahih",
+      "Un message peut contenir un lien (par exemple pour télécharger une nouvelle version)",
+      "Rappel quelques jours avant la fin de l’abonnement ; une fois terminé, seule la page d’abonnement reste ouverte",
+      "Nouveau logo « Sahih » en français et en anglais"
     ],
     "en": [
-      "Bankily: English receipts (Transfer Successful · Amount Sent : MRU …) are read correctly: amount, Txn ID, receiver, date",
-      "Bankily: a receipt is accepted only when its Txn ID matches the bank notification",
-      "Bankily: fees and the receiver number are no longer taken for the amount"
+      "Phone notifications: money received (team), messages from Sahih and updates, with Sahih’s own sound",
+      "A message can carry a link (for example to download a new version)",
+      "A reminder a few days before the subscription ends; once it has ended only the subscription page stays open",
+      "New “Sahih” logo in French and English"
     ]
   },
   "history": [
+    {
+      "version": "1.1.8",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.1.7",
       "date": "2026-12-15"
