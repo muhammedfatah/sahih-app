@@ -1,33 +1,37 @@
 {
   "app": "Sahih",
-  "latest": "1.1.3",
-  "versionCode": 7,
-  "date": "2026-12-13",
-  "sizeBytes": 92903946,
+  "latest": "1.1.4",
+  "versionCode": 8,
+  "date": "2026-12-15",
+  "sizeBytes": 93018634,
   "minAndroid": "7.0",
-  "sha256": "ddce0dbe6e58337f4ebc06bf70af9e3981e2bb162453f36f12eef5ec0c86ecf3",
+  "sha256": "4c38c9f4c8524782b8bf4d813283b58918f85c03c538c20978640f795107da5e",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "شريط تنقل أسرع وأكثر سلاسة",
-      "التقاط إشعارات البنك التي تصل والتطبيق مغلق",
-      "حماية من الاحتيال: لا يُقبل الوصل بإشعار من بنك آخر",
-      "التعرّف على تطبيق Bankily مباشرة"
+      "حركات سلسة في كل الشاشات",
+      "بطاقة بنكية جديدة في الرئيسية بمجموع الشهر المؤكَّد",
+      "صفحة إعدادات بتصميم جديد",
+      "شريط التنقل لم يعد يغطي أزرار الماسح"
     ],
     "fr": [
-      "Barre de navigation plus fluide",
-      "Notifications bancaires récupérées même application fermée",
-      "Anti-fraude : pas de validation par la notification d’une autre banque",
-      "Application Bankily reconnue directement"
+      "Animations fluides sur tous les écrans",
+      "Nouvelle carte bancaire sur l’accueil avec le total vérifié du mois",
+      "Page Paramètres redessinée",
+      "La barre de navigation ne cache plus les boutons du scanner"
     ],
     "en": [
-      "Smoother navigation bar",
-      "Bank notifications picked up even when the app was closed",
-      "Anti-fraud: no validation by another bank’s notification",
-      "The Bankily app is recognised directly"
+      "Smooth animations on every screen",
+      "New bank card on Home with this month’s verified total",
+      "Redesigned Settings page",
+      "The navigation bar no longer covers the scanner buttons"
     ]
   },
   "history": [
+    {
+      "version": "1.1.4",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.1.3",
       "date": "2026-12-13"
