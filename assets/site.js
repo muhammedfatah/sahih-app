@@ -8,7 +8,8 @@
   var COMMON = {
     fr: {
       'nav-features': 'Fonctionnalités', 'nav-how': 'Comment ça marche', 'nav-pricing': 'Abonnement', 'nav-faq': 'Questions', 'nav-download': 'Téléchargement',
-      'cta-short': 'Télécharger', 'cta-long': 'Télécharger l’app',
+      'cta-short': 'Télécharger', 'cta-long': 'Télécharger l’app', login: 'Connexion',
+      'wa-label': 'Discuter sur WhatsApp', 'wa-msg': 'Bonjour, j’ai une question sur Sahih.',
       version: 'Version', size: 'Taille', req: 'Requiert', date: 'Date',
       'foot-tag': 'Vérification des reçus de virement pour les commerces en Mauritanie.',
       'foot-site': 'Site', 'foot-app': 'Application', 'foot-home': 'Accueil', 'foot-dl': 'Télécharger l’APK',
@@ -20,7 +21,8 @@
     },
     en: {
       'nav-features': 'Features', 'nav-how': 'How it works', 'nav-pricing': 'Subscription', 'nav-faq': 'FAQ', 'nav-download': 'Download',
-      'cta-short': 'Download', 'cta-long': 'Download the app',
+      'cta-short': 'Download', 'cta-long': 'Download the app', login: 'Log in',
+      'wa-label': 'Chat on WhatsApp', 'wa-msg': 'Hello, I have a question about Sahih.',
       version: 'Version', size: 'Size', req: 'Requires', date: 'Date',
       'foot-tag': 'Transfer receipt verification for shops in Mauritania.',
       'foot-site': 'Site', 'foot-app': 'App', 'foot-home': 'Home', 'foot-dl': 'Download the APK',
@@ -32,6 +34,7 @@
     },
     ar: {
       copy: 'نسخ', copied: 'تم النسخ',
+      'wa-msg': 'السلام عليكم، لدي سؤال عن تطبيق صحيح.',
       upToDate: 'هذا هو آخر إصدار منشور.', checkFail: 'تعذّر التحقق من التحديثات حاليًا.',
       latestTag: 'الأحدث'
     }
@@ -205,6 +208,10 @@
       if (h) img.setAttribute('width', String(Math.round(h * (lang === 'ar' ? 786 : 656) / 285)));
     });
     document.querySelectorAll('.copy-btn [data-copy-label]').forEach(function (s) { s.textContent = t('copy'); });
+    // WhatsApp (floating button): the chat opens with a greeting in the page language.
+    document.querySelectorAll('a[data-wa]').forEach(function (a) {
+      a.href = 'https://wa.me/' + a.getAttribute('data-wa') + '?text=' + encodeURIComponent(t('wa-msg'));
+    });
     renderVersion();
     renderStatus();
     try { localStorage.setItem('sahih-lang', lang); } catch (e) {}
@@ -216,9 +223,27 @@
   try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
   apply(saved || 'ar');
 
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  // Phones show only the chosen flag (site.css): a tap on it opens the other
+  // two, a tap on one of them switches; a tap elsewhere or Escape closes.
+  var oneFlag = window.matchMedia('(max-width: 559px)');
+  function closeLangs() { document.querySelectorAll('.langs.open').forEach(function (g) { g.classList.remove('open'); }); }
+  document.querySelectorAll('.langs').forEach(function (g) {
+    g.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (oneFlag.matches && !g.classList.contains('open') && b.getAttribute('aria-pressed') === 'true') {
+          g.classList.add('open');
+          return;
+        }
+        g.classList.remove('open');
+        apply(b.getAttribute('data-lang'));
+      });
+    });
   });
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.langs.open').forEach(function (g) { if (!g.contains(e.target)) g.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangs(); });
+  if (oneFlag.addEventListener) oneFlag.addEventListener('change', closeLangs);
 
   // Header border once the page scrolls.
   var header = document.querySelector('.site-header');

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Stand-in for Thmanyah Sans (see the @font-face note in assets/site.css). IBM Plex Sans Arabic tops out at 700. -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 </head>
 <body>
 
@@ -59,11 +59,12 @@
       <a href="#faq" data-i="nav-faq">أسئلة شائعة</a>
     </nav>
     <div class="header-end">
-      <div class="langs" role="group" aria-label="Language">
+      <div class="langs-wrap"><div class="langs" role="group" aria-label="Language">
         <button type="button" data-lang="ar" lang="ar" aria-pressed="true" aria-label="العربية" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00A95C"/><rect width="30" height="4" fill="#D01C1F"/><rect y="16" width="30" height="4" fill="#D01C1F"/><path d="M9.6 9.4a5.4 5.4 0 0 0 10.8 0 5.4 3 0 0 1-10.8 0Z" fill="#FFD700"/><path d="m15 5.2.62 1.9h2l-1.62 1.17.62 1.9L15 9l-1.62 1.17.62-1.9-1.62-1.17h2Z" fill="#FFD700"/></svg></button>
         <button type="button" data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></button>
         <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></button>
-      </div>
+      </div></div>
+      <a class="btn btn-line btn-sm header-login" href="https://sahih.digital/app/"><svg class="i i-sm" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">تسجيل الدخول</span></a>
       <a class="btn btn-lime btn-sm header-cta" href="download.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-short" data-i="cta-short">تحميل</span><span class="lbl-long" data-i="cta-long">تحميل التطبيق</span></a>
     </div>
   </div>
@@ -79,6 +80,7 @@
       <div class="cta-row">
         <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">تحميل التطبيق (APK)</span></a>
         <a class="btn btn-dark" href="#how"><span data-i="howworks">كيف يعمل</span></a>
+        <a class="btn btn-line hero-login" href="https://sahih.digital/app/"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">تسجيل الدخول</span></a>
       </div>
       <p class="meta-line">
         <span><span data-i="version">الإصدار</span> <b class="ltr" data-v="latest">1.1.7</b></span>
@@ -360,9 +362,9 @@
         <h2 class="h2" data-i="t-faq">أسئلة شائعة</h2>
       </div>
       <div class="faq">
-        <details><summary><span data-i="q1">هل التطبيق آمن؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 المنشورة في <a href="download.html#file">صفحة التحميل</a> مع الملف الذي نزّلته. باقة الفريق: إذا فعّل المدير إرسال الإشعارات، تُرسل إشعارات «استلام المال» من بنوكه إلى الخادم للتحقق من وصولات موظفيه (انظر سياسة الخصوصية).</p></div></details>
+        <details><summary><span data-i="q1">هل التطبيق آمن؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">نعم. يعمل التحقق كله على هاتفك: الإشعارات وصور الوصولات لا تغادر جهازك وتُحذف تلقائيًا بعد مدة الاحتفاظ. يمكنك مطابقة بصمة SHA-256 المنشورة في <a href="download.html#file">صفحة التحميل</a> مع الملف الذي نزّلته. باقة الفريق: إذا فعّل المدير إرسال الإشعارات، تُرسل إشعارات «استلام المال» من بنوكه إلى الخادم للتحقق من وصولات موظفيه (انظر سياسة الخصوصية). نسخة الويب (الآيفون): تُرسل صورة الوصل إلى خادم صحيح لقراءتها، ولا تُحفظ عليه.</p></div></details>
         <details><summary><span data-i="q2">لماذا ليس على Google Play؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a2">النشر على المتجر قيد التحضير. إلى ذلك الحين يُوزَّع التطبيق من هذا الموقع الرسمي فقط.</p></div></details>
-        <details><summary><span data-i="q3">هل يوجد إصدار للآيفون؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a3">ليس بعد. قراءة إشعارات البنوك غير مسموحة على iOS، لذلك الإصدار الحالي خاص بالأندرويد.</p></div></details>
+        <details><summary><span data-i="q3">هل يوجد إصدار للآيفون؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a3">نعم، نسخة ويب: على الآيفون اضغط «تسجيل الدخول» في هذا الموقع، ثم سجّل الدخول أو أنشئ حسابًا. يقرأ صحيح الوصل، لكن iOS لا يسمح بقراءة إشعارات البنوك، فتأكد من وصول المبلغ في تطبيق البنك. للتحقق التلقائي استخدم تطبيق أندرويد، أو باقة الفريق مع هاتف أندرويد يرسل الإشعارات.</p></div></details>
         <details><summary><span data-i="q4">التطبيق لا يلتقط إشعارات البنك</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a4">تأكد من تفعيل «الوصول إلى الإشعارات»، ومن تفعيل بنكك في «بنوكي»، ومن إيقاف تحسين البطارية لصحيح، ومن تفعيل إشعارات تطبيق البنك نفسه.</p></div></details>
         <details><summary><span data-i="q5">ماذا يعني «وصل مقبول سابقًا»؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a5">هذا الوصل صحيح لكنه قُبل من قبل على هذا الهاتف. لا تقبله مرة ثانية، واضغط «امسح وصلًا آخر».</p></div></details>
         <details><summary><span data-i="q6">كيف أدفع الاشتراك؟</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a6">بعد التجربة المجانية (24 ساعة) اختر اشتراكًا شهريًا أو لثلاثة أشهر أو سنويًا، وادفع بتحويل بنكي ثم أرسل الوصل من التطبيق. يُفعَّل حسابك خلال 24 ساعة. الأسعار معروضة في صفحة الاشتراك داخل التطبيق.</p></div></details>
@@ -426,6 +428,13 @@
   </div>
 </footer>
 
+<!-- Floating WhatsApp button: opens a chat straight away (greeting set by site.js). -->
+<a class="wa-float" data-wa="21629499214" href="https://wa.me/21629499214" target="_blank" rel="noopener">
+  <span class="wa-ring" aria-hidden="true"></span>
+  <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span class="wa-tip" data-i="wa-label">تواصل معنا عبر واتساب</span>
+</a>
+
 <script>
 window.SAHIH_PAGE_T = {
   fr: {
@@ -473,9 +482,9 @@ window.SAHIH_PAGE_T = {
     pr3: 'Paiement par virement bancaire', ps1: 'Virez le montant de l’abonnement', ps2: 'Envoyez le reçu du virement depuis l’application', ps3: 'Votre compte est activé sous 24 h',
     'pr-note': 'Les tarifs en vigueur sont affichés dans l’application, page Abonnement.',
     'e-faq': 'Questions', 't-faq': 'Questions fréquentes',
-    q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé. Formule Équipe : si le gérant active l’envoi des notifications, celles « argent reçu » de ses banques vont au serveur pour vérifier les reçus de ses employés (voir la politique de confidentialité).',
+    q1: 'L’application est-elle sûre ?', a1: 'Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé. Formule Équipe : si le gérant active l’envoi des notifications, celles « argent reçu » de ses banques vont au serveur pour vérifier les reçus de ses employés (voir la politique de confidentialité). Version web (iPhone) : la photo du reçu est envoyée au serveur Sahih pour être lue, sans y être enregistrée.',
     q2: 'Pourquoi pas sur Google Play ?', a2: 'La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis ce site officiel.',
-    q3: 'Existe-t-il une version iPhone ?', a3: 'Pas encore. iOS ne permet pas de lire les notifications des banques, la version actuelle est donc réservée à Android.',
+    q3: 'Existe-t-il une version iPhone ?', a3: 'Oui, en version web : sur l’iPhone, touchez « Connexion » sur ce site, puis connectez-vous ou créez un compte. Sahih lit le reçu, mais iOS ne permet pas de lire les notifications des banques : vérifiez l’arrivée du montant dans votre app bancaire. Pour la vérification automatique, utilisez l’app Android, ou la formule Équipe avec un téléphone Android qui envoie les notifications.',
     q4: 'L’application ne capte pas les notifications de ma banque', a4: 'Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.',
     q5: 'Que veut dire « reçu déjà accepté » ?', a5: 'Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».',
     q6: 'Comment payer l’abonnement ?', a6: 'Après l’essai gratuit (24 h), choisissez un abonnement mensuel, trimestriel ou annuel, payez par virement bancaire puis envoyez le reçu depuis l’application. Votre compte est activé sous 24 h. Les tarifs sont affichés dans la page Abonnement de l’application.',
@@ -528,9 +537,9 @@ window.SAHIH_PAGE_T = {
     pr3: 'Pay by bank transfer', ps1: 'Transfer the subscription amount', ps2: 'Send the transfer receipt from the app', ps3: 'Your account is activated within 24 hours',
     'pr-note': 'Current prices are shown in the app, on the Subscription page.',
     'e-faq': 'FAQ', 't-faq': 'Frequently asked questions',
-    q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint published on the <a href="download.html#file">download page</a> with the file you downloaded. Team plan: if the manager turns on notification sending, its banks’ “money received” notifications go to the server to check its employees’ receipts (see the privacy policy).',
+    q1: 'Is the app safe?', a1: 'Yes. All verification happens on your phone: notifications and receipt photos never leave the device and are deleted after the retention period. You can compare the SHA-256 fingerprint published on the <a href="download.html#file">download page</a> with the file you downloaded. Team plan: if the manager turns on notification sending, its banks’ “money received” notifications go to the server to check its employees’ receipts (see the privacy policy). Web version (iPhone): the receipt photo is sent to the Sahih server to be read, and is not stored there.',
     q2: 'Why isn’t it on Google Play?', a2: 'Publishing on the Play Store is being prepared. Until then, the app is distributed only from this official site.',
-    q3: 'Is there an iPhone version?', a3: 'Not yet. iOS doesn’t allow reading bank notifications, so the current version is Android only.',
+    q3: 'Is there an iPhone version?', a3: 'Yes, as a web version: on the iPhone, tap “Log in” on this site, then log in or create an account. Sahih reads the receipt, but iOS doesn’t allow reading bank notifications, so check the amount arrived in your bank app. For automatic checks, use the Android app, or the Team plan with an Android phone that sends the notifications.',
     q4: 'The app doesn’t capture my bank’s notifications', a4: 'Check notification access, that your bank is turned on in “My banks”, that battery optimization is off for Sahih, and that the bank app’s own notifications are on.',
     q5: 'What does “receipt already accepted” mean?', a5: 'The receipt is valid but was already accepted on this phone. Don’t accept it a second time and tap “Scan another receipt”.',
     q6: 'How do I pay for the subscription?', a6: 'After the free trial (24 hours), choose a monthly, quarterly or yearly plan, pay by bank transfer, then send the receipt from the app. Your account is activated within 24 hours. Prices are shown on the app’s Subscription page.',
@@ -540,6 +549,6 @@ window.SAHIH_PAGE_T = {
   }
 };
 </script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261216"></script>
 </body>
 </html>
