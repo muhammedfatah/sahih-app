@@ -488,7 +488,7 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
   .steps3 { grid-template-columns: repeat(3, 1fr); }
   .price-grid { grid-template-columns: repeat(3, 1fr); }
   .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .foot-grid { grid-template-columns: 2fr 1fr 1fr; }
+  .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
 }
 @media (min-width: 960px) {
   :root { --header-h: 76px; }
