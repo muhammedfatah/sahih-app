@@ -137,16 +137,15 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .header-login { display: none; }
 .hero-login { display: inline-flex; }
 
-/* Language flags: on phones only the chosen flag shows; tapping it opens the
-   other two under it (site.js toggles .open). The wrapper keeps its place. */
-.langs-wrap { position: relative; display: inline-flex; }
+/* Language flags, at every width: only the chosen flag shows; a click on it
+   opens the other two under it (site.js toggles .open). The wrapper keeps its place. */
+.langs-wrap { position: relative; display: inline-flex; width: 50px; height: 40px; }
+.langs { position: absolute; top: 0; inset-inline-end: 0; flex-direction: column; border-radius: 20px; transition: box-shadow .2s ease; }
+.langs button[aria-pressed="true"] { order: -1; }
+.langs:not(.open) button[aria-pressed="false"] { display: none; }
+.langs.open { z-index: 60; box-shadow: 0 10px 28px rgba(17, 32, 10, .14); }
 @media (max-width: 559px) {
   .site-header .container { gap: 12px; }
-  .langs-wrap { width: 50px; height: 40px; }
-  .langs { position: absolute; top: 0; inset-inline-end: 0; flex-direction: column; border-radius: 20px; transition: box-shadow .2s ease; }
-  .langs button[aria-pressed="true"] { order: -1; }
-  .langs:not(.open) button[aria-pressed="false"] { display: none; }
-  .langs.open { z-index: 60; box-shadow: 0 10px 28px rgba(17, 32, 10, .14); }
 }
 @media (max-width: 399px) {
   .header-cta.btn-sm { padding-inline: 14px; gap: 8px; }
@@ -188,6 +187,54 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 @media (max-width: 559px) {
   .wa-float { inset-inline-end: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
   .wa-ico { width: 28px; height: 28px; }
+}
+
+/* ---------- Floating download bar ---------- */
+/* A rounded card that floats above the bottom edge once the page's own
+   download button has scrolled away, and hides again at the final CTA and the
+   footer (site.js toggles .show, and .dlbar-on on <html>). Phones: full width,
+   the WhatsApp button moves up above it. From 640px: centred, WhatsApp stays. */
+.dl-bar {
+  position: fixed; z-index: 44; inset-inline: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 12px; padding: 9px; padding-inline-end: 10px;
+  border-radius: 20px; background: var(--green-900); color: var(--white); text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 18px 44px -14px rgba(11, 39, 5, .55), 0 4px 12px rgba(11, 39, 5, .16);
+  opacity: 0; visibility: hidden; transform: translateY(calc(100% + 28px));
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1), visibility 0s linear .5s, background-color .2s ease;
+}
+.dl-bar.show {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .3s ease, transform .5s cubic-bezier(.2, .9, .3, 1), visibility 0s, background-color .2s ease;
+}
+.dl-bar:hover { background: var(--green); }
+.dl-bar:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.dl-bar-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; }
+.dl-bar-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.dl-bar-txt b, .dl-bar-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-bar-txt b { font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+.dl-bar-txt small { font-size: 12.5px; line-height: 1.4; color: rgba(255, 255, 255, .62); }
+.dl-bar-go {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px;
+  background: var(--lime); color: var(--green-900); transition: transform .2s ease;
+}
+.dl-bar-go .i { stroke-width: 2.2; }
+.dl-bar:hover .dl-bar-go { transform: translateY(2px); }
+.wa-float { transition: transform .2s ease, box-shadow .2s ease, bottom .45s cubic-bezier(.2, .9, .3, 1); }
+@media (max-width: 639px) {
+  .dlbar-on .wa-float { bottom: calc(14px + 64px + 10px + env(safe-area-inset-bottom)); }
+}
+/* Very narrow phones: drop the icon so "Télécharger l’application" fits whole. */
+@media (max-width: 359px) {
+  .dl-bar { padding-inline-start: 16px; }
+  .dl-bar-icon { display: none; }
+}
+@media (min-width: 640px) {
+  .dl-bar { inset-inline: 0; margin-inline: auto; width: 440px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+}
+/* Mid widths: the WhatsApp label would sit on the bar, so it stays hidden while the bar shows. */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .dlbar-on .wa-tip { display: none; }
 }
 
 /* ---------- Sections ---------- */

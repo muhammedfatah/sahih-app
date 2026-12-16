@@ -9,6 +9,7 @@
     fr: {
       'nav-features': 'Fonctionnalités', 'nav-how': 'Comment ça marche', 'nav-pricing': 'Abonnement', 'nav-faq': 'Questions', 'nav-download': 'Téléchargement',
       'cta-short': 'Télécharger', 'cta-long': 'Télécharger l’app', login: 'Connexion',
+      'dlbar-t': 'Télécharger l’application',
       'wa-label': 'Discuter sur WhatsApp', 'wa-msg': 'Bonjour, j’ai une question sur Sahih.',
       version: 'Version', size: 'Taille', req: 'Requiert', date: 'Date',
       'foot-tag': 'Vérification des reçus de virement pour les commerces en Mauritanie.',
@@ -22,6 +23,7 @@
     en: {
       'nav-features': 'Features', 'nav-how': 'How it works', 'nav-pricing': 'Subscription', 'nav-faq': 'FAQ', 'nav-download': 'Download',
       'cta-short': 'Download', 'cta-long': 'Download the app', login: 'Log in',
+      'dlbar-t': 'Download the app',
       'wa-label': 'Chat on WhatsApp', 'wa-msg': 'Hello, I have a question about Sahih.',
       version: 'Version', size: 'Size', req: 'Requires', date: 'Date',
       'foot-tag': 'Transfer receipt verification for shops in Mauritania.',
@@ -223,14 +225,14 @@
   try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
   apply(saved || 'ar');
 
-  // Phones show only the chosen flag (site.css): a tap on it opens the other
-  // two, a tap on one of them switches; a tap elsewhere or Escape closes.
-  var oneFlag = window.matchMedia('(max-width: 559px)');
+  // Only the chosen flag shows (site.css, every width): a click on it opens
+  // the other two, a click on one of them switches; a click elsewhere or
+  // Escape closes.
   function closeLangs() { document.querySelectorAll('.langs.open').forEach(function (g) { g.classList.remove('open'); }); }
   document.querySelectorAll('.langs').forEach(function (g) {
     g.querySelectorAll('button').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (oneFlag.matches && !g.classList.contains('open') && b.getAttribute('aria-pressed') === 'true') {
+        if (!g.classList.contains('open') && b.getAttribute('aria-pressed') === 'true') {
           g.classList.add('open');
           return;
         }
@@ -243,13 +245,36 @@
     document.querySelectorAll('.langs.open').forEach(function (g) { if (!g.contains(e.target)) g.classList.remove('open'); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangs(); });
-  if (oneFlag.addEventListener) oneFlag.addEventListener('change', closeLangs);
 
   // Header border once the page scrolls.
   var header = document.querySelector('.site-header');
   function onScroll() { if (header) header.classList.toggle('scrolled', window.scrollY > 4); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Floating download bar: shows once the page's own first download button
+  // (the hero's, or the big one on the download page) is above the screen, or
+  // past 360px on pages without one; hides while the final CTA or the footer
+  // is on screen. Hidden = invisible, unclickable and out of the tab order.
+  var bar = document.querySelector('.dl-bar');
+  if (bar) {
+    var startBtn = document.querySelector('main a[data-apk]');
+    var barEnds = document.querySelectorAll('.cta-band, .site-footer');
+    var updateBar = function () {
+      var vh = window.innerHeight;
+      var past = startBtn ? startBtn.getBoundingClientRect().bottom < 0 : window.scrollY > 360;
+      var atEnd = false;
+      barEnds.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) atEnd = true; });
+      var on = past && !atEnd;
+      if (on === bar.classList.contains('show')) return;
+      bar.classList.toggle('show', on);
+      document.documentElement.classList.toggle('dlbar-on', on);
+      if (on) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
+    };
+    window.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
+  }
 
   // Copy buttons: data-copy="#selector"
   document.querySelectorAll('[data-copy]').forEach(function (btn) {

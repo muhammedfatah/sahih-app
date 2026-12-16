@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Stand-in for Thmanyah Sans (see the @font-face note in assets/site.css). IBM Plex Sans Arabic tops out at 700. -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216c">
+<link rel="stylesheet" href="assets/site.css?v=20261216d">
 </head>
 <body>
 
@@ -436,6 +436,13 @@
   </div>
 </footer>
 
+<!-- Floating download bar: shows once the page's own download button has scrolled away, hides at the final CTA and the footer (site.js). -->
+<a class="dl-bar" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener" inert>
+  <img class="dl-bar-icon" src="assets/brand/sahih_icon_192.png" alt="" width="44" height="44">
+  <span class="dl-bar-txt"><b data-i="dlbar-t">تحميل التطبيق</b><small><span class="ltr">Android <span data-v="min">7.0</span>+</span> · <span class="ltr" data-v="size">90 MB</span></small></span>
+  <span class="dl-bar-go" aria-hidden="true"><svg class="i"><use href="#i-download"/></svg></span>
+</a>
+
 <!-- Floating WhatsApp button: opens a chat straight away (greeting set by site.js). -->
 <a class="wa-float" data-wa="22236225533" href="https://wa.me/22236225533" target="_blank" rel="noopener">
   <span class="wa-ring" aria-hidden="true"></span>
@@ -557,6 +564,6 @@ window.SAHIH_PAGE_T = {
   }
 };
 </script>
-<script src="assets/site.js?v=20261216c"></script>
+<script src="assets/site.js?v=20261216d"></script>
 </body>
 </html>
