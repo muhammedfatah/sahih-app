@@ -93,6 +93,7 @@
         <li data-i="p-d1">يقرأ صحيح إشعارات البنوك والمحافظ على هاتفك فقط لكشف الوصولات المزيّفة. لا يُرسل محتوى الإشعارات إلى أي خادم، ويُحذف تلقائيًا بعد مدة الاحتفاظ التي تختارها.</li>
         <li data-i="p-team">باقة الفريق فقط: إذا فعّل المدير «إرسال الإشعارات» على هاتفه، تُرسل إشعارات «استلام المال» من بنوكه (المبلغ، المرسل، النص، الوقت) إلى خادم صحيح لكي يتحقق موظفوه من الوصولات. لا يُرسل أي إشعار آخر. تُحفظ 30 يومًا ثم تُحذف، وتُحذف كلها فورًا إذا أوقف المدير الإرسال أو حذف حسابه. حسابات الأفراد والموظفين لا ترسل أي إشعار.</li>
         <li data-i="p-d2">صور الوصولات التي تمسحها للتحقق تُقرأ على الهاتف دون إنترنت، ونتائج التحقق (السجل والإحصائيات) تبقى على هاتفك.</li>
+        <li data-i="p-web">نسخة الويب فقط (sahih.digital/app): تُرسل صورة الوصل إلى خادم Sahih الذي يطلب من Google Cloud Vision قراءة نصه، ثم يعيد النص. لا تُحفظ الصورة على خادم Sahih. إذا تعذّر ذلك، تُقرأ الصورة في المتصفح نفسه.</li>
         <li data-i="p-d3">يمكنك حذف كل البيانات المحلية في أي وقت من الإعدادات.</li>
       </ul>
 
@@ -166,6 +167,7 @@ window.SAHIH_PAGE_T = {
     "p-d1": "Sahih lit les notifications des banques et portefeuilles uniquement sur votre téléphone pour détecter les faux reçus. Leur contenu n’est envoyé à aucun serveur et il est supprimé après la durée de conservation choisie.",
     "p-team": "Formule Équipe uniquement : si le gérant active « Envoi des notifications » sur son téléphone, les notifications « argent reçu » de ses banques (montant, expéditeur, texte, heure) sont envoyées au serveur Sahih pour que ses employés puissent vérifier les reçus. Aucune autre notification n’est envoyée. Elles sont conservées 30 jours puis effacées, et tout est effacé immédiatement si le gérant désactive l’envoi ou supprime son compte. Les comptes individuels et les comptes employés n’envoient aucune notification.",
     "p-d2": "Les reçus scannés pour vérification sont lus sur le téléphone, sans Internet, et les résultats (historique et statistiques) restent sur le téléphone.",
+    "p-web": "Version web uniquement (sahih.digital/app) : la photo du reçu est envoyée au serveur Sahih, qui la fait lire par Google Cloud Vision et renvoie le texte. La photo n’est pas enregistrée sur le serveur Sahih. Si ce n’est pas possible, la photo est lue dans le navigateur lui-même.",
     "p-d3": "Vous pouvez supprimer toutes les données locales à tout moment dans les paramètres.",
     "p-h-share": "Partage",
     "p-share": "Nous ne vendons ni ne partageons vos données avec des tiers. Les données sont transmises chiffrées (HTTPS).",
@@ -189,6 +191,7 @@ window.SAHIH_PAGE_T = {
     "p-d1": "Sahih reads bank and wallet notifications only on your phone to detect fake receipts. Their content is never sent to any server and is deleted after the retention period you choose.",
     "p-team": "Team plan only: if the manager turns on “Notification sending” on its phone, the “money received” notifications of its banks (amount, sender, text, time) are sent to the Sahih server so its employees can check receipts. No other notification is sent. They are kept 30 days then erased, and everything is erased at once if the manager turns sending off or deletes its account. Individual and employee accounts send no notifications.",
     "p-d2": "Receipts you scan for verification are read on the phone, without Internet, and the results (history and statistics) stay on the phone.",
+    "p-web": "Web version only (sahih.digital/app): the receipt photo is sent to the Sahih server, which has Google Cloud Vision read it and returns the text. The photo is not stored on the Sahih server. When that is not possible, the photo is read in the browser itself.",
     "p-d3": "You can delete all local data at any time in Settings.",
     "p-h-share": "Sharing",
     "p-share": "We never sell or share your data with third parties. Data is sent encrypted (HTTPS).",
