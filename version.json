@@ -1,36 +1,34 @@
 {
   "app": "Sahih",
-  "latest": "1.2.0",
-  "versionCode": 14,
+  "latest": "1.2.1",
+  "versionCode": 15,
   "date": "2026-12-17",
-  "sizeBytes": 95191215,
+  "sizeBytes": 95713619,
   "minAndroid": "7.0",
-  "sha256": "64f5de82e2260ef360fca8813e07d81ac25b3a7dff6ee9b02ef07682e3424671",
+  "sha256": "54073caa41a1961161ab722208ba8990931af1887b91c1489afe3ffdd40c9618",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "الدخول وإنشاء الحساب برقم من أي دولة: موريتانيا أولًا، ثم الدول العربية، ثم باقي الدول، مع العلم ورمز الدولة",
-      "بحث سريع عن الدولة بالاسم أو بالرمز (مثلًا ⁦+222⁩)",
-      "يمكن للمدير إنشاء حساب موظف برقم من دولة أخرى",
-      "شاشة بداية جديدة: شعار «صحيح» يُكتب بحركة متحركة",
-      "إصلاح: الرجوع من الصفحة الرئيسية لم يعد يعيد إلى شاشة البداية، وشريط التنقل يظهر بعد إعادة التشغيل"
+      "جديد: الدعم الفني داخل التطبيق (الإعدادات ← المساعدة ← الدعم الفني): أبلغ عن مشكلة أو سؤال عن الدفع أو اقتراح، وأرفق لقطة شاشة، وتابع ردّ فريق صحيح",
+      "إشعار يصلك عندما يردّ فريق الدعم على تذكرتك",
+      "تواصل مباشر من صفحة الدعم: واتساب أو اتصال أو بريد إلكتروني"
     ],
     "fr": [
-      "Connexion et création de compte avec un numéro de n’importe quel pays : la Mauritanie d’abord, puis les pays arabes, puis tous les autres, avec drapeau et indicatif",
-      "Recherche rapide du pays par nom ou par indicatif (par ex. +222)",
-      "Le gérant peut créer un compte employé avec un numéro d’un autre pays",
-      "Nouvel écran de démarrage : le logo Sahih s’écrit avec une animation",
-      "Correctif : le retour depuis l’accueil ne ramène plus à l’écran de démarrage, et la barre de navigation s’affiche après un redémarrage"
+      "Nouveau : le support technique dans l’application (Paramètres → Aide → Support) : signalez un problème, une question de paiement ou une suggestion, joignez une capture d’écran et suivez la réponse de l’équipe Sahih",
+      "Une notification vous prévient quand le support répond à votre ticket",
+      "Contact direct depuis la page Support : WhatsApp, appel ou e-mail"
     ],
     "en": [
-      "Sign in and create an account with a number from any country: Mauritania first, then the Arab countries, then all others, with flag and country code",
-      "Quick country search by name or code (e.g. +222)",
-      "Managers can create an employee account with a number from another country",
-      "New launch screen: the Sahih logo writes itself with an animation",
-      "Fix: going back from Home no longer returns to the start screen, and the navigation bar shows after a restart"
+      "New: technical support inside the app (Settings → Help → Support): report a problem, a payment question or a suggestion, attach a screenshot and follow the Sahih team’s reply",
+      "A notification tells you when support replies to your ticket",
+      "Contact us directly from the Support page: WhatsApp, phone or e-mail"
     ]
   },
   "history": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-17"
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-17"
