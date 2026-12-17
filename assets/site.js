@@ -68,31 +68,35 @@
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
     "app": "Sahih",
-    "latest": "1.2.1",
-    "versionCode": 15,
+    "latest": "1.2.2",
+    "versionCode": 16,
     "date": "2026-12-17",
-    "sizeBytes": 95713619,
+    "sizeBytes": 95812431,
     "minAndroid": "7.0",
-    "sha256": "54073caa41a1961161ab722208ba8990931af1887b91c1489afe3ffdd40c9618",
+    "sha256": "fe5483a2fb1fa044cba61ed62d481458e0fe74b146f4dd2e250160f3372a88c5",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
-        "جديد: الدعم الفني داخل التطبيق (الإعدادات ← المساعدة ← الدعم الفني): أبلغ عن مشكلة أو سؤال عن الدفع أو اقتراح، وأرفق لقطة شاشة، وتابع ردّ فريق صحيح",
-        "إشعار يصلك عندما يردّ فريق الدعم على تذكرتك",
-        "تواصل مباشر من صفحة الدعم: واتساب أو اتصال أو بريد إلكتروني"
+        "جديد: غيّر كلمة المرور من داخل التطبيق (الإعدادات ← الحساب والبيانات)",
+        "الحسابات التي أُنشئت عبر Google أو Facebook على النسخة الويب (sahih.digital/app) يمكنها الدخول هنا أيضًا برقم الهاتف وكلمة المرور",
+        "يتضمن كل جديد النسخة 1.2.1: الدعم الفني داخل التطبيق، وأرقام من كل الدول"
       ],
       "fr": [
-        "Nouveau : le support technique dans l’application (Paramètres → Aide → Support) : signalez un problème, une question de paiement ou une suggestion, joignez une capture d’écran et suivez la réponse de l’équipe Sahih",
-        "Une notification vous prévient quand le support répond à votre ticket",
-        "Contact direct depuis la page Support : WhatsApp, appel ou e-mail"
+        "Nouveau : changez votre mot de passe depuis l’application (Paramètres → Compte et données)",
+        "Les comptes créés avec Google ou Facebook sur la version web (sahih.digital/app) se connectent aussi ici avec leur numéro et leur mot de passe",
+        "Comprend toutes les nouveautés de la 1.2.1 : support technique dans l’application, numéros de tous les pays"
       ],
       "en": [
-        "New: technical support inside the app (Settings → Help → Support): report a problem, a payment question or a suggestion, attach a screenshot and follow the Sahih team’s reply",
-        "A notification tells you when support replies to your ticket",
-        "Contact us directly from the Support page: WhatsApp, phone or e-mail"
+        "New: change your password inside the app (Settings → Account and data)",
+        "Accounts created with Google or Facebook on the web version (sahih.digital/app) can also sign in here with their number and password",
+        "Includes everything new in 1.2.1: in-app technical support, numbers from every country"
       ]
     },
     "history": [
+      {
+        "version": "1.2.2",
+        "date": "2026-12-17"
+      },
       {
         "version": "1.2.1",
         "date": "2026-12-17"
