@@ -473,6 +473,14 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 .copy-btn.done { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
 .dl-panel { max-width: 720px; margin-inline: auto; }
 .dl-main { margin-top: 24px; width: 100%; }
+/* Opened from the app's update banner: the download has started (site.js). */
+.upd-note { margin-top: 22px; display: flex; gap: 12px; align-items: flex-start; text-align: start; background: var(--lime-pale); color: var(--green); border: 1px solid #D5EC86; border-radius: var(--r); padding: 14px 16px; line-height: 1.6; animation: upd-in .35s ease-out both; }
+.upd-note[hidden] { display: none; }
+.upd-note b { display: block; font-size: 16px; font-weight: 800; }
+.upd-note p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink); }
+.upd-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--green); color: var(--lime); }
+.upd-ic .i { stroke-width: 2.2; }
+@keyframes upd-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 .install { display: grid; gap: 14px; counter-reset: st; max-width: 860px; margin-inline: auto; }
 .istep { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }

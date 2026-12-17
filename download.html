@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261216d">
+<link rel="stylesheet" href="assets/site.css?v=20261217a">
 </head>
 <body>
 
@@ -83,6 +83,14 @@
         <img class="app-icon" src="assets/brand/sahih_icon_192.png" alt="" width="88" height="88">
         <h1 data-i-html="d-h1">حمّل <span class="hl">صحيح</span> للأندرويد</h1>
         <p class="lead" data-i="d-lead">التطبيق يُثبَّت مباشرة من ملف APK (ليس من متجر Google Play). نزّله من هاتف الأندرويد ثم اتبع خطوات التثبيت أدناه، تستغرق حوالي دقيقتين.</p>
+        <!-- Opened from the app's "update available" banner (?update=1, Android): site.js shows this and starts the download once. -->
+        <div class="upd-note" id="upd-note" role="status" hidden>
+          <span class="upd-ic" aria-hidden="true"><svg class="i"><use href="#i-download"/></svg></span>
+          <div>
+            <b data-i="upd-t">بدأ تحميل التحديث</b>
+            <p data-i="upd-p">عند انتهاء التحميل افتح الملف Sahih.apk واضغط «تحديث»، تبقى بياناتك كما هي. إن لم يبدأ التحميل اضغط الزر أدناه.</p>
+          </div>
+        </div>
         <a class="btn btn-lime btn-xl dl-main" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener">
           <svg class="i i-lg" aria-hidden="true"><use href="#i-download"/></svg>
           <span data-i="dl-apk">تحميل التطبيق (APK)</span>
@@ -409,6 +417,8 @@ window.SAHIH_PAGE_T = {
     'doc-title': 'Télécharger Sahih | صحيح — APK et installation',
     'd-h1': 'Téléchargez <span class="hl">Sahih</span> pour Android',
     'd-lead': 'L’application s’installe directement depuis un fichier APK (pas depuis Google Play). Téléchargez-la depuis votre téléphone Android puis suivez les étapes ci-dessous : environ deux minutes.',
+    'upd-t': 'Le téléchargement de la mise à jour a commencé',
+    'upd-p': 'Une fois terminé, ouvrez Sahih.apk et touchez « Mettre à jour » : vos données restent. Si rien ne démarre, touchez le bouton ci-dessous.',
     'dl-apk': 'Télécharger l’app (APK)',
     'sha-l': 'Empreinte du fichier', 'sha-p': 'Comparez cette empreinte avec le fichier téléchargé pour vous assurer qu’il s’agit du fichier officiel, non modifié.',
     'e-install': 'Installation', 't-install': 'Installation <span class="hl">étape par étape</span>',
@@ -502,6 +512,8 @@ window.SAHIH_PAGE_T = {
     'doc-title': 'Download Sahih | صحيح — APK and installation',
     'd-h1': 'Download <span class="hl">Sahih</span> for Android',
     'd-lead': 'The app installs directly from an APK file (not from Google Play). Download it on your Android phone, then follow the steps below: about two minutes.',
+    'upd-t': 'Your update is downloading',
+    'upd-p': 'When it finishes, open Sahih.apk and tap “Update”: your data stays. If nothing starts, tap the button below.',
     'dl-apk': 'Download the app (APK)',
     'sha-l': 'File fingerprint', 'sha-p': 'Compare this fingerprint with the file you downloaded to make sure it is the official, unmodified file.',
     'e-install': 'Install', 't-install': 'Step-by-step <span class="hl">installation</span>',
@@ -544,6 +556,6 @@ window.SAHIH_PAGE_T = {
   }
 };
 </script>
-<script src="assets/site.js?v=20261217b"></script>
+<script src="assets/site.js?v=20261217c"></script>
 </body>
 </html>

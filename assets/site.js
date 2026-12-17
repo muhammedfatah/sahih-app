@@ -242,9 +242,23 @@
 
   if (!PAGE.arTitle) PAGE.arTitle = document.title;
 
+  // Links from the app: ?lang=ar|fr|en (the app's language) and ?update=1
+  // (its "update available" banner). Both leave the address at once, so a
+  // refresh or a shared link never starts the download again.
+  var params = null;
+  try { params = new URLSearchParams(location.search); } catch (e) {}
+  var askedLang = params ? params.get('lang') : null;
+  var wantUpdate = !!params && params.get('update') === '1';
+  if (params && (params.has('lang') || params.has('update'))) {
+    params.delete('lang');
+    params.delete('update');
+    var rest = params.toString();
+    try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+  }
+
   var saved = null;
   try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
-  apply(saved || 'ar');
+  apply(/^(ar|fr|en)$/.test(askedLang || '') ? askedLang : (saved || 'ar'));
 
   // Only the chosen flag shows (site.css, every width): a click on it opens
   // the other two, a click on one of them switches; a click elsewhere or
@@ -322,9 +336,30 @@
     });
   });
 
+  // Opened from the app's update banner on an Android phone (download page
+  // only): show the note and start the download once, with the file named by
+  // version.json, or by the copy above if that answer is slow. Other visitors
+  // and iPhones never get an automatic download.
+  var updNote = document.getElementById('upd-note');
+  var autoDl = wantUpdate && !!updNote && /Android/i.test(navigator.userAgent || '');
+  var started = false;
+  function startDownload() {
+    if (!autoDl || started) return;
+    started = true;
+    var url = null;
+    try { url = new URL(info.apk, location.href); } catch (e) {}
+    // The official file only: https, or this site itself.
+    if (url && (url.protocol === 'https:' || url.origin === location.origin)) location.href = url.href;
+  }
+  if (autoDl) {
+    updNote.hidden = false;
+    try { updNote.scrollIntoView({ block: 'center' }); } catch (e) {}
+    setTimeout(startDownload, 4000);
+  }
+
   // Latest version, published with each release (no cache).
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (v) { info = v; statusKey = 'upToDate'; renderVersion(); renderStatus(); })
-    .catch(function () { statusKey = 'checkFail'; renderStatus(); });
+    .then(function (v) { info = v; statusKey = 'upToDate'; renderVersion(); renderStatus(); startDownload(); })
+    .catch(function () { statusKey = 'checkFail'; renderStatus(); startDownload(); });
 })();
