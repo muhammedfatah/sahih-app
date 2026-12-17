@@ -68,31 +68,45 @@
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
     "app": "Sahih",
-    "latest": "1.1.7",
-    "versionCode": 11,
-    "date": "2026-12-15",
-    "sizeBytes": 93931297,
+    "latest": "1.2.0",
+    "versionCode": 14,
+    "date": "2026-12-17",
+    "sizeBytes": 95191215,
     "minAndroid": "7.0",
-    "sha256": "e83d11e9e2cb73f5cb04d86bce51c09682daaf4ffd34b1d60d3bd6603b7c130a",
+    "sha256": "64f5de82e2260ef360fca8813e07d81ac25b3a7dff6ee9b02ef07682e3424671",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
-        "بنكيلي: قراءة صحيحة للوصولات بالإنجليزية (Transfer Successful · Amount Sent : MRU …): المبلغ ورقم العملية والمستلم والتاريخ",
-        "بنكيلي: لا يُقبل الوصل إلا إذا طابق رقم العملية (Txn ID) إشعار البنك",
-        "بنكيلي: لم تعد الرسوم أو رقم المستلم تُقرأ كمبلغ"
+        "الدخول وإنشاء الحساب برقم من أي دولة: موريتانيا أولًا، ثم الدول العربية، ثم باقي الدول، مع العلم ورمز الدولة",
+        "بحث سريع عن الدولة بالاسم أو بالرمز (مثلًا ⁦+222⁩)",
+        "يمكن للمدير إنشاء حساب موظف برقم من دولة أخرى",
+        "شاشة بداية جديدة: شعار «صحيح» يُكتب بحركة متحركة",
+        "إصلاح: الرجوع من الصفحة الرئيسية لم يعد يعيد إلى شاشة البداية، وشريط التنقل يظهر بعد إعادة التشغيل"
       ],
       "fr": [
-        "Bankily : lecture correcte des reçus en anglais (Transfer Successful · Amount Sent : MRU …) : montant, ID, receveur, date",
-        "Bankily : un reçu n’est accepté que si son ID de transaction (Txn ID) correspond à la notification",
-        "Bankily : les frais et le numéro du receveur ne sont plus pris pour le montant"
+        "Connexion et création de compte avec un numéro de n’importe quel pays : la Mauritanie d’abord, puis les pays arabes, puis tous les autres, avec drapeau et indicatif",
+        "Recherche rapide du pays par nom ou par indicatif (par ex. +222)",
+        "Le gérant peut créer un compte employé avec un numéro d’un autre pays",
+        "Nouvel écran de démarrage : le logo Sahih s’écrit avec une animation",
+        "Correctif : le retour depuis l’accueil ne ramène plus à l’écran de démarrage, et la barre de navigation s’affiche après un redémarrage"
       ],
       "en": [
-        "Bankily: English receipts (Transfer Successful · Amount Sent : MRU …) are read correctly: amount, Txn ID, receiver, date",
-        "Bankily: a receipt is accepted only when its Txn ID matches the bank notification",
-        "Bankily: fees and the receiver number are no longer taken for the amount"
+        "Sign in and create an account with a number from any country: Mauritania first, then the Arab countries, then all others, with flag and country code",
+        "Quick country search by name or code (e.g. +222)",
+        "Managers can create an employee account with a number from another country",
+        "New launch screen: the Sahih logo writes itself with an animation",
+        "Fix: going back from Home no longer returns to the start screen, and the navigation bar shows after a restart"
       ]
     },
     "history": [
+      {
+        "version": "1.2.0",
+        "date": "2026-12-17"
+      },
+      {
+        "version": "1.1.8",
+        "date": "2026-12-16"
+      },
       {
         "version": "1.1.7",
         "date": "2026-12-15"
