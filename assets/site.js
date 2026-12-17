@@ -68,31 +68,35 @@
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
     "app": "Sahih",
-    "latest": "1.2.2",
-    "versionCode": 16,
+    "latest": "1.2.3",
+    "versionCode": 17,
     "date": "2026-12-17",
-    "sizeBytes": 95812431,
+    "sizeBytes": 95828815,
     "minAndroid": "7.0",
-    "sha256": "fe5483a2fb1fa044cba61ed62d481458e0fe74b146f4dd2e250160f3372a88c5",
+    "sha256": "5a263de82ae88ebb7cc3f3096b64ceccb1b709495e68dfe5f74eb4bcf7feb7e4",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
-        "جديد: غيّر كلمة المرور من داخل التطبيق (الإعدادات ← الحساب والبيانات)",
-        "الحسابات التي أُنشئت عبر Google أو Facebook على النسخة الويب (sahih.digital/app) يمكنها الدخول هنا أيضًا برقم الهاتف وكلمة المرور",
-        "يتضمن كل جديد النسخة 1.2.1: الدعم الفني داخل التطبيق، وأرقام من كل الدول"
+        "بنكيلي: قراءة صحيحة للوصولات بالعربية («النقل ناجح!»)، والتاريخ 26-12-17 يُقرأ 17/12/2026",
+        "بنكيلي: إشعار «Transfert d’argent» الجديد يُحفظ مع رقم المعاملة ثم يُقارن بلقطة الزبون",
+        "بعد التحديث جرّب بدفعة جديدة: الإشعارات القديمة لا تحتوي على رقم المعاملة"
       ],
       "fr": [
-        "Nouveau : changez votre mot de passe depuis l’application (Paramètres → Compte et données)",
-        "Les comptes créés avec Google ou Facebook sur la version web (sahih.digital/app) se connectent aussi ici avec leur numéro et leur mot de passe",
-        "Comprend toutes les nouveautés de la 1.2.1 : support technique dans l’application, numéros de tous les pays"
+        "Bankily : les reçus en arabe (« النقل ناجح! ») sont bien lus, la date 26-12-17 est le 17/12/2026",
+        "Bankily : la nouvelle notification « Transfert d’argent » est enregistrée avec son numéro de transaction puis comparée à la capture du client",
+        "Après la mise à jour, testez avec un nouveau paiement : les anciennes notifications n’ont pas le numéro de transaction"
       ],
       "en": [
-        "New: change your password inside the app (Settings → Account and data)",
-        "Accounts created with Google or Facebook on the web version (sahih.digital/app) can also sign in here with their number and password",
-        "Includes everything new in 1.2.1: in-app technical support, numbers from every country"
+        "Bankily: Arabic receipts («النقل ناجح!») are read correctly; the date 26-12-17 is 17/12/2026",
+        "Bankily: the new “Transfert d’argent” notification is saved with its transaction ID and compared with the customer’s screenshot",
+        "After updating, test with a new payment: older notifications do not carry the transaction ID"
       ]
     },
     "history": [
+      {
+        "version": "1.2.3",
+        "date": "2026-12-17"
+      },
       {
         "version": "1.2.2",
         "date": "2026-12-17"
