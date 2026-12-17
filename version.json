@@ -1,30 +1,31 @@
 {
   "app": "Sahih",
-  "latest": "1.2.3",
-  "versionCode": 17,
+  "latest": "1.2.4",
+  "versionCode": 18,
   "date": "2026-12-17",
   "sizeBytes": 95828815,
   "minAndroid": "7.0",
-  "sha256": "5a263de82ae88ebb7cc3f3096b64ceccb1b709495e68dfe5f74eb4bcf7feb7e4",
+  "sha256": "f22bc7d4c9426b03c6df3ee6ca68a154b9b90bd200d377b7c7ec33972b626a9c",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "بنكيلي: قراءة صحيحة للوصولات بالعربية («النقل ناجح!»)، والتاريخ 26-12-17 يُقرأ 17/12/2026",
-      "بنكيلي: إشعار «Transfert d’argent» الجديد يُحفظ مع رقم المعاملة ثم يُقارن بلقطة الزبون",
-      "بعد التحديث جرّب بدفعة جديدة: الإشعارات القديمة لا تحتوي على رقم المعاملة"
+      "يعرف فريق الدعم نسخة التطبيق والجهاز الذي تستعمله، ليساعدك أسرع",
+      "بنكيلي: قراءة صحيحة للوصولات بالعربية، وإشعار «Transfert d’argent» الجديد يُقارن برقم المعاملة"
     ],
     "fr": [
-      "Bankily : les reçus en arabe (« النقل ناجح! ») sont bien lus, la date 26-12-17 est le 17/12/2026",
-      "Bankily : la nouvelle notification « Transfert d’argent » est enregistrée avec son numéro de transaction puis comparée à la capture du client",
-      "Après la mise à jour, testez avec un nouveau paiement : les anciennes notifications n’ont pas le numéro de transaction"
+      "L’équipe support voit votre version de l’app et votre appareil, pour vous aider plus vite",
+      "Bankily : reçus en arabe bien lus, et la nouvelle notification « Transfert d’argent » comparée avec son numéro de transaction"
     ],
     "en": [
-      "Bankily: Arabic receipts («النقل ناجح!») are read correctly; the date 26-12-17 is 17/12/2026",
-      "Bankily: the new “Transfert d’argent” notification is saved with its transaction ID and compared with the customer’s screenshot",
-      "After updating, test with a new payment: older notifications do not carry the transaction ID"
+      "The support team sees your app version and device, to help you faster",
+      "Bankily: Arabic receipts read correctly, and the new “Transfert d’argent” notification matched by its transaction ID"
     ]
   },
   "history": [
+    {
+      "version": "1.2.4",
+      "date": "2026-12-17"
+    },
     {
       "version": "1.2.3",
       "date": "2026-12-17"
