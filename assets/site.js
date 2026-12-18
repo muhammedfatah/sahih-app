@@ -68,31 +68,35 @@
   // Same data as version.json, so the page is complete before (or without) the fetch.
   var info = {
     "app": "Sahih",
-    "latest": "1.2.5",
-    "versionCode": 19,
+    "latest": "1.2.6",
+    "versionCode": 20,
     "date": "2026-12-18",
-    "sizeBytes": 96346828,
+    "sizeBytes": 96740044,
     "minAndroid": "7.0",
-    "sha256": "78635a06cb5f390b9f7e1c67c6cb58cd042075c74822c3f1f154d4788e03a034",
+    "sha256": "da3282ada8b56c337e0125c6f622cc5d42ddff77789cca36dc9ebd9991ece950",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
-        "تنبيه في الصفحة الرئيسية عند صدور نسخة جديدة: لمسة واحدة تبدأ التحميل",
-        "بنكيلي: قبول التحويل من تطبيق بنك إلى بنكيلي (مثل BCIpay) مع إشعار بنكيلي بنفس المبلغ وصل خلال آخر 15 دقيقة",
-        "كل البنوك الـ18 مفعّلة مع شعاراتها، والوصل صحيح عندما يحمل الوصل والإشعار نفس التاريخ والساعة والبنك والمبلغ"
+        "أسماء البنوك وشعاراتها تتبع ما يحدّده فريق صحيح، وتتحدّث فوراً",
+        "كل البنوك الـ18 مفعّلة مع شعاراتها، والوصل صحيح عندما يحمل الوصل والإشعار نفس التاريخ والساعة والبنك والمبلغ",
+        "بنكيلي: قبول التحويل من تطبيق بنك إلى بنكيلي (مثل BCIpay) مع إشعار بنكيلي بنفس المبلغ وصل خلال آخر 15 دقيقة"
       ],
       "fr": [
-        "Une bannière sur l’accueil annonce chaque nouvelle version : un appui lance le téléchargement",
-        "Bankily : les virements d’une application bancaire vers Bankily (ex. BCIpay) sont acceptés avec la notification Bankily du même montant reçue dans les 15 dernières minutes",
-        "Les 18 banques sont activées avec leur logo, et un reçu est correct quand le reçu et la notification ont la même date, la même heure, la même banque et le même montant"
+        "Les noms et logos des banques suivent ceux choisis par l’équipe Sahih, mis à jour aussitôt",
+        "Les 18 banques sont activées avec leur logo, et un reçu est correct quand le reçu et la notification ont la même date, la même heure, la même banque et le même montant",
+        "Bankily : les virements d’une application bancaire vers Bankily (ex. BCIpay) sont acceptés avec la notification Bankily du même montant reçue dans les 15 dernières minutes"
       ],
       "en": [
-        "A banner on Home announces each new version: one tap starts the download",
-        "Bankily: transfers from a bank app to Bankily (e.g. BCIpay) are accepted with a Bankily notification of the same amount from the last 15 minutes",
-        "All 18 banks are on with their logos, and a receipt is correct when the receipt and the notification show the same date, time, bank and amount"
+        "Bank names and logos follow the ones the Sahih team sets, updated at once",
+        "All 18 banks are on with their logos, and a receipt is correct when the receipt and the notification show the same date, time, bank and amount",
+        "Bankily: transfers from a bank app to Bankily (e.g. BCIpay) are accepted with a Bankily notification of the same amount from the last 15 minutes"
       ]
     },
     "history": [
+      {
+        "version": "1.2.6",
+        "date": "2026-12-18"
+      },
       {
         "version": "1.2.5",
         "date": "2026-12-18"
