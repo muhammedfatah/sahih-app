@@ -71,25 +71,25 @@
     "latest": "1.2.5",
     "versionCode": 19,
     "date": "2026-12-18",
-    "sizeBytes": 96025515,
+    "sizeBytes": 96346828,
     "minAndroid": "7.0",
-    "sha256": "4d403727faffc45b2eac76d6e71d6afde366cdca488a2a6e4d3b943d91d3542a",
+    "sha256": "78635a06cb5f390b9f7e1c67c6cb58cd042075c74822c3f1f154d4788e03a034",
     "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
     "notes": {
       "ar": [
         "تنبيه في الصفحة الرئيسية عند صدور نسخة جديدة: لمسة واحدة تبدأ التحميل",
         "بنكيلي: قبول التحويل من تطبيق بنك إلى بنكيلي (مثل BCIpay) مع إشعار بنكيلي بنفس المبلغ وصل خلال آخر 15 دقيقة",
-        "البنوك المقبولة في المسح تتبع اختيار فريق صحيح"
+        "كل البنوك الـ18 مفعّلة مع شعاراتها، والوصل صحيح عندما يحمل الوصل والإشعار نفس التاريخ والساعة والبنك والمبلغ"
       ],
       "fr": [
         "Une bannière sur l’accueil annonce chaque nouvelle version : un appui lance le téléchargement",
         "Bankily : les virements d’une application bancaire vers Bankily (ex. BCIpay) sont acceptés avec la notification Bankily du même montant reçue dans les 15 dernières minutes",
-        "Les banques acceptées au scan suivent le choix de l’équipe Sahih"
+        "Les 18 banques sont activées avec leur logo, et un reçu est correct quand le reçu et la notification ont la même date, la même heure, la même banque et le même montant"
       ],
       "en": [
         "A banner on Home announces each new version: one tap starts the download",
         "Bankily: transfers from a bank app to Bankily (e.g. BCIpay) are accepted with a Bankily notification of the same amount from the last 15 minutes",
-        "The banks accepted for scans follow the Sahih team’s choice"
+        "All 18 banks are on with their logos, and a receipt is correct when the receipt and the notification show the same date, time, bank and amount"
       ]
     },
     "history": [
