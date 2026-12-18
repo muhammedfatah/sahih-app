@@ -18,7 +18,7 @@
       'foot-android': 'Android uniquement · distribué en APK direct, pas sur Google Play', 'foot-dev': 'Développé par', 'foot-rights': 'Tous droits réservés',
       copy: 'Copier', copied: 'Copié',
       upToDate: 'Vous voyez la dernière version publiée.', checkFail: 'Impossible de vérifier les mises à jour pour le moment.',
-      latestTag: 'Dernière'
+      latestTag: 'Dernière', histMore: 'Voir toutes les versions ({n})', histLess: 'Voir moins'
     },
     en: {
       'nav-features': 'Features', 'nav-how': 'How it works', 'nav-pricing': 'Subscription', 'nav-faq': 'FAQ', 'nav-download': 'Download',
@@ -32,13 +32,13 @@
       'foot-android': 'Android only · distributed as a direct APK, not on Google Play', 'foot-dev': 'Developed by', 'foot-rights': 'All rights reserved',
       copy: 'Copy', copied: 'Copied',
       upToDate: 'You are seeing the latest published version.', checkFail: 'Couldn’t check for updates right now.',
-      latestTag: 'Latest'
+      latestTag: 'Latest', histMore: 'Show all versions ({n})', histLess: 'Show less'
     },
     ar: {
       copy: 'نسخ', copied: 'تم النسخ',
       'wa-msg': 'السلام عليكم، لدي سؤال عن تطبيق صحيح.',
       upToDate: 'هذا هو آخر إصدار منشور.', checkFail: 'تعذّر التحقق من التحديثات حاليًا.',
-      latestTag: 'الأحدث'
+      latestTag: 'الأحدث', histMore: 'عرض كل الإصدارات ({n})', histLess: 'عرض أقل'
     }
   };
 
@@ -205,8 +205,10 @@
     var hist = document.getElementById('v-history');
     if (hist) {
       hist.textContent = '';
-      (v.history || []).forEach(function (h, i) {
+      var all = v.history || [];
+      all.forEach(function (h, i) {
         var li = document.createElement('li');
+        if (i >= HIST_SHOWN) li.className = 'old';
         li.innerHTML = '<span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="v"></span>' +
           (i === 0 ? '<span class="tag latest"></span>' : '') + '<span class="d"></span>';
         li.querySelector('.v').textContent = 'v' + h.version;
@@ -214,7 +216,33 @@
         if (i === 0) li.querySelector('.tag').textContent = t('latestTag');
         hist.appendChild(li);
       });
+      renderHistMore(hist, all.length);
     }
+  }
+
+  // Version history: the newest HIST_SHOWN versions, then a button that shows
+  // (or hides again) the older ones. The choice stays when the language changes.
+  var HIST_SHOWN = 3;
+  var histOpen = false;
+  function renderHistMore(hist, count) {
+    var btn = document.getElementById('v-history-more');
+    if (count <= HIST_SHOWN) { if (btn) btn.remove(); hist.classList.remove('open'); return; }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v-history-more';
+      btn.className = 'hist-more';
+      btn.setAttribute('aria-controls', 'v-history');
+      btn.addEventListener('click', function () {
+        histOpen = !histOpen;
+        renderHistMore(hist, hist.children.length);
+      });
+      hist.insertAdjacentElement('afterend', btn);
+    }
+    hist.classList.toggle('open', histOpen);
+    btn.setAttribute('aria-expanded', histOpen ? 'true' : 'false');
+    btn.innerHTML = '<span></span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    btn.firstChild.textContent = histOpen ? t('histLess') : t('histMore').replace('{n}', String(count));
   }
 
   function renderStatus() {

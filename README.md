@@ -1,6 +1,6 @@
 # Sahih | صحيح
 
-Page officielle de téléchargement de l'application Android **Sahih** (vérification des reçus de virement en Mauritanie : Bankily, Masrvi, Sedad, BIMBANK).
+Page officielle de téléchargement de l'application Android **Sahih** (vérification des reçus de virement en Mauritanie : Bankily, Masrvi, Sedad, BIMBANK, CLICK et 13 autres banques et portefeuilles).
 
 - Site : https://muhammedfatah.github.io/sahih-app/
 - Dernière version : https://github.com/muhammedfatah/sahih-app/releases/latest

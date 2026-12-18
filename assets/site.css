@@ -351,9 +351,20 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 
 /* ---------- Banks strip ---------- */
 .banks { padding-block: 56px; }
-.banks-row { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 28px; }
-.banks-row li { display: grid; justify-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+/* 18 banks, rows centred: 9 per row on wide screens (2 rows), 6 on tablets
+   (3 rows), 4 on phones (last row centred). max-width = n × 92 + (n − 1) × 14. */
+.banks-row { list-style: none; padding: 0; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 14px; }
+.banks-row li { width: 92px; display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--ink); }
 .bank-logo { width: 72px; height: 72px; border-radius: 9999px; background: var(--white); border: 1px solid var(--line); padding: 10px; object-fit: contain; }
+.bank-logo.fill { padding: 0; object-fit: cover; }
+@media (min-width: 768px) { .banks-row { max-width: 622px; } }
+@media (min-width: 1000px) { .banks-row { max-width: 940px; } }
+@media (max-width: 559px) {
+  .banks-row { gap: 18px 10px; }
+  .banks-row li { width: 72px; font-size: 12px; gap: 6px; }
+  .bank-logo { width: 58px; height: 58px; padding: 8px; }
+  .bank-logo.fill { padding: 0; }
+}
 .banks-note { text-align: center; font-size: 12px; color: var(--muted); margin: 18px auto 0; max-width: 560px; }
 .banks-title { text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); }
 
@@ -521,6 +532,13 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 .history li + li { border-top: 1px solid var(--line); }
 .history .v { font-weight: 800; direction: ltr; unicode-bidi: isolate; }
 .history .d { color: var(--muted); margin-inline-start: auto; font-size: 14px; direction: ltr; unicode-bidi: isolate; }
+/* Only the newest versions show until "see all" is pressed. */
+.history:not(.open) li.old { display: none; }
+.hist-more { width: 100%; margin-top: 6px; padding: 11px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--green); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: border-color .15s, background .15s; }
+.hist-more:hover { border-color: #CDD3C5; background: #FAFBF8; }
+.hist-more:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.hist-more .i { width: 18px; height: 18px; stroke-width: 2.2; transition: transform .2s; }
+.hist-more[aria-expanded="true"] .i { transform: rotate(180deg); }
 .upd ol { padding-inline-start: 20px; display: grid; gap: 6px; margin-top: 10px; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
