@@ -351,18 +351,16 @@ h2.h2 { font-size: clamp(26px, 2.4vw + 17px, 40px); font-weight: 800; line-heigh
 
 /* ---------- Banks strip ---------- */
 .banks { padding-block: 56px; }
-/* 18 banks, rows centred: 9 per row on wide screens (2 rows), 6 on tablets
-   (3 rows), 4 on phones (last row centred). max-width = n × 92 + (n − 1) × 14. */
-.banks-row { list-style: none; padding: 0; margin: 24px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 14px; }
-.banks-row li { width: 92px; display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--ink); }
-.bank-logo { width: 72px; height: 72px; border-radius: 9999px; background: var(--white); border: 1px solid var(--line); padding: 10px; object-fit: contain; }
+/* The 5 supported banks in one centred row at every width: the items (and
+   their logos) shrink together on narrow phones instead of wrapping. */
+.banks-row { list-style: none; padding: 0; margin: 24px auto 0; display: flex; justify-content: center; gap: 14px; }
+.banks-row li { flex: 0 1 92px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--ink); }
+.bank-logo { width: 72px; max-width: 100%; height: auto; aspect-ratio: 1; border-radius: 9999px; background: var(--white); border: 1px solid var(--line); padding: 10px; object-fit: contain; }
 .bank-logo.fill { padding: 0; object-fit: cover; }
-@media (min-width: 768px) { .banks-row { max-width: 622px; } }
-@media (min-width: 1000px) { .banks-row { max-width: 940px; } }
 @media (max-width: 559px) {
-  .banks-row { gap: 18px 10px; }
-  .banks-row li { width: 72px; font-size: 12px; gap: 6px; }
-  .bank-logo { width: 58px; height: 58px; padding: 8px; }
+  .banks-row { gap: 8px; }
+  .banks-row li { flex-basis: 72px; font-size: 12px; gap: 6px; }
+  .bank-logo { width: 58px; padding: 8px; }
   .bank-logo.fill { padding: 0; }
 }
 .banks-note { text-align: center; font-size: 12px; color: var(--muted); margin: 18px auto 0; max-width: 560px; }
