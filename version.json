@@ -1,27 +1,31 @@
 {
   "app": "Sahih",
-  "latest": "1.2.10",
-  "versionCode": 24,
+  "latest": "1.2.11",
+  "versionCode": 25,
   "date": "2026-12-30",
-  "sizeBytes": 96772916,
+  "sizeBytes": 96805684,
   "minAndroid": "7.0",
-  "sha256": "130c34bd62f3a5d7a9f3e33e022b4fd7b11b9965d352032facae14b4d29040e9",
+  "sha256": "3d0df1bc8f751e733279e70ede2f6474bddb0030936727e7d0746266e0db2b7e",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "قبل فحص الوصل يعيد التطبيق قراءة إشعارات البنوك التي ما زالت ظاهرة في الهاتف، فلا يُرفض تحويل وصل والتطبيق مغلق",
-      "إذا أوقف أندرويد قراءة الإشعارات يعيد التطبيق تشغيلها تلقائياً، وإن تعذّر ذلك تظهر رسالة توضّح ما يجب فعله"
+      "صفحة الدعم تعرض أوقات عمل الدعم تحت وسائل التواصل (واتساب، اتصال، بريد)",
+      "قبل فحص الوصل يعيد التطبيق قراءة إشعارات البنوك التي ما زالت ظاهرة في الهاتف، فلا يُرفض تحويل وصل والتطبيق مغلق"
     ],
     "fr": [
-      "Avant de vérifier un reçu, Sahih relit les notifications bancaires encore affichées sur le téléphone : un paiement arrivé pendant que l’application était fermée n’est plus refusé",
-      "Si Android a coupé la lecture des notifications, Sahih la rétablit toute seule ; quand ce n’est pas possible, le refus le dit et explique quoi faire"
+      "La page Support affiche les horaires du support, sous les contacts (WhatsApp, appel, e-mail)",
+      "Avant de vérifier un reçu, Sahih relit les notifications bancaires encore affichées sur le téléphone : un paiement arrivé pendant que l’application était fermée n’est plus refusé"
     ],
     "en": [
-      "Before checking a receipt, Sahih reads again the bank notifications still shown on the phone: a payment that arrived while the app was closed is no longer refused",
-      "If Android stopped the reading of notifications, Sahih restores it by itself; when it cannot, the refusal says so and explains what to do"
+      "The Support page shows the support’s opening hours, under the contacts (WhatsApp, call, e-mail)",
+      "Before checking a receipt, Sahih reads again the bank notifications still shown on the phone: a payment that arrived while the app was closed is no longer refused"
     ]
   },
   "history": [
+    {
+      "version": "1.2.11",
+      "date": "2026-12-30"
+    },
     {
       "version": "1.2.10",
       "date": "2026-12-30"
