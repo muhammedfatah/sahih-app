@@ -1,30 +1,31 @@
 {
   "app": "Sahih",
-  "latest": "1.2.9",
-  "versionCode": 23,
+  "latest": "1.2.10",
+  "versionCode": 24,
   "date": "2026-12-30",
-  "sizeBytes": 96772912,
+  "sizeBytes": 96772916,
   "minAndroid": "7.0",
-  "sha256": "0ea204d1f75256e5d1a646681e55ecf6573396ebfd520e1402ffce0fb5356525",
+  "sha256": "130c34bd62f3a5d7a9f3e33e022b4fd7b11b9965d352032facae14b4d29040e9",
   "apk": "https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk",
   "notes": {
     "ar": [
-      "يُقارَن الوصل بإشعار بنكه نفسه، بالعربية أو الفرنسية أو الإنجليزية: Bankily وMasrvi وCLICK برقم العملية، وSedad وBIMBANK بالبنك والساعة، وإلا يُرفض الوصل",
-      "البنوك المدعومة حالياً: Sedad، Bankily، Masrvi، BIMBANK، CLICK",
-      "الوصل الذي يُعرض مرة ثانية يظهر «مقبول سابقاً»"
+      "قبل فحص الوصل يعيد التطبيق قراءة إشعارات البنوك التي ما زالت ظاهرة في الهاتف، فلا يُرفض تحويل وصل والتطبيق مغلق",
+      "إذا أوقف أندرويد قراءة الإشعارات يعيد التطبيق تشغيلها تلقائياً، وإن تعذّر ذلك تظهر رسالة توضّح ما يجب فعله"
     ],
     "fr": [
-      "Le reçu est comparé à la notification de sa propre banque, en français, en arabe ou en anglais : Bankily, Masrvi et Click par le numéro de transaction ; Sedad et BimBank par la banque et l’heure. Sinon le reçu est refusé",
-      "Banques prises en charge pour le moment : Sedad, Bankily, Masrvi, BimBank et Click",
-      "Un reçu présenté une deuxième fois est signalé « déjà accepté »"
+      "Avant de vérifier un reçu, Sahih relit les notifications bancaires encore affichées sur le téléphone : un paiement arrivé pendant que l’application était fermée n’est plus refusé",
+      "Si Android a coupé la lecture des notifications, Sahih la rétablit toute seule ; quand ce n’est pas possible, le refus le dit et explique quoi faire"
     ],
     "en": [
-      "A receipt is compared with the notification of its own bank, in French, Arabic or English: Bankily, Masrvi and Click by the transaction number; Sedad and BimBank by the bank and the time. Otherwise the receipt is refused",
-      "Banks supported for now: Sedad, Bankily, Masrvi, BimBank and Click",
-      "A receipt shown a second time is flagged “already accepted”"
+      "Before checking a receipt, Sahih reads again the bank notifications still shown on the phone: a payment that arrived while the app was closed is no longer refused",
+      "If Android stopped the reading of notifications, Sahih restores it by itself; when it cannot, the refusal says so and explains what to do"
     ]
   },
   "history": [
+    {
+      "version": "1.2.10",
+      "date": "2026-12-30"
+    },
     {
       "version": "1.2.9",
       "date": "2026-12-30"
