@@ -17,6 +17,7 @@
     var file = location.pathname.split('/').pop();
     if (!/\.html$/.test(file) || file === 'index.html') file = '';
     var qs = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    window.SAHIH_LEAVING = true; // tells assets/site.js to do nothing on this page
     location.replace((cur === 'ar' ? '' : '../') + (want === 'ar' ? '' : want + '/') + file + qs + location.hash);
   } catch (e) {}
 })();
@@ -281,7 +282,7 @@ window.SAHIH_PAGE_T = {
   }
 };
 </script>
-<script src="assets/site.js?v=20270101a"></script>
+<script src="assets/site.js?v=20270101b"></script>
 </body>
 </html>
 

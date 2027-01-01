@@ -10,6 +10,11 @@
 (function () {
   'use strict';
 
+  // The script in the page's <head> is sending this visitor to the same page
+  // in another language: do nothing here, so that a link from the app's update
+  // banner starts its download once, on the page of the right language.
+  if (window.SAHIH_LEAVING) return;
+
   var COMMON = {
     fr: {
       'nav-features': 'Fonctionnalités', 'nav-how': 'Comment ça marche', 'nav-pricing': 'Abonnement', 'nav-faq': 'Questions', 'nav-download': 'Téléchargement',
