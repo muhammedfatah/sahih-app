@@ -1,7 +1,12 @@
-/* Sahih public site: language switch (ar base / fr / en), version.json
-   rendering and small UI helpers. Shared by index.html and download.html.
-   Arabic text lives in the HTML; French and English come from COMMON (header,
-   footer, shared labels) merged with window.SAHIH_PAGE_T (page copy). */
+/* Sahih public site: version.json rendering, language flags and small UI
+   helpers. Shared by every page, in the three languages.
+   The language of a page is its address: Arabic at the root, French in fr/,
+   English in en/. The fr/ and en/ pages are written by tools/build-langs.js
+   from the Arabic pages, with the text of COMMON below (header, footer,
+   shared labels) and of window.SAHIH_PAGE_T in each page. So after a change
+   to COMMON, run: node tools/build-langs.js
+   In the browser this script only needs the few COMMON strings it writes
+   itself (copy, WhatsApp greeting, version status and history). */
 (function () {
   'use strict';
 
@@ -14,7 +19,7 @@
       version: 'Version', size: 'Taille', req: 'Requiert', date: 'Date',
       'foot-tag': 'Vérification des reçus de virement pour les commerces en Mauritanie.',
       'foot-site': 'Site', 'foot-app': 'Application', 'foot-contact': 'Contact', 'foot-wa': 'WhatsApp', 'foot-call': 'Appeler', 'foot-home': 'Accueil', 'foot-dl': 'Télécharger l’APK',
-      'foot-install': 'Installation', 'foot-perm': 'Autorisations', 'foot-updates': 'Mises à jour', 'foot-faq': 'Questions fréquentes',
+      'foot-install': 'Installation', 'foot-perm': 'Autorisations', 'foot-updates': 'Mises à jour', 'foot-faq': 'Questions fréquentes', 'foot-privacy': 'Confidentialité',
       'foot-android': 'Android uniquement · distribué en APK direct, pas sur Google Play', 'foot-dev': 'Développé par', 'foot-rights': 'Tous droits réservés',
       copy: 'Copier', copied: 'Copié',
       upToDate: 'Vous voyez la dernière version publiée.', checkFail: 'Impossible de vérifier les mises à jour pour le moment.',
@@ -28,7 +33,7 @@
       version: 'Version', size: 'Size', req: 'Requires', date: 'Date',
       'foot-tag': 'Transfer receipt verification for shops in Mauritania.',
       'foot-site': 'Site', 'foot-app': 'App', 'foot-contact': 'Contact', 'foot-wa': 'WhatsApp', 'foot-call': 'Call', 'foot-home': 'Home', 'foot-dl': 'Download the APK',
-      'foot-install': 'Installation', 'foot-perm': 'Permissions', 'foot-updates': 'Updates', 'foot-faq': 'FAQ',
+      'foot-install': 'Installation', 'foot-perm': 'Permissions', 'foot-updates': 'Updates', 'foot-faq': 'FAQ', 'foot-privacy': 'Privacy',
       'foot-android': 'Android only · distributed as a direct APK, not on Google Play', 'foot-dev': 'Developed by', 'foot-rights': 'All rights reserved',
       copy: 'Copy', copied: 'Copied',
       upToDate: 'You are seeing the latest published version.', checkFail: 'Couldn’t check for updates right now.',
@@ -42,27 +47,17 @@
     }
   };
 
-  var PAGE = window.SAHIH_PAGE_T || {};
+  // This file's own address: version.json sits one folder above it, whatever
+  // the page's folder (root, fr/ or en/).
+  var SCRIPT_SRC = document.currentScript && document.currentScript.src;
 
   // Copyright year, always the current one.
   Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) { el.textContent = String(new Date().getFullYear()); });
-  var T = { ar: {}, fr: {}, en: {} };
-  ['ar', 'fr', 'en'].forEach(function (l) {
-    var k;
-    for (k in COMMON[l]) T[l][k] = COMMON[l][k];
-    if (PAGE[l]) for (k in PAGE[l]) T[l][k] = PAGE[l][k];
-  });
-
-  // Arabic source text from the DOM (base language and fallback).
-  var base = {};
-  document.querySelectorAll('[data-i]').forEach(function (el) { base[el.getAttribute('data-i')] = el.textContent; });
-  document.querySelectorAll('[data-i-html]').forEach(function (el) { base[el.getAttribute('data-i-html')] = el.innerHTML; });
-
-  var lang = 'ar';
+  // The page's language, as written in its <html lang> (see the header note).
+  var lang = /^(fr|en)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'ar';
   function t(k) {
-    if (lang !== 'ar' && T[lang][k] != null) return T[lang][k];
-    if (T.ar[k] != null) return T.ar[k];
-    return base[k] != null ? base[k] : '';
+    if (COMMON[lang][k] != null) return COMMON[lang][k];
+    return COMMON.ar[k] != null ? COMMON.ar[k] : '';
   }
 
   // Same data as version.json, so the page is complete before (or without) the fetch.
@@ -271,43 +266,20 @@
     el.lastChild.textContent = t(statusKey);
   }
 
-  function apply(l) {
-    lang = (l === 'fr' || l === 'en') ? l : 'ar';
-    var root = document.documentElement;
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-i]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i')); });
-    document.querySelectorAll('[data-i-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i-html')); });
-    document.querySelectorAll('.langs button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
-    });
-    document.title = lang === 'ar' ? PAGE.arTitle : (T[lang]['doc-title'] || PAGE.arTitle);
-    // Wordmark: صحيح in Arabic, "Sahih" in French and English (same height,
-    // the Latin one is narrower: 656 x 285 against 786 x 285).
-    document.querySelectorAll('img[src*="sahih_wordmark_"]').forEach(function (img) {
-      var h = parseInt(img.getAttribute('height'), 10);
-      img.src = img.getAttribute('src').replace(/sahih_wordmark_(latin_)?/, lang === 'ar' ? 'sahih_wordmark_' : 'sahih_wordmark_latin_');
-      img.alt = lang === 'ar' ? 'صحيح' : 'Sahih';
-      if (h) img.setAttribute('width', String(Math.round(h * (lang === 'ar' ? 786 : 656) / 285)));
-    });
-    document.querySelectorAll('.copy-btn [data-copy-label]').forEach(function (s) { s.textContent = t('copy'); });
-    // WhatsApp (floating button): the chat opens with a greeting in the page language.
-    document.querySelectorAll('a[data-wa]').forEach(function (a) {
-      a.href = 'https://wa.me/' + a.getAttribute('data-wa') + '?text=' + encodeURIComponent(t('wa-msg'));
-    });
-    renderVersion();
-    renderStatus();
-    try { localStorage.setItem('sahih-lang', lang); } catch (e) {}
-  }
+  // WhatsApp: the chat opens with a greeting in the page language.
+  document.querySelectorAll('a[data-wa]').forEach(function (a) {
+    a.href = 'https://wa.me/' + a.getAttribute('data-wa') + '?text=' + encodeURIComponent(t('wa-msg'));
+  });
+  renderVersion();
+  renderStatus();
 
-  if (!PAGE.arTitle) PAGE.arTitle = document.title;
-
-  // Links from the app: ?lang=ar|fr|en (the app's language) and ?update=1
-  // (its "update available" banner). Both leave the address at once, so a
-  // refresh or a shared link never starts the download again.
+  // Links from the app: ?lang=ar|fr|en (the app's language: the small script
+  // in each page's <head> has already sent the visitor to that language's
+  // page) and ?update=1 (its "update available" banner). Both leave the
+  // address at once, so a refresh or a shared link never starts the download
+  // again.
   var params = null;
   try { params = new URLSearchParams(location.search); } catch (e) {}
-  var askedLang = params ? params.get('lang') : null;
   var wantUpdate = !!params && params.get('update') === '1';
   if (params && (params.has('lang') || params.has('update'))) {
     params.delete('lang');
@@ -316,23 +288,21 @@
     try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
-  apply(/^(ar|fr|en)$/.test(askedLang || '') ? askedLang : (saved || 'ar'));
-
-  // Only the chosen flag shows (site.css, every width): a click on it opens
-  // the other two, a click on one of them switches; a click elsewhere or
-  // Escape closes.
+  // Language flags: links to the same page in the other languages. Only the
+  // current flag shows (site.css, every width): a click on it opens or closes
+  // the other two; a click on one of them goes to that page and remembers the
+  // choice (the root pages send a returning visitor to it); a click elsewhere
+  // or Escape closes.
   function closeLangs() { document.querySelectorAll('.langs.open').forEach(function (g) { g.classList.remove('open'); }); }
   document.querySelectorAll('.langs').forEach(function (g) {
-    g.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (!g.classList.contains('open') && b.getAttribute('aria-pressed') === 'true') {
-          g.classList.add('open');
+    g.querySelectorAll('a[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (a.getAttribute('aria-current') === 'true') {
+          e.preventDefault();
+          g.classList.toggle('open');
           return;
         }
-        g.classList.remove('open');
-        apply(b.getAttribute('data-lang'));
+        try { localStorage.setItem('sahih-lang', a.getAttribute('data-lang')); } catch (err) {}
       });
     });
   });
@@ -418,7 +388,9 @@
   }
 
   // Latest version, published with each release (no cache).
-  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+  var versionUrl = 'version.json';
+  try { if (SCRIPT_SRC) versionUrl = new URL('../version.json', SCRIPT_SRC).href; } catch (e) {}
+  fetch(versionUrl + '?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (v) { info = v; statusKey = 'upToDate'; renderVersion(); renderStatus(); startDownload(); })
     .catch(function () { statusKey = 'checkFail'; renderStatus(); startDownload(); });

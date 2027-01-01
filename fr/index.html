@@ -1,0 +1,562 @@
+<!doctype html>
+<!-- Built from ../index.html by tools/build-langs.js. Do not edit: change the root page, then run the script. -->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Language = address: Arabic here, French in fr/, English in en/ (pages built by tools/build-langs.js).
+     ?lang=xx (links from the app) or the language picked earlier sends to that page before anything shows. -->
+<script>
+(function () {
+  try {
+    var cur = document.documentElement.lang, want = null, saved = null;
+    var m = /[?&]lang=(ar|fr|en)(?:&|$)/.exec(location.search);
+    try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
+    if (m) { want = m[1]; try { localStorage.setItem('sahih-lang', want); } catch (e) {} }
+    else if (cur === 'ar') want = saved;
+    if (!/^(ar|fr|en)$/.test(want || '') || want === cur) return;
+    var file = location.pathname.split('/').pop();
+    if (!/\.html$/.test(file) || file === 'index.html') file = '';
+    var qs = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace((cur === 'ar' ? '' : '../') + (want === 'ar' ? '' : want + '/') + file + qs + location.hash);
+  } catch (e) {}
+})();
+</script>
+<title>Sahih | صحيح — Vérifiez vos reçus de virement</title>
+<meta name="description" content="Application Android pour les commerces en Mauritanie : Sahih compare le reçu de virement aux notifications de votre banque sur votre téléphone. Bankily, Masrvi, Sedad, BIMBANK, CLICK.">
+<meta name="theme-color" content="#F1F2EE">
+<link rel="canonical" href="https://sahih.digital/fr/">
+<!-- Same page in the other languages (keep the four lines on the nine pages) -->
+<link rel="alternate" hreflang="ar" href="https://sahih.digital/">
+<link rel="alternate" hreflang="fr" href="https://sahih.digital/fr/">
+<link rel="alternate" hreflang="en" href="https://sahih.digital/en/">
+<link rel="alternate" hreflang="x-default" href="https://sahih.digital/">
+<!-- Google Analytics (GA4): public site pages only, not /app/ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TVDEMCKGYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TVDEMCKGYZ');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/sahih_icon_32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/sahih_icon_48.png">
+<link rel="apple-touch-icon" href="../assets/brand/sahih_icon_192.png">
+<meta property="og:title" content="Sahih | صحيح">
+<meta property="og:description" content="Vérifiez vos reçus de virement en toute confiance — 5 banques et portefeuilles : Bankily · Masrvi · Sedad · BIMBANK · CLICK">
+<meta property="og:image" content="https://sahih.digital/assets/brand/sahih_og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sahih.digital/fr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sahih | صحيح">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Stand-in for Thmanyah Sans (see the @font-face note in assets/site.css). IBM Plex Sans Arabic tops out at 700. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20270101a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sahih.digital/#organization",
+      "name": "Sahih",
+      "alternateName": "صحيح",
+      "url": "https://sahih.digital/",
+      "logo": "https://sahih.digital/assets/brand/sahih_icon_512.png",
+      "email": "contact@sahih.digital",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Mauritania"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "+22236225533",
+        "email": "contact@sahih.digital",
+        "availableLanguage": [
+          "ar",
+          "fr",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sahih.digital/#website",
+      "url": "https://sahih.digital/",
+      "name": "Sahih",
+      "alternateName": "صحيح",
+      "inLanguage": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://sahih.digital/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sahih.digital/#app",
+      "name": "Sahih",
+      "alternateName": "صحيح",
+      "description": "Application Android pour les commerces en Mauritanie : elle compare le reçu de virement aux notifications de votre banque sur votre téléphone pour repérer les reçus falsifiés ou déjà utilisés.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android 7.0+",
+      "url": "https://sahih.digital/fr/",
+      "downloadUrl": "https://sahih.digital/fr/download.html",
+      "image": "https://sahih.digital/assets/brand/sahih_icon_512.png",
+      "inLanguage": [
+        "ar",
+        "fr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://sahih.digital/#organization"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Icon sprite: rounded outline icons, 1.75 stroke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./" aria-label="Sahih"><img class="wm" src="../assets/brand/sahih_wordmark_latin_dark.png" alt="Sahih" width="69" height="30"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features" data-i="nav-features">Fonctionnalités</a>
+      <a href="#how" data-i="nav-how">Comment ça marche</a>
+      <a href="#pricing" data-i="nav-pricing">Abonnement</a>
+      <a href="#faq" data-i="nav-faq">Questions</a>
+    </nav>
+    <div class="header-end">
+      <div class="langs-wrap"><div class="langs" role="group" aria-label="Language">
+        <a data-lang="ar" lang="ar" hreflang="ar" href="../" aria-label="العربية" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00A95C"/><rect width="30" height="4" fill="#D01C1F"/><rect y="16" width="30" height="4" fill="#D01C1F"/><path d="M9.6 9.4a5.4 5.4 0 0 0 10.8 0 5.4 3 0 0 1-10.8 0Z" fill="#FFD700"/><path d="m15 5.2.62 1.9h2l-1.62 1.17.62 1.9L15 9l-1.62 1.17.62-1.9-1.62-1.17h2Z" fill="#FFD700"/></svg></a>
+        <a data-lang="fr" lang="fr" hreflang="fr" href="./" aria-current="true" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></a>
+        <a data-lang="en" lang="en" hreflang="en" href="../en/" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></a>
+      </div></div>
+      <a class="btn btn-line btn-sm header-login" href="https://sahih.digital/app/"><svg class="i i-sm" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">Connexion</span></a>
+      <a class="btn btn-lime btn-sm header-cta" href="download.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-short" data-i="cta-short">Télécharger</span><span class="lbl-long" data-i="cta-long">Télécharger l’app</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="chip lime"><svg class="i i-sm" aria-hidden="true"><use href="#i-phone"/></svg><span data-i="avail">Disponible maintenant sur Android</span></span>
+      <h1 style="margin-top:18px"><span data-i-html="h1">Vérifiez vos <span class="hl">reçus de virement</span> en toute confiance</span> <span class="badge-check" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></h1>
+      <p class="lead" data-i="lead">Photographiez le reçu ou choisissez-le dans la galerie : Sahih lit le montant et la référence, le compare aux notifications de votre banque sur votre téléphone et vous donne le verdict tout de suite.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">Télécharger l’app (APK)</span></a>
+        <a class="btn btn-dark" href="#how"><span data-i="howworks">Comment ça marche</span></a>
+        <a class="btn btn-line hero-login" href="https://sahih.digital/app/"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">Connexion</span></a>
+      </div>
+      <p class="meta-line">
+        <span><span data-i="version">Version</span> <b class="ltr" data-v="latest">1.1.7</b></span>
+        <span><span data-i="size">Taille</span> <b class="ltr" data-v="size">90 MB</b></span>
+        <span><span data-i="req">Requiert</span> <b class="ltr">Android <span data-v="min">7.0</span>+</b></span>
+        <a href="download.html" data-i="dl-page-link">Page de téléchargement et d’installation</a>
+      </p>
+      <ul class="trust">
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span data-i="tr1">La vérification se fait sur votre téléphone</span></li>
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span data-i="tr2">Notifications et reçus ne quittent pas l’appareil</span></li>
+        <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-file-check"/></svg></span><span data-i="tr3">APK direct avec empreinte SHA-256</span></li>
+      </ul>
+
+      <!-- Phone trio (sample data, decorative) -->
+      <div class="phones" aria-hidden="true">
+        <div class="phone side">
+          <div class="screen">
+            <div class="sbar"><span>10:42</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="../assets/brand/sahih_icon_192.png" alt="" width="28" height="28"><b data-i="m-result">Résultat</b></span></div>
+            <div class="res">
+              <div class="big"><svg class="i"><use href="#i-check"/></svg></div>
+              <h4 data-i="s-ok">Reçu valide</h4>
+              <p data-i="s-ok-d">Une notification bancaire correspondante a été trouvée sur votre téléphone</p>
+            </div>
+            <div class="kvs">
+              <div><span data-i="m-amount">Montant</span><b>12 000 MRU</b></div>
+              <div><span data-i="m-bank">Banque</span><b>Bankily</b></div>
+              <div><span data-i="m-ref">Référence</span><b>TR0721657791</b></div>
+              <div><span data-i="m-time">Heure</span><b>10:42</b></div>
+            </div>
+            <div class="fake-btn" data-i="m-again">Scanner un autre reçu</div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="sbar"><span>10:45</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="../assets/brand/sahih_icon_192.png" alt="" width="28" height="28"><b data-i="m-today">Aujourd’hui</b></span><span class="av"><svg class="i"><use href="#i-user"/></svg></span></div>
+            <div class="sum">
+              <div class="lbl" data-i="m-total">Total accepté aujourd’hui</div>
+              <div class="money">48 500 <small>MRU</small></div>
+              <div class="mini">
+                <div><b>14</b><span data-i="m-acc">Acceptés</span></div>
+                <div><b>1</b><span data-i="m-rev">À vérifier</span></div>
+                <div><b>1</b><span data-i="m-refd">Refusés</span></div>
+              </div>
+            </div>
+            <div class="scanbar">
+              <span class="ic"><svg class="i"><use href="#i-scan"/></svg></span>
+              <span class="grow" data-i="m-scan">Scanner un reçu</span>
+              <span class="ic alt"><svg class="i"><use href="#i-image"/></svg></span>
+            </div>
+            <div class="list-h"><b data-i="m-latest">Derniers reçus</b><span data-i="m-all">Tout voir</span></div>
+            <div class="rows">
+              <div class="row"><img class="logo" src="../assets/banks/bankily_logo.png" alt="" width="30" height="30"><div class="txt"><b>12 000 MRU</b><span>Bankily · 10:42</span></div><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="p-ok">Valide</span></span></div>
+              <div class="row"><img class="logo" src="../assets/banks/masrvi_logo.png" alt="" width="30" height="30"><div class="txt"><b>3 500 MRU</b><span>Masrvi · 10:15</span></div><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="p-ok">Valide</span></span></div>
+              <div class="row"><img class="logo" src="../assets/banks/bimbank_logo.png" alt="" width="30" height="30"><div class="txt"><b>7 000 MRU</b><span>BIMBANK · 09:58</span></div><span class="st st-dup"><svg class="i"><use href="#i-copy"/></svg><span data-i="p-dup">Déjà accepté</span></span></div>
+              <div class="row"><img class="logo" src="../assets/banks/sedad_logo.png" alt="" width="30" height="30"><div class="txt"><b>2 000 MRU</b><span>Sedad · 09:30</span></div><span class="st st-review"><svg class="i"><use href="#i-eye"/></svg><span data-i="p-review">À vérifier</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone side">
+          <div class="screen">
+            <div class="sbar"><span>10:50</span><span class="island"></span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span></div>
+            <div class="app-top"><span class="who"><img class="appic" src="../assets/brand/sahih_icon_192.png" alt="" width="28" height="28"><b data-i="m-stats">Statistiques</b></span></div>
+            <div class="seg"><span data-i="m-d">Jour</span><span class="on" data-i="m-w">Semaine</span><span data-i="m-m">Mois</span></div>
+            <div class="chart">
+              <div class="lbl muted" data-i="m-week">Total de la semaine</div>
+              <div class="money">286 000 <small>MRU</small></div>
+              <div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:92%"></i></div>
+            </div>
+            <div class="legend">
+              <div><span class="dot" style="background:var(--ok)"></span><span data-i="m-acc">Acceptés</span><b>82</b></div>
+              <div><span class="dot rev"></span><span data-i="m-rev">À vérifier</span><b>3</b></div>
+              <div><span class="dot" style="background:var(--danger)"></span><span data-i="m-refd">Refusés</span><b>4</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported banks -->
+  <section class="banks" aria-labelledby="banks-t">
+    <div class="container">
+      <p class="banks-title" id="banks-t" data-i="banks-t">Fonctionne avec les reçus et notifications de 5 banques et portefeuilles</p>
+      <!-- Same banks and logos as the app ("My banks"); .fill = logo with its own background. -->
+      <ul class="banks-row">
+        <li><img class="bank-logo" src="../assets/banks/bankily_logo.png" alt="" width="72" height="72" loading="lazy">Bankily</li>
+        <li><img class="bank-logo fill" src="../assets/banks/masrvi_logo.png" alt="" width="72" height="72" loading="lazy">Masrvi</li>
+        <li><img class="bank-logo" src="../assets/banks/sedad_logo.png" alt="" width="72" height="72" loading="lazy">Sedad</li>
+        <li><img class="bank-logo" src="../assets/banks/bimbank_logo.png" alt="" width="72" height="72" loading="lazy">BIMBANK</li>
+        <li><img class="bank-logo" src="../assets/banks/click_logo.png" alt="" width="72" height="72" loading="lazy">CLICK</li>
+      </ul>
+      <p class="banks-note" data-i="banks-note">Sahih est une application indépendante, non affiliée à ces banques. Noms et logos utilisés uniquement pour indiquer les banques prises en charge.</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features" style="padding-top:24px">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-feat">Fonctionnalités</span>
+        <h2 class="h2" data-i-html="t-feat">Tout ce qu’il faut pour <span class="hl">confirmer</span> le paiement avant de livrer</h2>
+        <p class="lead" data-i="s-feat">Sahih est conçu pour les commerces en Mauritanie : le personnel l’utilise en caisse pour vérifier le reçu de virement présenté par le client.</p>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg></span>
+            <h3 data-i="f1">Photographiez le reçu ou importez-le depuis la galerie</h3>
+            <p class="lead" data-i="f1p">Prenez le reçu en photo ou choisissez la capture d’écran dans la galerie. Sahih lit automatiquement le montant et la référence, sans saisie manuelle.</p>
+            <ul class="ticks">
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1a">Reçus Bankily, Masrvi, Sedad, BIMBANK et CLICK</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1b">Lecture automatique du montant et de la référence</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f1c">En arabe, français et anglais</span></li>
+            </ul>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="receipt-mock">
+                <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                <div class="bk"><img src="../assets/banks/bankily_logo.png" alt="" width="24" height="24" loading="lazy">Bankily</div>
+                <div class="ln s"></div>
+                <div class="amt">12 000,00 MRU</div>
+                <div class="ln"></div>
+                <div class="ref">TR0721657791 · 10:42</div>
+              </div>
+              <div class="extract">
+                <span class="chip lime"><svg class="i i-sm"><use href="#i-banknote"/></svg><span data-i="m-amount">Montant</span> <b class="ltr">12 000 MRU</b></span>
+                <span class="chip lime"><svg class="i i-sm"><use href="#i-tag"/></svg><span data-i="m-ref">Référence</span> <b>TR0721657791</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat rev">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3 data-i="f2">Il compare le reçu aux notifications de votre banque</h3>
+            <p class="lead" data-i="f2p">Sahih lit les notifications de l’application bancaire sur votre téléphone, les rapproche du reçu et vous donne le verdict tout de suite. Les notifications et les photos de reçus restent sur votre téléphone et ne sont envoyées à aucun serveur.</p>
+            <ul class="ticks">
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f2a">Un verdict clair : valide, refusé ou à vérifier</span></li>
+              <li><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i="f2b">Toute la vérification se fait sur votre téléphone</span></li>
+            </ul>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard">
+                <div class="t"><img src="../assets/banks/bankily_logo.png" alt="" width="22" height="22" loading="lazy">Bankily · <span data-i="m-notif">Notification</span> · 10:42</div>
+                <div class="money">12 000 <small>MRU</small></div>
+              </div>
+              <div class="link-line"><svg class="i i-sm"><use href="#i-link"/></svg><span data-i="m-match">Notification correspondante</span></div>
+              <div class="mcard white">
+                <div class="t"><svg class="i i-sm"><use href="#i-file-check"/></svg><span data-i="m-receipt">Reçu</span> · TR0721657791</div>
+                <div class="money">12 000 <small>MRU</small></div>
+                <div style="margin-top:10px"><span class="st st-ok"><svg class="i"><use href="#i-check"/></svg><span data-i="s-ok">Reçu valide</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></span>
+            <h3 data-i="f3">Il vous alerte sur les reçus en double</h3>
+            <p class="lead" data-i="f3p">Si on vous présente un reçu déjà vérifié, ou dont la notification correspondante a déjà servi pour un autre reçu, Sahih vous prévient pour que vous n’acceptiez pas deux fois le même virement.</p>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard white">
+                <div class="t"><img src="../assets/banks/masrvi_logo.png" alt="" width="22" height="22" loading="lazy">Masrvi · TR0698203315 · 10:15</div>
+                <div class="money">3 500 <small>MRU</small></div>
+                <div style="margin-top:10px"><span class="st st-dup"><svg class="i"><use href="#i-copy"/></svg><span data-i="s-dup">Reçu déjà accepté</span></span></div>
+              </div>
+              <div class="alert-card"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i="s-dup-d">Ce reçu est valide mais a déjà été accepté — ne l’acceptez pas deux fois</span></div>
+              <div class="alert-card"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i="m-used">La notification correspondante a déjà servi pour un autre reçu</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feat rev">
+          <div class="feat-text">
+            <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3 data-i="f4">Historique complet et statistiques</h3>
+            <p class="lead" data-i="f4p">Chaque reçu vérifié est enregistré dans l’historique avec son résultat, et la page Statistiques affiche le total ainsi que le nombre de reçus acceptés, refusés et à vérifier.</p>
+          </div>
+          <div class="feat-ui" aria-hidden="true">
+            <div class="mock">
+              <div class="mcard white">
+                <div class="t"><svg class="i i-sm"><use href="#i-chart"/></svg><span data-i="m-week">Total de la semaine</span></div>
+                <div class="money">286 000 <small>MRU</small></div>
+                <div class="bars" style="height:90px"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:70%"></i><i class="on" style="height:92%"></i></div>
+              </div>
+              <div class="legend" style="margin-top:0">
+                <div><span class="dot" style="background:var(--ok)"></span><span data-i="m-acc">Acceptés</span><b>82</b></div>
+                <div><span class="dot rev"></span><span data-i="m-rev">À vérifier</span><b>3</b></div>
+                <div><span class="dot" style="background:var(--danger)"></span><span data-i="m-refd">Refusés</span><b>4</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status explainer -->
+  <section class="section" id="statuses" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-st">Résultats</span>
+        <h2 class="h2" data-i="t-st">Trois résultats clairs, aucune place au doute</h2>
+      </div>
+      <div class="status-list">
+        <div class="status-item"><span class="st st-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i="s-ok">Reçu valide</span></span><p data-i="s-ok-x">Une notification bancaire correspondante a été trouvée sur votre téléphone.</p></div>
+        <div class="status-item"><span class="st st-dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-i="s-dup">Reçu déjà accepté</span></span><p data-i="s-dup-x">Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».</p></div>
+                <div class="status-item"><span class="st st-ref"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-i="s-ref">Reçu refusé</span></span><p data-i="s-ref-x">Aucune notification correspondante sur votre téléphone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-how">Comment ça marche</span>
+        <h2 class="h2" data-i-html="t-how">Trois étapes <span class="hl">et c’est parti</span></h2>
+      </div>
+      <ol class="steps3">
+        <li><span class="num">1</span><h3 data-i="h1t">Téléchargez l’app et créez votre compte</h3><p data-i="h1p">Installez le fichier APK, puis inscrivez-vous avec votre numéro de téléphone. Un essai gratuit de 24 h commence.</p></li>
+        <li><span class="num">2</span><h3 data-i="h2t">Accordez les autorisations et choisissez vos banques</h3><p data-i="h2p">Activez l’accès aux notifications, puis choisissez dans « Mes banques » celles que vous utilisez.</p></li>
+        <li><span class="num">3</span><h3 data-i="h3t">Scannez le reçu</h3><p data-i="h3p">Photographiez le reçu ou choisissez-le dans la galerie : le verdict s’affiche directement.</p></li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn btn-line" href="download.html#install"><span data-i="guide">Guide d’installation étape par étape</span><svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing / trial -->
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-pr">Abonnement</span>
+        <h2 class="h2" data-i-html="t-pr">Essayez <span class="hl">gratuitement</span>, puis choisissez votre abonnement</h2>
+      </div>
+      <div class="price-grid">
+        <div class="card price-card hi">
+          <span class="ichip lg" style="background:var(--white)"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <h3 data-i="pr1">Essai gratuit de 24 h</h3>
+          <p data-i="pr1p">Créez votre compte avec votre numéro de téléphone et essayez l’application gratuitement pendant 24 heures.</p>
+        </div>
+        <div class="card price-card">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <h3 data-i="pr2">Un abonnement à votre mesure</h3>
+          <div class="plans"><span class="chip" data-i="pl1">Mensuel</span><span class="chip" data-i="pl2">3 mois</span><span class="chip" data-i="pl3">Annuel</span></div>
+          <p data-i="pr2p">Choisissez la durée qui vous convient dans la page Abonnement de l’application.</p>
+        </div>
+        <div class="card price-card">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg></span>
+          <h3 data-i="pr3">Paiement par virement bancaire</h3>
+          <ul class="pay-steps">
+            <li><span class="n">1</span><span data-i="ps1">Virez le montant de l’abonnement</span></li>
+            <li><span class="n">2</span><span data-i="ps2">Envoyez le reçu du virement depuis l’application</span></li>
+            <li><span class="n">3</span><span data-i="ps3">Votre compte est activé sous 24 h</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note-line"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-i="pr-note">Les tarifs en vigueur sont affichés dans l’application, page Abonnement.</span></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-faq">Questions</span>
+        <h2 class="h2" data-i="t-faq">Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details><summary><span data-i="q1">L’application est-elle sûre ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a1">Oui. Toute la vérification se fait sur votre téléphone : les notifications et les photos de reçus ne quittent pas l’appareil et sont supprimées après la durée de conservation. Vous pouvez comparer l’empreinte SHA-256 publiée sur la <a href="download.html#file">page de téléchargement</a> avec le fichier téléchargé. Formule Équipe : si le gérant active l’envoi des notifications, celles « argent reçu » de ses banques vont au serveur pour vérifier les reçus de ses employés (voir la politique de confidentialité). Version web (iPhone) : la photo du reçu est envoyée au serveur Sahih pour être lue, sans y être enregistrée.</p></div></details>
+        <details><summary><span data-i="q2">Pourquoi pas sur Google Play ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a2">La publication sur le Play Store est en préparation. En attendant, l’application est distribuée uniquement depuis ce site officiel.</p></div></details>
+        <details><summary><span data-i="q3">Existe-t-il une version iPhone ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a3">Oui, en version web : sur l’iPhone, touchez « Connexion » sur ce site, puis connectez-vous ou créez un compte. Sahih lit le reçu, mais iOS ne permet pas de lire les notifications des banques : vérifiez l’arrivée du montant dans votre app bancaire. Pour la vérification automatique, utilisez l’app Android, ou la formule Équipe avec un téléphone Android qui envoie les notifications.</p></div></details>
+        <details><summary><span data-i="q4">L’application ne capte pas les notifications de ma banque</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a4">Vérifiez l’accès aux notifications, que votre banque est activée dans « Mes banques », que l’optimisation de batterie est désactivée pour Sahih et que les notifications de l’application bancaire sont actives.</p></div></details>
+        <details><summary><span data-i="q5">Que veut dire « reçu déjà accepté » ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a5">Ce reçu est correct mais il a déjà été accepté sur ce téléphone. Ne l’acceptez pas une deuxième fois et touchez « Scanner un autre reçu ».</p></div></details>
+        <details><summary><span data-i="q6">Comment payer l’abonnement ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i="a6">Après l’essai gratuit (24 h), choisissez un abonnement mensuel, trimestriel ou annuel, payez par virement bancaire puis envoyez le reçu depuis l’application. Votre compte est activé sous 24 h. Les tarifs sont affichés dans la page Abonnement de l’application.</p></div></details>
+        <details><summary><span data-i="q7">Comment mettre à jour l’application ?</span><span class="pm" aria-hidden="true"><svg class="i i-sm"><use href="#i-plus"/></svg></span></summary><div><p data-i-html="a7">Téléchargez la nouvelle version et installez-la par-dessus l’ancienne : inutile de désinstaller, vos données sont conservées. Détails sur la <a href="download.html#updates">page de téléchargement</a>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="container" style="padding-bottom:0">
+    <div class="cta-band">
+      <img class="band-logo" src="../assets/brand/sahih_wordmark_latin_white.png" alt="Sahih" width="101" height="44" loading="lazy">
+      <h2 data-i-html="cta-t">Prêt à vérifier votre <span class="hl">premier reçu</span> ?</h2>
+      <p data-i="cta-p">Téléchargez Sahih, créez votre compte avec votre numéro de téléphone et démarrez votre essai gratuit de 24 heures.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">Télécharger l’app (APK)</span></a>
+        <a class="btn btn-ghost-dark" href="download.html"><span data-i="cta-install">Instructions d’installation</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="../assets/brand/sahih_wordmark_latin_white.png" alt="Sahih" width="83" height="36" loading="lazy">
+        <p data-i="foot-tag">Vérification des reçus de virement pour les commerces en Mauritanie.</p>
+      </div>
+      <div>
+        <h4 data-i="foot-site">Site</h4>
+        <ul class="foot-links">
+          <li><a href="#features" data-i="nav-features">Fonctionnalités</a></li>
+          <li><a href="#how" data-i="nav-how">Comment ça marche</a></li>
+          <li><a href="#pricing" data-i="nav-pricing">Abonnement</a></li>
+          <li><a href="#faq" data-i="foot-faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="foot-app">Application</h4>
+        <ul class="foot-links">
+          <li><a href="download.html" data-i="foot-dl">Télécharger l’APK</a></li>
+          <li><a href="download.html#install" data-i="foot-install">Installation</a></li>
+          <li><a href="download.html#permissions" data-i="foot-perm">Autorisations</a></li>
+          <li><a href="download.html#updates" data-i="foot-updates">Mises à jour</a></li>
+          <li><a href="privacy.html" data-i="foot-privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="foot-contact">Contact</h4>
+        <ul class="foot-links">
+          <li><a data-wa="22236225533" href="https://wa.me/22236225533" target="_blank" rel="noopener"><span data-i="foot-wa">WhatsApp</span> <span class="ltr">+222 36225533</span></a></li>
+          <li><a href="tel:+22236225533"><span data-i="foot-call">Appeler</span> <span class="ltr">+222 36225533</span></a></li>
+          <li><a class="ltr" href="mailto:contact@sahih.digital">contact@sahih.digital</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <p class="foot-copy"><bdi dir="ltr">© <span data-year>2026</span> Sahih</bdi> · <span data-i="foot-rights">Tous droits réservés</span></p>
+        <p class="foot-meta"><span data-i="foot-android">Android uniquement · distribué en APK direct, pas sur Google Play</span> · <span data-i="version">Version</span> <span class="ltr" data-v="latest">1.1.7</span></p>
+      </div>
+      <a class="dev-badge" href="https://wa.me/21629499214" target="_blank" rel="noopener" aria-label="WhatsApp — Muhammed Al-fatah">
+        <img src="../assets/brand/developer.jpg" alt="" width="36" height="36" loading="lazy">
+        <span class="dev-text"><small data-i="foot-dev">Développé par</small><b class="ltr">Muhammed Al-fatah</b></span>
+        <svg class="dev-wa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating download bar: shows once the page's own download button has scrolled away, hides at the final CTA and the footer (site.js). -->
+<a class="dl-bar" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener" inert>
+  <img class="dl-bar-icon" src="../assets/brand/sahih_icon_192.png" alt="" width="44" height="44">
+  <span class="dl-bar-txt"><b data-i="dlbar-t">Télécharger l’application</b><small><span class="ltr">Android <span data-v="min">7.0</span>+</span> · <span class="ltr" data-v="size">90 MB</span></small></span>
+  <span class="dl-bar-go" aria-hidden="true"><svg class="i"><use href="#i-download"/></svg></span>
+</a>
+
+<!-- Floating WhatsApp button: opens a chat straight away (greeting set by site.js). -->
+<a class="wa-float" data-wa="22236225533" href="https://wa.me/22236225533" target="_blank" rel="noopener">
+  <span class="wa-ring" aria-hidden="true"></span>
+  <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span class="wa-tip" data-i="wa-label">Discuter sur WhatsApp</span>
+</a>
+
+<script src="../assets/site.js?v=20270101a"></script>
+</body>
+</html>

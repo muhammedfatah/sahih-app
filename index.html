@@ -3,10 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Language = address: Arabic here, French in fr/, English in en/ (pages built by tools/build-langs.js).
+     ?lang=xx (links from the app) or the language picked earlier sends to that page before anything shows. -->
+<script>
+(function () {
+  try {
+    var cur = document.documentElement.lang, want = null, saved = null;
+    var m = /[?&]lang=(ar|fr|en)(?:&|$)/.exec(location.search);
+    try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
+    if (m) { want = m[1]; try { localStorage.setItem('sahih-lang', want); } catch (e) {} }
+    else if (cur === 'ar') want = saved;
+    if (!/^(ar|fr|en)$/.test(want || '') || want === cur) return;
+    var file = location.pathname.split('/').pop();
+    if (!/\.html$/.test(file) || file === 'index.html') file = '';
+    var qs = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace((cur === 'ar' ? '' : '../') + (want === 'ar' ? '' : want + '/') + file + qs + location.hash);
+  } catch (e) {}
+})();
+</script>
 <title>صحيح | Sahih — تحقّق من وصولات التحويل في موريتانيا</title>
 <meta name="description" content="صحيح تطبيق أندرويد للمتاجر في موريتانيا: صوّر وصل التحويل أو استورده، ويقارنه مع إشعارات بنكك على هاتفك ويعطيك النتيجة فورًا. 5 بنوك ومحافظ: Bankily · Masrvi · Sedad · BIMBANK · CLICK">
 <meta name="theme-color" content="#F1F2EE">
 <link rel="canonical" href="https://sahih.digital/">
+<!-- Same page in the other languages (keep the four lines on the nine pages) -->
+<link rel="alternate" hreflang="ar" href="https://sahih.digital/">
+<link rel="alternate" hreflang="fr" href="https://sahih.digital/fr/">
+<link rel="alternate" hreflang="en" href="https://sahih.digital/en/">
+<link rel="alternate" hreflang="x-default" href="https://sahih.digital/">
 <!-- Google Analytics (GA4): public site pages only, not /app/ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVDEMCKGYZ"></script>
 <script>
@@ -34,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Stand-in for Thmanyah Sans (see the @font-face note in assets/site.css). IBM Plex Sans Arabic tops out at 700. -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261230b">
+<link rel="stylesheet" href="assets/site.css?v=20270101a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +92,11 @@
       "url": "https://sahih.digital/",
       "name": "Sahih",
       "alternateName": "صحيح",
-      "inLanguage": "ar",
+      "inLanguage": [
+        "ar",
+        "fr",
+        "en"
+      ],
       "publisher": {
         "@id": "https://sahih.digital/#organization"
       }
@@ -140,9 +167,9 @@
     </nav>
     <div class="header-end">
       <div class="langs-wrap"><div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="ar" lang="ar" aria-pressed="true" aria-label="العربية" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00A95C"/><rect width="30" height="4" fill="#D01C1F"/><rect y="16" width="30" height="4" fill="#D01C1F"/><path d="M9.6 9.4a5.4 5.4 0 0 0 10.8 0 5.4 3 0 0 1-10.8 0Z" fill="#FFD700"/><path d="m15 5.2.62 1.9h2l-1.62 1.17.62 1.9L15 9l-1.62 1.17.62-1.9-1.62-1.17h2Z" fill="#FFD700"/></svg></button>
-        <button type="button" data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></button>
-        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></button>
+        <a data-lang="ar" lang="ar" hreflang="ar" href="./" aria-current="true" aria-label="العربية" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00A95C"/><rect width="30" height="4" fill="#D01C1F"/><rect y="16" width="30" height="4" fill="#D01C1F"/><path d="M9.6 9.4a5.4 5.4 0 0 0 10.8 0 5.4 3 0 0 1-10.8 0Z" fill="#FFD700"/><path d="m15 5.2.62 1.9h2l-1.62 1.17.62 1.9L15 9l-1.62 1.17.62-1.9-1.62-1.17h2Z" fill="#FFD700"/></svg></a>
+        <a data-lang="fr" lang="fr" hreflang="fr" href="fr/" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></a>
+        <a data-lang="en" lang="en" hreflang="en" href="en/" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></a>
       </div></div>
       <a class="btn btn-line btn-sm header-login" href="https://sahih.digital/app/"><svg class="i i-sm" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">تسجيل الدخول</span></a>
       <a class="btn btn-lime btn-sm header-cta" href="download.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-short" data-i="cta-short">تحميل</span><span class="lbl-long" data-i="cta-long">تحميل التطبيق</span></a>
@@ -491,7 +518,7 @@
           <li><a href="download.html#install" data-i="foot-install">التثبيت</a></li>
           <li><a href="download.html#permissions" data-i="foot-perm">الأذونات</a></li>
           <li><a href="download.html#updates" data-i="foot-updates">التحديثات</a></li>
-          <li><a href="privacy.html">Privacy · الخصوصية</a></li>
+          <li><a href="privacy.html" data-i="foot-privacy">Privacy · الخصوصية</a></li>
         </ul>
       </div>
       <div>
@@ -531,10 +558,15 @@
   <span class="wa-tip" data-i="wa-label">تواصل معنا عبر واتساب</span>
 </a>
 
+<!-- French and English text of this page. tools/build-langs.js reads it to write fr/ and en/ (it is not used in the browser). -->
 <script>
 window.SAHIH_PAGE_T = {
   fr: {
     'doc-title': 'Sahih | صحيح — Vérifiez vos reçus de virement',
+    "meta-desc": "Application Android pour les commerces en Mauritanie : Sahih compare le reçu de virement aux notifications de votre banque sur votre téléphone. Bankily, Masrvi, Sedad, BIMBANK, CLICK.",
+    "og-title": "Sahih | صحيح",
+    "og-desc": "Vérifiez vos reçus de virement en toute confiance — 5 banques et portefeuilles : Bankily · Masrvi · Sedad · BIMBANK · CLICK",
+    "ld-desc": "Application Android pour les commerces en Mauritanie : elle compare le reçu de virement aux notifications de votre banque sur votre téléphone pour repérer les reçus falsifiés ou déjà utilisés.",
     avail: 'Disponible maintenant sur Android',
     h1: 'Vérifiez vos <span class="hl">reçus de virement</span> en toute confiance',
     lead: 'Photographiez le reçu ou choisissez-le dans la galerie : Sahih lit le montant et la référence, le compare aux notifications de votre banque sur votre téléphone et vous donne le verdict tout de suite.',
@@ -590,6 +622,10 @@ window.SAHIH_PAGE_T = {
   },
   en: {
     'doc-title': 'Sahih | صحيح — Check transfer receipts with confidence',
+    "meta-desc": "Android app for shops in Mauritania: Sahih checks a transfer receipt against your bank notifications on your phone. Bankily, Masrvi, Sedad, BIMBANK, CLICK.",
+    "og-title": "Sahih | صحيح",
+    "og-desc": "Check transfer receipts with confidence — 5 banks and wallets: Bankily · Masrvi · Sedad · BIMBANK · CLICK",
+    "ld-desc": "Android app for shops in Mauritania: it compares the transfer receipt with your bank notifications on your phone to catch fake and reused receipts.",
     avail: 'Available now for Android',
     h1: 'Check <span class="hl">transfer receipts</span> with confidence',
     lead: 'Take a photo of the receipt or pick it from the gallery: Sahih reads the amount and reference, compares it with your bank notifications on your phone and gives you the verdict right away.',
@@ -645,6 +681,6 @@ window.SAHIH_PAGE_T = {
   }
 };
 </script>
-<script src="assets/site.js?v=20261230e"></script>
+<script src="assets/site.js?v=20270101a"></script>
 </body>
 </html>

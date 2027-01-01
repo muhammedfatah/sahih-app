@@ -1,0 +1,407 @@
+<!doctype html>
+<!-- Built from ../download.html by tools/build-langs.js. Do not edit: change the root page, then run the script. -->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Language = address: Arabic here, French in fr/, English in en/ (pages built by tools/build-langs.js).
+     ?lang=xx (links from the app) or the language picked earlier sends to that page before anything shows. -->
+<script>
+(function () {
+  try {
+    var cur = document.documentElement.lang, want = null, saved = null;
+    var m = /[?&]lang=(ar|fr|en)(?:&|$)/.exec(location.search);
+    try { saved = localStorage.getItem('sahih-lang'); } catch (e) {}
+    if (m) { want = m[1]; try { localStorage.setItem('sahih-lang', want); } catch (e) {} }
+    else if (cur === 'ar') want = saved;
+    if (!/^(ar|fr|en)$/.test(want || '') || want === cur) return;
+    var file = location.pathname.split('/').pop();
+    if (!/\.html$/.test(file) || file === 'index.html') file = '';
+    var qs = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace((cur === 'ar' ? '' : '../') + (want === 'ar' ? '' : want + '/') + file + qs + location.hash);
+  } catch (e) {}
+})();
+</script>
+<title>Télécharger Sahih | صحيح — APK et installation</title>
+<meta name="description" content="Téléchargez Sahih pour Android (fichier APK direct) : version, taille, empreinte SHA-256 et installation pas à pas.">
+<meta name="theme-color" content="#F1F2EE">
+<link rel="canonical" href="https://sahih.digital/fr/download.html">
+<!-- Same page in the other languages (keep the four lines on the nine pages) -->
+<link rel="alternate" hreflang="ar" href="https://sahih.digital/download.html">
+<link rel="alternate" hreflang="fr" href="https://sahih.digital/fr/download.html">
+<link rel="alternate" hreflang="en" href="https://sahih.digital/en/download.html">
+<link rel="alternate" hreflang="x-default" href="https://sahih.digital/download.html">
+<!-- Google Analytics (GA4): public site pages only, not /app/ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TVDEMCKGYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TVDEMCKGYZ');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/sahih_icon_32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/brand/sahih_icon_48.png">
+<link rel="apple-touch-icon" href="../assets/brand/sahih_icon_192.png">
+<meta property="og:title" content="Télécharger Sahih | صحيح">
+<meta property="og:description" content="Fichier APK direct pour Android — installation pas à pas">
+<meta property="og:image" content="https://sahih.digital/assets/brand/sahih_og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sahih.digital/fr/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sahih | صحيح">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=20270101a">
+</head>
+<body>
+
+<!-- Icon sprite: rounded outline icons, 1.75 stroke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M22 14v-4"/><path d="M6 10v4"/></symbol>
+  <symbol id="i-drive" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01"/><path d="M10 16h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./" aria-label="Sahih"><img class="wm" src="../assets/brand/sahih_wordmark_latin_dark.png" alt="Sahih" width="69" height="30"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#features" data-i="nav-features">Fonctionnalités</a>
+      <a href="./#how" data-i="nav-how">Comment ça marche</a>
+      <a href="./#pricing" data-i="nav-pricing">Abonnement</a>
+      <a href="./#faq" data-i="nav-faq">Questions</a>
+    </nav>
+    <div class="header-end">
+      <div class="langs-wrap"><div class="langs" role="group" aria-label="Language">
+        <a data-lang="ar" lang="ar" hreflang="ar" href="../download.html" aria-label="العربية" title="العربية"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00A95C"/><rect width="30" height="4" fill="#D01C1F"/><rect y="16" width="30" height="4" fill="#D01C1F"/><path d="M9.6 9.4a5.4 5.4 0 0 0 10.8 0 5.4 3 0 0 1-10.8 0Z" fill="#FFD700"/><path d="m15 5.2.62 1.9h2l-1.62 1.17.62 1.9L15 9l-1.62 1.17.62-1.9-1.62-1.17h2Z" fill="#FFD700"/></svg></a>
+        <a data-lang="fr" lang="fr" hreflang="fr" href="download.html" aria-current="true" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></a>
+        <a data-lang="en" lang="en" hreflang="en" href="../en/download.html" aria-label="English" title="English"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="40"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg></a>
+      </div></div>
+      <a class="btn btn-line btn-sm header-login" href="https://sahih.digital/app/"><svg class="i i-sm" aria-hidden="true"><use href="#i-user"/></svg><span data-i="login">Connexion</span></a>
+      <a class="btn btn-lime btn-sm header-cta" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-short" data-i="cta-short">Télécharger</span><span class="lbl-long" data-i="cta-long">Télécharger l’app</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Download hero -->
+  <section class="dl-hero" id="file">
+    <div class="container">
+      <div class="dl-panel">
+        <img class="app-icon" src="../assets/brand/sahih_icon_192.png" alt="" width="88" height="88">
+        <h1 data-i-html="d-h1">Téléchargez <span class="hl">Sahih</span> pour Android</h1>
+        <p class="lead" data-i="d-lead">L’application s’installe directement depuis un fichier APK (pas depuis Google Play). Téléchargez-la depuis votre téléphone Android puis suivez les étapes ci-dessous : environ deux minutes.</p>
+        <!-- Opened from the app's "update available" banner (?update=1, Android): site.js shows this and starts the download once. -->
+        <div class="upd-note" id="upd-note" role="status" hidden>
+          <span class="upd-ic" aria-hidden="true"><svg class="i"><use href="#i-download"/></svg></span>
+          <div>
+            <b data-i="upd-t">Le téléchargement de la mise à jour a commencé</b>
+            <p data-i="upd-p">Une fois terminé, ouvrez Sahih.apk et touchez « Mettre à jour » : vos données restent. Si rien ne démarre, touchez le bouton ci-dessous.</p>
+          </div>
+        </div>
+        <a class="btn btn-lime btn-xl dl-main" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener">
+          <svg class="i i-lg" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-i="dl-apk">Télécharger l’app (APK)</span>
+          <small class="ltr" data-v="size">90 MB</small>
+        </a>
+
+        <div class="facts">
+          <div class="fact"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span><div><span data-i="version">Version</span><b class="ltr" data-v="latest">1.1.7</b></div></div>
+          <div class="fact"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><span data-i="date">Date</span><b class="ltr" data-v="date">2026-12-15</b></div></div>
+          <div class="fact"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-drive"/></svg></span><div><span data-i="size">Taille</span><b class="ltr" data-v="size">90 MB</b></div></div>
+          <div class="fact"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><span data-i="req">Requiert</span><b class="ltr">Android <span data-v="min">7.0</span>+</b></div></div>
+        </div>
+        <div class="sha-box">
+          <div class="top">
+            <span><span data-i="sha-l">Empreinte du fichier</span> · SHA-256</span>
+            <button type="button" class="copy-btn" data-copy="#sha"><svg class="i i-sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copier</span></button>
+          </div>
+          <code id="sha" data-v="sha">e83d11e9e2cb73f5cb04d86bce51c09682daaf4ffd34b1d60d3bd6603b7c130a</code>
+          <p class="muted" style="font-size:14px" data-i="sha-p">Comparez cette empreinte avec le fichier téléchargé pour vous assurer qu’il s’agit du fichier officiel, non modifié.</p>
+        </div>
+        <p class="status-line" id="v-status" style="justify-content:center"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install steps -->
+  <section class="section" id="install">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-install">Installation</span>
+        <h2 class="h2" data-i-html="t-install">Installation <span class="hl">étape par étape</span></h2>
+        <p class="lead" data-i="s-install">Suivez les étapes dans l’ordre : environ deux minutes.</p>
+        <p class="shots-note" data-i="shots-note">Images d’illustration : l’aspect et les noms des écrans peuvent varier un peu selon le téléphone.</p>
+      </div>
+      <div class="install">
+        <div class="card istep">
+          <span class="num">1</span>
+          <div>
+            <h3 data-i="st1">Téléchargez le fichier</h3>
+            <p data-i="st1p">Touchez « Télécharger l’application » depuis votre téléphone Android. Le fichier Sahih.apk est enregistré dans Téléchargements.</p>
+            <div class="note warn"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i="st1n">Un avertissement « Ce type de fichier peut nuire à votre appareil » peut s’afficher. Touchez « Télécharger quand même » : le fichier vient de la source officielle de Sahih.</span></div>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg bottom"><h5><span data-i="m1t">Télécharger le fichier ?</span></h5><p><span data-i="m1p">Ce type de fichier peut endommager votre appareil.</span></p><p class="ltr" style="margin-top:4px;font-weight:600;color:var(--ink)">Sahih.apk</p><div class="acts"><span data-i="m-cancel">Annuler</span><span class="tap" data-i="m1b">Télécharger quand même</span></div></div></div></div><figcaption><b>1</b><span data-i="c1a">Touchez « Télécharger quand même »</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in"><div class="sb"><span>9:41</span><i></i></div><div class="note-bar"><img src="../assets/brand/sahih_icon_48.png" alt="" width="24" height="24" style="border-radius:7px"><div class="grow"><b class="ltr">Sahih.apk</b><small><span data-i="m1d">Téléchargement terminé</span></small></div><span class="tap" style="padding:4px 10px;font-weight:700;color:#2C6A12" data-i="m-open">Ouvrir</span></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><figcaption><b>2</b><span data-i="c1b">Ouvrez le fichier téléchargé</span></figcaption></figure></div>
+          </div>
+        </div>
+
+        <div class="card istep">
+          <span class="num">2</span>
+          <div>
+            <h3 data-i="st2">Autorisez l’installation depuis cette source</h3>
+            <p data-i="st2p">Ouvrez le fichier depuis la notification de téléchargement ou l’application Fichiers. La première fois, Android demande l’autorisation :</p>
+            <ol>
+              <li data-i="st2a">Touchez « Paramètres » dans la fenêtre qui s’affiche.</li>
+              <li data-i-html="st2b">Activez <span class="path">Autoriser cette source</span> pour le navigateur (Chrome) ou l’application Fichiers.</li>
+              <li data-i="st2c">Revenez en arrière, puis touchez « Installer ».</li>
+            </ol>
+            <div class="note info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-i-html="st2n">Selon le téléphone, le réglage s’appelle <b>Installer des applis inconnues</b> (Samsung : Paramètres → Applications → menu ⋮ → Accès spécial → Installer des applis inconnues).</span></div>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg"><p style="color:var(--ink);font-size:11px"><span data-i="m2t">Pour votre sécurité, votre téléphone n’est pas autorisé à installer des applis inconnues de cette source.</span></p><div class="acts"><span data-i="m-cancel">Annuler</span><span class="tap" data-i="m-settings">Paramètres</span></div></div></div></div><figcaption><b>1</b><span data-i="c2a">Touchez « Paramètres »</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in"><div class="sb"><span>9:41</span><i></i></div><div class="top"><span class="bk">‹</span><span data-i="m2h">Installer applis inconnues</span></div><div class="list"><div class="li"><span class="ap"></span><span class="grow">Chrome</span></div><div class="li tap"><span class="grow"><span data-i="m2r">Autoriser cette source</span></span><span class="tg on"></span></div></div></div></div><figcaption><b>2</b><span data-i="c2b">Activez « Autoriser cette source »</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg bottom"><div class="app"><img src="../assets/brand/sahih_icon_48.png" alt="" width="24" height="24"><span data-i="m-app">Sahih</span></div><p><span data-i="m2q">Voulez-vous installer cette application ?</span></p><div class="acts"><span data-i="m-cancel">Annuler</span><span class="tap" data-i="m-install">Installer</span></div></div></div></div><figcaption><b>3</b><span data-i="c2c">Revenez, puis touchez « Installer »</span></figcaption></figure></div>
+          </div>
+        </div>
+
+        <div class="card istep">
+          <span class="num">3</span>
+          <div>
+            <h3 data-i="st3">Si Google Play Protect s’affiche</h3>
+            <p data-i="st3p">Comme l’application n’est pas sur le Play Store, Play Protect peut afficher « Application inconnue ». Le plus simple :</p>
+            <ol>
+              <li data-i-html="st3a">Touchez <span class="path">Plus de détails</span> puis <span class="path">Installer quand même</span>.</li>
+            </ol>
+            <p style="margin-top:10px" data-i="st3q">Si Play Protect bloque complètement l’installation, suspendez l’analyse uniquement le temps d’installer :</p>
+            <ol>
+              <li data-i-html="st3b">Ouvrez <span class="path">Google Play</span> → touchez votre photo de profil → <span class="path">Play Protect</span>.</li>
+              <li data-i-html="st3c">Touchez ⚙ (Paramètres) et désactivez <span class="path">Analyser les applications avec Play Protect</span>.</li>
+              <li data-i="st3d">Installez Sahih.</li>
+              <li data-i-html="st3e"><b>Réactivez l’analyse tout de suite</b> au même endroit.</li>
+            </ol>
+            <div class="note danger"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-i="st3n">Ne laissez pas Play Protect désactivé : il protège votre téléphone contre les applications malveillantes. Coupez-le seulement pendant l’installation de Sahih, puis réactivez-le.</span></div>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg"><h5><span data-i="m3t">Application inconnue</span></h5><p><span data-i="m3p">Play Protect ne reconnaît pas le développeur de cette application.</span></p><span class="link"><span class="tap" style="padding:3px 8px" data-i="m3more">Plus de détails ▾</span></span><div class="acts"><span data-i="m-ok">OK</span></div></div></div></div><figcaption><b>1</b><span data-i="c3a">Touchez « Plus de détails »</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg"><h5><span data-i="m3t">Application inconnue</span></h5><p><span data-i="m3p">Play Protect ne reconnaît pas le développeur de cette application.</span></p><div class="opts"><span class="tap" data-i="m3any">Installer quand même</span><span data-i="m-ok">OK</span></div></div></div></div><figcaption><b>2</b><span data-i="c3b">Puis « Installer quand même »</span></figcaption></figure></div>
+          </div>
+        </div>
+
+        <div class="card istep">
+          <span class="num">4</span>
+          <div>
+            <h3 data-i="st4">Ouvrez l’application et créez votre compte</h3>
+            <p data-i="st4p">Ouvrez « Sahih » depuis vos applications, choisissez votre langue (arabe, français ou anglais), puis connectez-vous ou créez un compte avec votre numéro.</p>
+          </div>
+        </div>
+
+        <div class="card istep">
+          <span class="num">5</span>
+          <div>
+            <h3 data-i="st5">Accordez les autorisations</h3>
+            <p data-i-html="st5p">La page « Autorisations » de l’application ouvre chaque réglage directement. Détails dans la <a href="#permissions">section suivante</a>.</p>
+          </div>
+        </div>
+
+        <div class="card istep">
+          <span class="num">6</span>
+          <div>
+            <h3 data-i="st6">Choisissez vos banques et essayez</h3>
+            <p data-i-html="st6p">Dans <span class="path">Paramètres → Mes banques</span>, activez les banques que vous utilisez. Puis touchez « Scanner un reçu » et choisissez l’image du reçu : le verdict s’affiche directement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Permissions -->
+  <section class="section" id="permissions" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-perm">Autorisations</span>
+        <h2 class="h2" data-i="t-perm">Autorisations nécessaires et pourquoi</h2>
+        <p class="lead" data-i="s-perm">Les notifications bancaires et les reçus que vous scannez restent sur votre téléphone et ne sont envoyés à aucun serveur. Seuls votre compte (nom et téléphone) et le reçu de virement de l’abonnement, quand vous l’envoyez pour payer, vont au serveur Sahih. Formule Équipe : si le gérant active l’envoi des notifications, celles « argent reçu » de ses banques vont au serveur pour vérifier les reçus de ses employés (voir la politique de confidentialité).</p>
+        <p class="shots-note" data-i="shots-note">Images d’illustration : l’aspect et les noms des écrans peuvent varier un peu selon le téléphone.</p>
+      </div>
+      <div class="grid2">
+        <div class="card perm">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <div>
+            <h3><span data-i="p1">Accès aux notifications</span><span class="tag req" data-i="required">Obligatoire</span></h3>
+            <p data-i="p1p">Pour que Sahih lise les notifications de votre banque et les compare au reçu. Sans lui, aucune vérification.</p>
+            <ol>
+              <li data-i-html="p1a"><span class="path">Paramètres → Notifications → Accès aux notifications</span> (ou cherchez « Accès aux notifications »).</li>
+              <li data-i="p1b">Activez « Sahih » et confirmez.</li>
+            </ol>
+            <div class="note warn"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-i-html="p1n"><b>Android 13 et plus :</b> si l’option est grisée, ouvrez <span class="path">Paramètres → Applications → Sahih</span> → menu ⋮ en haut → <span class="path">Autoriser les paramètres restreints</span>, puis réessayez.</span></div>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in"><div class="sb"><span>9:41</span><i></i></div><div class="top"><span class="bk">‹</span><span data-i="p1">Accès aux notifications</span></div><div class="list"><div class="li"><span class="ap"></span><span class="gl"></span><span class="tg"></span></div><div class="li tap"><img src="../assets/brand/sahih_icon_48.png" alt="" width="22" height="22" style="border-radius:7px"><span class="grow"><span data-i="m-app">Sahih</span></span><span class="tg on"></span></div><div class="li"><span class="ap"></span><span class="gl"></span><span class="tg"></span></div></div></div></div><figcaption><b>1</b><span data-i="cp1a">Activez Sahih</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg"><h5><span data-i="mp1q">Autoriser Sahih à accéder aux notifications ?</span></h5><p><span data-i="mp1p">L’appli pourra lire vos notifications.</span></p><div class="acts"><span data-i="m-deny">Refuser</span><span class="tap" data-i="m-allow">Autoriser</span></div></div></div></div><figcaption><b>2</b><span data-i="cp1b">Touchez « Autoriser »</span></figcaption></figure><figure class="mshot"><div class="scr"><div class="in"><div class="sb"><span>9:41</span><i></i></div><div class="top"><span class="bk">‹</span><span data-i="m-appinfo">Infos sur l’appli</span><span class="mn">⋮</span></div><div class="list"><div class="li"><img src="../assets/brand/sahih_icon_48.png" alt="" width="22" height="22" style="border-radius:7px"><span class="grow"><span data-i="m-app">Sahih</span></span></div><div class="li"><span class="gl"></span></div><div class="li"><span class="gl"></span></div></div><div class="menu"><span class="gl"></span><span class="tap" style="border-radius:8px" data-i="m-restr">Autoriser les paramètres restreints</span></div></div></div><figcaption><b>3</b><span data-i="cp1c">Si l’option est grisée : ⋮ puis ceci</span></figcaption></figure></div>
+          </div>
+        </div>
+        <div class="card perm">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span>
+          <div>
+            <h3><span data-i="p2">Caméra</span><span class="tag req" data-i="required">Obligatoire</span></h3>
+            <p data-i="p2p">Pour photographier le reçu. Demandée au premier appui sur le bouton caméra : touchez « Autoriser ».</p>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg bottom"><h5><span data-i="mp2q">Autoriser Sahih à prendre des photos et filmer ?</span></h5><div class="opts"><span class="tap" data-i="m-while">Lorsque vous utilisez l’appli</span><span data-i="m-once">Uniquement cette fois-ci</span><span data-i="m-never">Ne pas autoriser</span></div></div></div></div><figcaption><b>1</b><span data-i="cp2">Choisissez « Lorsque vous utilisez l’appli »</span></figcaption></figure></div>
+          </div>
+        </div>
+        <div class="card perm">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span>
+          <div>
+            <h3><span data-i="p3">Photos</span><span class="tag opt" data-i="optional">Si besoin</span></h3>
+            <p data-i="p3p">Pour choisir la capture d’écran du reçu dans la galerie. Demandée automatiquement avec « Importer depuis la galerie ».</p>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in dim"><div class="sb"><span>9:41</span><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dlg bottom"><h5><span data-i="mp3q">Autoriser Sahih à accéder aux photos ?</span></h5><div class="opts"><span class="tap" data-i="m-all">Tout autoriser</span><span data-i="m-select">Sélectionner des photos</span><span data-i="m-never">Ne pas autoriser</span></div></div></div></div><figcaption><b>1</b><span data-i="cp3">Touchez « Tout autoriser »</span></figcaption></figure></div>
+          </div>
+        </div>
+        <div class="card perm">
+          <span class="ichip lg"><svg class="i" aria-hidden="true"><use href="#i-battery"/></svg></span>
+          <div>
+            <h3><span data-i="p4">Optimisation de la batterie</span><span class="tag rec" data-i="recommended">Conseillé</span></h3>
+            <p data-i="p4p">Pour que le système n’arrête pas la réception des notifications en arrière-plan.</p>
+            <ol>
+              <li data-i-html="p4a"><span class="path">Paramètres → Applications → Sahih → Batterie</span> → choisissez <span class="path">Non restreinte</span>.</li>
+            </ol>
+            <div class="shots" aria-hidden="true"><figure class="mshot"><div class="scr"><div class="in"><div class="sb"><span>9:41</span><i></i></div><div class="top"><span class="bk">‹</span><span data-i="m-bat">Utilisation de la batterie</span></div><div class="list"><div class="li tap"><span class="rd on"></span><span class="grow"><span data-i="m-unres">Non restreinte</span></span></div><div class="li"><span class="rd"></span><span class="grow"><span data-i="m-optim">Optimisée</span></span></div><div class="li"><span class="rd"></span><span class="grow"><span data-i="m-restrb">Restreinte</span></span></div></div></div></div><figcaption><b>1</b><span data-i="cp4">Choisissez « Non restreinte »</span></figcaption></figure></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release notes & history -->
+  <section class="section" id="updates" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i="e-upd">Mises à jour</span>
+        <h2 class="h2" data-i="t-upd">Nouveautés de cette version</h2>
+      </div>
+      <div class="rel">
+        <div class="card">
+          <div class="rel-head">
+            <h3><span data-i="latest">Dernière version</span> <span class="ltr">v<span data-v="latest">1.1.7</span></span></h3>
+            <span class="chip"><svg class="i i-sm" aria-hidden="true"><use href="#i-calendar"/></svg><span class="ltr" data-v="date">2026-12-15</span></span>
+          </div>
+          <ul class="notes" id="v-notes"></ul>
+        </div>
+        <div class="grid2">
+          <div class="card upd">
+            <h3 style="font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span><span data-i="how-upd">Comment mettre à jour ?</span></h3>
+            <ol>
+              <li data-i="u1">Ouvrez l’application et regardez le numéro de version en bas de la page Paramètres.</li>
+              <li data-i="u2">Si le numéro affiché ici est plus récent, touchez « Télécharger l’application » et installez le nouveau fichier par-dessus l’ancien : inutile de désinstaller, vos données sont conservées.</li>
+              <li data-i="u3">Si le message « Application non installée » apparaît, désinstallez d’abord l’ancienne version puis installez la nouvelle.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;font-weight:800;display:flex;gap:10px;align-items:center"><span class="ichip"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg></span><span data-i="hist">Historique des versions</span></h3>
+            <ul class="history" id="v-history"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="container">
+    <div class="cta-band">
+      <img class="band-logo" src="../assets/brand/sahih_wordmark_latin_white.png" alt="Sahih" width="101" height="44" loading="lazy">
+      <h2 data-i-html="d-cta-t">Tout est prêt ? <span class="hl">Téléchargez maintenant</span></h2>
+      <p data-i="d-cta-p">Après l’installation, créez votre compte avec votre numéro de téléphone et démarrez votre essai gratuit de 24 heures.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-i="dl-apk">Télécharger l’app (APK)</span></a>
+        <a class="btn btn-ghost-dark" href="./"><span data-i="d-back">Découvrir Sahih</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="../assets/brand/sahih_wordmark_latin_white.png" alt="Sahih" width="83" height="36" loading="lazy">
+        <p data-i="foot-tag">Vérification des reçus de virement pour les commerces en Mauritanie.</p>
+      </div>
+      <div>
+        <h4 data-i="foot-site">Site</h4>
+        <ul class="foot-links">
+          <li><a href="./" data-i="foot-home">Accueil</a></li>
+          <li><a href="./#features" data-i="nav-features">Fonctionnalités</a></li>
+          <li><a href="./#pricing" data-i="nav-pricing">Abonnement</a></li>
+          <li><a href="./#faq" data-i="foot-faq">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="foot-app">Application</h4>
+        <ul class="foot-links">
+          <li><a href="#file" data-i="foot-dl">Télécharger l’APK</a></li>
+          <li><a href="#install" data-i="foot-install">Installation</a></li>
+          <li><a href="#permissions" data-i="foot-perm">Autorisations</a></li>
+          <li><a href="#updates" data-i="foot-updates">Mises à jour</a></li>
+          <li><a href="privacy.html" data-i="foot-privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="foot-contact">Contact</h4>
+        <ul class="foot-links">
+          <li><a data-wa="22236225533" href="https://wa.me/22236225533" target="_blank" rel="noopener"><span data-i="foot-wa">WhatsApp</span> <span class="ltr">+222 36225533</span></a></li>
+          <li><a href="tel:+22236225533"><span data-i="foot-call">Appeler</span> <span class="ltr">+222 36225533</span></a></li>
+          <li><a class="ltr" href="mailto:contact@sahih.digital">contact@sahih.digital</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-legal">
+        <p class="foot-copy"><bdi dir="ltr">© <span data-year>2026</span> Sahih</bdi> · <span data-i="foot-rights">Tous droits réservés</span></p>
+        <p class="foot-meta"><span data-i="foot-android">Android uniquement · distribué en APK direct, pas sur Google Play</span> · <span data-i="version">Version</span> <span class="ltr" data-v="latest">1.1.7</span></p>
+      </div>
+      <a class="dev-badge" href="https://wa.me/21629499214" target="_blank" rel="noopener" aria-label="WhatsApp — Muhammed Al-fatah">
+        <img src="../assets/brand/developer.jpg" alt="" width="36" height="36" loading="lazy">
+        <span class="dev-text"><small data-i="foot-dev">Développé par</small><b class="ltr">Muhammed Al-fatah</b></span>
+        <svg class="dev-wa" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating download bar: shows once the page's own download button has scrolled away, hides at the final CTA and the footer (site.js). -->
+<a class="dl-bar" data-apk href="https://github.com/muhammedfatah/sahih-app/releases/latest/download/Sahih.apk" rel="noopener" inert>
+  <img class="dl-bar-icon" src="../assets/brand/sahih_icon_192.png" alt="" width="44" height="44">
+  <span class="dl-bar-txt"><b data-i="dlbar-t">Télécharger l’application</b><small><span class="ltr">Android <span data-v="min">7.0</span>+</span> · <span class="ltr" data-v="size">90 MB</span></small></span>
+  <span class="dl-bar-go" aria-hidden="true"><svg class="i"><use href="#i-download"/></svg></span>
+</a>
+
+<!-- Floating WhatsApp button: opens a chat straight away (greeting set by site.js). -->
+<a class="wa-float" data-wa="22236225533" href="https://wa.me/22236225533" target="_blank" rel="noopener">
+  <span class="wa-ring" aria-hidden="true"></span>
+  <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+  <span class="wa-tip" data-i="wa-label">Discuter sur WhatsApp</span>
+</a>
+
+<script src="../assets/site.js?v=20270101a"></script>
+</body>
+</html>

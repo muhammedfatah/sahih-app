@@ -120,16 +120,18 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .nav a:hover { background: var(--white); }
 .header-end { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .langs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9999px; background: var(--white); border: 1px solid var(--line); }
-.langs button {
-  border: 0; background: transparent; color: var(--muted); font: 600 13px/1 var(--font);
+/* The flags are links to the same page in the other languages (fr/, en/);
+   the current one carries aria-current. */
+.langs a {
+  border: 0; background: transparent; color: var(--muted); font: 600 13px/1 var(--font); text-decoration: none;
   min-width: 36px; height: 32px; padding: 0 10px; border-radius: 9999px; cursor: pointer;
 }
-.langs button[aria-pressed="true"] { background: var(--green); color: var(--white); }
+.langs a[aria-current="true"] { background: var(--green); color: var(--white); }
 /* Flags instead of letters: chosen one bright on a green pill, others faded. */
-.langs button { display: inline-grid; place-items: center; padding: 0 9px; }
+.langs a { display: inline-grid; place-items: center; padding: 0 9px; }
 .langs .flag { width: 24px; height: 16px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); opacity: .55; transition: opacity .2s, transform .2s; }
-.langs button:hover .flag { opacity: .85; }
-.langs button[aria-pressed="true"] .flag { opacity: 1; transform: scale(1.06); }
+.langs a:hover .flag { opacity: .85; }
+.langs a[aria-current="true"] .flag { opacity: 1; transform: scale(1.06); }
 .header-cta .lbl-long { display: none; }
 
 /* Log in (web version, open to every account, iPhones included): in the
@@ -141,8 +143,8 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
    opens the other two under it (site.js toggles .open). The wrapper keeps its place. */
 .langs-wrap { position: relative; display: inline-flex; width: 50px; height: 40px; }
 .langs { position: absolute; top: 0; inset-inline-end: 0; flex-direction: column; border-radius: 20px; transition: box-shadow .2s ease; }
-.langs button[aria-pressed="true"] { order: -1; }
-.langs:not(.open) button[aria-pressed="false"] { display: none; }
+.langs a[aria-current="true"] { order: -1; }
+.langs:not(.open) a:not([aria-current]) { display: none; }
 .langs.open { z-index: 60; box-shadow: 0 10px 28px rgba(17, 32, 10, .14); }
 @media (max-width: 559px) {
   .site-header .container { gap: 12px; }
